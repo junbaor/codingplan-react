@@ -1,18 +1,15 @@
 /**
- * [INPUT]: 依赖 Next.js MetadataRoute 类型、hubs/blogs/plans/models/tools 集合清单与 DATA_UPDATED_AT
- * [OUTPUT]: 对外提供全站 49 个 URL 的 /sitemap.xml，lastmod 与全站数据更新日期同源
+ * [INPUT]: 依赖 Next.js MetadataRoute 类型、hubs/blogs/plans/models/agents 集合清单与 DATA_UPDATED_AT
+ * [OUTPUT]: 对外提供全站 63 个 URL 的 /sitemap.xml，lastmod 与全站数据更新日期同源
  * [POS]: app 的站点地图入口，与静态生成路由共用各集合 slug 数据源
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import type { MetadataRoute } from 'next'
+import { agentSlugs } from '@/src/data/agents'
 import { blogSlugs, enBlogSlugs } from '@/src/data/blogs'
-import { dealsPage } from '@/src/data/deals'
-import { blogsHub, enBlogsHub, modelsHub, agentsHub } from '@/src/data/hubs'
-import { leaderboardPage } from '@/src/data/leaderboard'
 import { modelSlugs } from '@/src/data/models'
 import { planSlugs, plansBySlug } from '@/src/data/plans'
 import { enPlanSlugs, getEnPlan } from '@/src/data/plans-en'
-import { agentSlugs } from '@/src/data/agents'
 import { DATA_UPDATED_AT, siteUrl } from '@/src/data/site-version'
 
 const lastModified = new Date(DATA_UPDATED_AT)
@@ -41,8 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...planSlugs.map((slug) => ({
       url: `${siteUrl}/plans/${slug}`,
       lastModified,
-      changeFrequency: slug === 'tencentcloud' ? 'yearly' as const : 'weekly' as const,
-      priority: slug === 'tencentcloud' ? 0.4 : slug === 'baiyunzhisuan' ? 0.7 : 0.8,
+      changeFrequency: slug === 'tencentcloud' ? 'monthly' as const : 'weekly' as const,
+      priority: slug === 'tencentcloud' ? 0.5 : slug === 'baiyunzhisuan' ? 0.7 : 0.8,
       alternates: { languages: languagesOf(plansBySlug[slug].seo.alternates) },
     })),
     ...enPlanSlugs.map((slug) => ({
@@ -55,19 +52,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${siteUrl}/deals`,
       lastModified,
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${siteUrl}/changelog`,
       lastModified,
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${siteUrl}/blogs`,
       lastModified,
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.8,
     },
     ...blogSlugs.map((slug) => ({
@@ -79,37 +76,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${siteUrl}/leaderboard`,
       lastModified,
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${siteUrl}/agents`,
       lastModified,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
+      changeFrequency: 'weekly',
+      priority: 0.8,
     },
     ...agentSlugs.map((slug) => ({
       url: `${siteUrl}/agents/${slug}`,
       lastModified,
       changeFrequency: 'weekly' as const,
-      priority: 0.7,
+      priority: 0.75,
     })),
     {
       url: `${siteUrl}/models`,
       lastModified,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
+      changeFrequency: 'weekly',
+      priority: 0.8,
     },
     ...modelSlugs.map((slug) => ({
       url: `${siteUrl}/models/${slug}`,
       lastModified,
       changeFrequency: 'weekly' as const,
-      priority: 0.7,
+      priority: 0.75,
     })),
     {
       url: `${siteUrl}/en/blogs`,
       lastModified,
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.7,
     },
     ...enBlogSlugs.map((slug) => ({
@@ -121,13 +118,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${siteUrl}/deepseek-hermes`,
       lastModified,
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${siteUrl}/en/deepseek-hermes`,
       lastModified,
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.8,
     },
   ]

@@ -1,70 +1,64 @@
 # CodingPlan.org
 
-> Compare AI coding subscriptions side by side — pricing, models, usage limits, and supported tools.
+> Compare AI coding subscriptions, frontier coding models, and AI coding agents side by side — verified December 10, 2026.
 
-CodingPlan.org is an independent comparison site for AI coding plan subscriptions. We track pricing and features across major platforms so developers can find the best plan for their workflow.
+CodingPlan.org is an independent comparison site tracking AI coding plans, Q4 2026 frontier models (GLM-5.4, MiniMax M4, Kimi K3.1 Pro, Qwen4-Max, MiMo-V2.6-Pro, GPT-6.2 Astra/Sol, Claude Fable 5.2 / Opus 5.5, Gemini 4 Neon/Carbon), and 12 major AI coding agents.
 
-## Pages
+## Core Hubs & Pages
 
-- [Chinese Homepage](https://codingplan.org): 国内 AI 编程套餐对比 — 智谱 GLM、MiniMax、Kimi、火山引擎方舟、阿里云百炼、小米 MiMo、OpenCode Go
-- [English Homepage](https://codingplan.org/en): International AI coding plan comparison — Claude Code, GLM, MiniMax, Kimi, Qwen
-- [Deals & Invite Codes](https://codingplan.org/deals): Current discounts, invite codes and first-purchase offers across platforms
-- [Leaderboard](https://codingplan.org/leaderboard): Price-performance ranking of all 9 platforms with entry price, quota scale and model lineup
-- [Changelog](https://codingplan.org/changelog): Timeline of pricing, model and availability changes across platforms
-- [GLM vs Kimi](https://codingplan.org/blogs/glm-vs-kimi): Zhipu GLM Coding Plan vs Kimi Code Plan head-to-head comparison
-- [Claude vs GLM (EN)](https://codingplan.org/en/blogs/claude-vs-glm): Claude Code vs GLM Coding Plan comparison
--  [Agent: Claude Code](https://codingplan.org/agents/claude-code): Which coding plans work with Claude Code
--  [Agent: Codex](https://codingplan.org/agents/codex): Codex CLI supported plans and setup
--  [Agent: OpenCode](https://codingplan.org/agents/opencode): Open-source agent and the Go subscription
--  [Agent: Cursor](https://codingplan.org/agents/cursor): Cursor BYOK plans
--  [Agent: Cline](https://codingplan.org/agents/cline): VS Code agent supported plans
--  [Agent: Roo Code](https://codingplan.org/agents/roo-code): Roo Code supported plans
-- [Model: GLM-5.2](https://codingplan.org/models/glm-5.2): #1 open-source coding model review
-- [Model: Kimi K3](https://codingplan.org/models/kimi-k3): 2.8T flagship review
-- [Model: MiniMax M3](https://codingplan.org/models/minimax-m3): Multimodal flagship review
-- [Model: Doubao-Seed-2.1-turbo](https://codingplan.org/models/doubao-seed-2.1-turbo): ByteDance high-speed coding model
-- [Model: DeepSeek V4](https://codingplan.org/models/deepseek-v4): Pro/Flash value review
-- [Model: Qwen3.5-Plus](https://codingplan.org/models/qwen3.5-plus): Alibaba Qwen3.5 series review
-- [Model: Kimi K2.7](https://codingplan.org/models/kimi-k2.7): Previous flagship value review
-- [Model: GLM-5-Turbo](https://codingplan.org/models/glm-5-turbo): Fast tier review
-- [What is a Coding Plan](https://codingplan.org/blogs/what-is-coding-plan): Concept explainer, billing models and quota mechanics
-- [Cheapest Coding Plan](https://codingplan.org/blogs/cheapest-coding-plan): Entry price ranking with unit-cost analysis
-- [Best Coding Plan](https://codingplan.org/blogs/best-coding-plan): Scenario-based recommendations
-- [Guide: Claude Code with GLM](https://codingplan.org/blogs/claude-code-with-glm): Setup tutorial for Zhipu GLM endpoints
-- [Guide: Claude Code with Kimi](https://codingplan.org/blogs/claude-code-with-kimi): Setup tutorial for Moonshot endpoints
-- [Guide: Claude Code with Volcengine](https://codingplan.org/blogs/claude-code-with-volcengine): Setup tutorial for Ark multi-model endpoints
-- [OpenCode Go](https://codingplan.org/plans/opencode-go): 18 open-source models, $5 first month, then $10/mo, 6x usage value
-- [Zhipu GLM](https://codingplan.org/plans/zhipu): GLM models, tiers, weekly Credits and MCP tools
-- [MiniMax](https://codingplan.org/plans/minimax): M3 token plans, concurrency and multimodal quotas
-- [Kimi](https://codingplan.org/plans/kimi): K3 plans, member benefits and Agent clusters
-- [Volcengine Ark](https://codingplan.org/plans/volcengine): Multi-model plans and Auto routing
-- [Alibaba Cloud Bailian](https://codingplan.org/plans/aliyun): Qwen and third-party model plan availability
-- [Xiaomi MiMo](https://codingplan.org/plans/xiaomi): Credit-based MiMo token plans
-- [Baiyun Zhisuan](https://codingplan.org/plans/baiyunzhisuan): Pay-as-you-go API with referral coupons
+- [Chinese Homepage](https://codingplan.org): 2026 年 12 月 9 平台 AI Coding Plan 横评
+- [English Homepage](https://codingplan.org/en): International AI coding plan comparison — Claude Ultra, GLM-5.4, OpenCode Go, MiniMax M4, Kimi K3.1 Pro, Qwen4-Max
+- [Deals & Invite Codes](https://codingplan.org/deals): Verified Dec 2026 promotions (Volcengine Agent Plan ¥9.9, Bailian ¥19.5, GLM 30% annual, MiniMax off-peak 2×)
+- [Leaderboard](https://codingplan.org/leaderboard): Price-performance ranking of all 9 platforms
+- [Changelog](https://codingplan.org/changelog): Reverse-chronological 2026 timeline of launches, price cuts, rebrands and retirements
+- [Models Hub (17 Models)](https://codingplan.org/models): All 17 coding model reviews and sunset migration guides
+- [Agents Hub (12 Agents + 8 Emerging)](https://codingplan.org/agents): All 12 AI coding agent guides + emerging ecosystem overview
 
-## Platforms Covered
+## New Q4 2026 Frontier Model Pages
 
-### International (English page)
+- [GLM-5.4](https://codingplan.org/models/glm-5.4): Zhipu Loop Transformer flagship (Nov 23), 1M native multimodal, 1.5× effective Coding Plan usage vs 5.3
+- [MiniMax M4](https://codingplan.org/models/minimax-m4): 2.74T/66B MoE (Dec 3), #1 open-source on 27/30 benchmarks, no 5h cap on M Plan
+- [Kimi K3.1 Pro](https://codingplan.org/models/kimi-k3.1-pro): Open-weights 2.8T flagship (Oct 23), 65.7% Terminal-Bench 4.0, replacing K3 (sunsetting Dec 18)
+- [Qwen4-Max](https://codingplan.org/models/qwen4-max): Alibaba 2.4T/71B GDN+QSA flagship (Nov 16), 75.7 DeepSWE v1.1, ~60% lower task cost
+- [MiMo-V2.6-Pro](https://codingplan.org/models/mimo-v2.6-pro): Xiaomi 1.02T MIT open-source omnibimodal model, 71.9 DeepSWE v1.1, 89.9 Terminal Bench 2.1
+- [GPT-6.2 Astra & Sol](https://codingplan.org/models/gpt-6.2): OpenAI Nov 17 flagships with 4.5× Ultrafast and doubled ChatGPT Pro ($100/$200/$500) quotas
+- [Claude Fable 5.2 & Opus 5.5](https://codingplan.org/models/claude-fable-5.2): Anthropic frontier lineup (49.1% FrontierCode 2.0) with Max & Ultra (no 5h cap)
+- [Gemini 4 Neon & Carbon](https://codingplan.org/models/gemini-4-neon): Google Gemini 4 periodic-table lineup (Neon #1 AA Coding Agent 58.6)
+- [DeepSeek V4.1 Flash / V4 Pro](https://codingplan.org/models/deepseek-v4): 552B open-weights V4.1-Flash-1017, 1M + vision, ¥0.02/M off-peak cache hit
 
-- **Claude Code** by Anthropic: $20–$200/mo. Models: Opus 4.7, Sonnet 4.6, Sonnet 4.5, Haiku 4.5. The gold standard for AI coding.
-- **GLM Coding Plan** by Zhipu AI (Z.ai): $18–$168/mo (yearly $12.6–$117.6/mo, -30%). Models: GLM-5.2, GLM-5.1, GLM-5-Turbo, GLM-5, GLM-4.7. Weekly Credits (Lite 10K / Pro 60K / Max 140K). 4 MCP tools included. GLM-5.2 is #1 open-source & #2 global on LMArena Code.
-- **MiniMax Token Plan**: $10–$80/mo. Models: M3, M2.7, M2.7-highspeed. Up to 100+ TPS inference speed. 4 tiers (Starter / Plus / Max / Max HS).
-- **Kimi Code Plan** by Moonshot AI: $0–$99/mo (5 tiers). Model: Kimi K3 (2.8T params, 1M context, launched 2026/7/17) + K2.6. 100 TPS, weekly quota refresh.
-- **Qwen Coding Plan** by Alibaba Cloud: $10–$50/mo. Models: Qwen3.5-Plus, Qwen3-Max, Qwen3-Coder, GLM-5, Kimi-K2.5, MiniMax-M2.5. Multi-model switching.
+## AI Coding Agent Pages (12)
 
-### OpenCode Go
+- [Claude Code](https://codingplan.org/agents/claude-code): v2.1.341+, Desktop/Cloud/Agent Teams/Plugins/Mods, Pro/Max/Ultra & 8+ China plans
+- [OpenAI Codex](https://codingplan.org/agents/codex): CLI v0.166.0+ / Desktop / Cloud / Auto-review, GPT-6.2 & `wire_api = "responses"` BYOK
+- [OpenCode 2.0](https://codingplan.org/agents/opencode): 230K+ star MIT open-source agent + OpenCode Go/Plus/Teams (37 live models)
+- [Google Antigravity](https://codingplan.org/agents/antigravity): Google’s agent-first platform replacing Gemini CLI; Orchestrator & `/swarm`, Pro $19.99 includes Gemini 4 + Claude 5.5
+- [Cursor](https://codingplan.org/agents/cursor): Rebranded to The X Subscription (Oct 12: Plus $8 / Premium $30 / Super $100 / Ultra $200); Grok & Composer 2.5 pool only
+- [GitHub Copilot](https://codingplan.org/agents/github-copilot): AI Credits tiers (Pro $10 / Pro+ $39 / Max $100), built-in Claude Code & Codex agents, BYOK CLI
+- [TRAE](https://codingplan.org/agents/trae): ByteDance unified Agent+IDE (TraeCode+TraeWork merged), 21 models, zero-credit BYOK
+- [Qoder](https://codingplan.org/agents/qoder): Alibaba client + Experts Mode (Quest retired Oct 15), 0.4× Qwen4-Max & free BYOK
+- [WorkBuddy / CodeBuddy](https://codingplan.org/agents/workbuddy): Tencent unified coding+office credits, 16 models incl. Hy4/GLM-5.4/M4 & Tencent Token Plan preset
+- [Cline](https://codingplan.org/agents/cline): v4.1.28 across IDE/CLI/Desktop/Cloud/Kanban + $9.99 ClinePass + Plugins Hub
+- [Kilo Code](https://codingplan.org/agents/kilo-code): Leading open-source Roo Code successor rebuilt on OpenCode MIT, `~/.roo/` migration
+- [Roo Code (Sunset Archive)](https://codingplan.org/agents/roo-code): Officially sunset May 15, 2026; migration guide to Kilo Code & Cline
 
-- **OpenCode Go** by Anomaly: $5 first month, then $10/mo with 6x usage value. 18 open-source models: Grok 4.5, GLM-5.2, GLM-5.1, GPT 5.6 Luna, Kimi K3/K2.7 Code/K2.6, MiMo-V2.5/-Pro, MiniMax M3/M2.7, Qwen3.8 Max/Qwen3.7 Max/Plus/Qwen3.6 Plus, DeepSeek V4 Pro/V4 Flash, Hy3. Dollar-based limits ($12/5h, $30/week, $60/month). OpenAI / Anthropic compatible APIs work with OpenCode or any agent.
+## Platforms Covered (Dec 2026 Snapshot)
 
-### China (Chinese page)
+### International (English)
+- **Claude Code**: Pro $20 ($17/yr), Max $100 (+$100 API), Ultra $200 (formerly Max 20x, no 5h cap on verified accounts, 10× weekly, +$200 API). Models: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5.
+- **GLM Coding Plan (Z.ai)**: Lite $18 / Pro $80 / Max $168 (yearly -30% from $12.6/mo). GLM-5.4 (1.5× usage vs 5.3), GLM-5.3, GLM-5.3-Flash (50% off through Dec 24), 50% off-peak Credits.
+- **OpenCode Go**: Go $10/mo ($9 yearly), Go Plus $40/mo ($36 yearly), Go Teams $20/member/mo. 37 live API models (GLM-5.4, MiniMax M4, Kimi K3.1 Pro, Qwen4 Max, Step-5, DeepSeek V4.1 Flash, Hy4, MiMo-V2.6) + 4 free fallback models.
+- **MiniMax M Plan**: Go $22 / Explore $55 / Build $132 / Scale $200 (yearly 10-for-12). M4 (weekly-only, no 5h cap), M3.1 Flash, H3 video/image; Scale removes 5h caps across all models.
+- **Kimi Code**: Plus $19 / Pro $39 / Max $99 / Ultra $199 (yearly -20%). Open-weights K3.1 Pro & Highspeed (Pro+ 1M context), no weekly cap, non-expiring Extra Usage; legacy K3 sunsets Dec 18.
+- **Alibaba Cloud Qwen Token Plan**: Upgraded Nov 9 to Lite ¥39 (¥19.5 1st mo) / Essential ¥79 / Standard ¥139 / Pro ¥312 (cut from ¥499), 20K–200K Credits/mo, Qwen4-Max GA & GLM-5.4.
 
-- **智谱 GLM**: ¥118–¥1078/月（连包年 7 折后约 ¥94.4–¥862.4/月）. Models: GLM-5.2, GLM-5.1, GLM-5-Turbo, GLM-5, GLM-4.7. 4 类 MCP 工具内置，每周 Credits 制度.
-- **MiniMax**: ¥49–¥469/月. Models: M3, M2.7, M2.7-highspeed, M2.5, H3, Speech 2.8, Music 3.0. 全模态共享额度，1M 上下文.
-- **Kimi**: ¥49–¥699/月（5 档 Adagio/Andante/Moderato/Allegretto/Allegro）. Model: Kimi K3 (2026/7/17 发布) + K2.6. Moderato 起 K3 可用，Allegro 解锁 1M 超长对话.
-- **火山引擎方舟**: 限时 9.9 元起（刊例 ¥40/月，受邀再 9.5 折）. 8+ 款模型自由切换，Auto 模式，GLM-5.2 等热门模型限时加量 4 倍.
-- **小米 MiMo**: ¥39–¥659/月（包年 88 折）。V2.5 全系列模型 + MiMo Claw 正式版（加购 ¥233.80/年）。5/26 起全档 Credits 升级 5-8 倍（492-9,840 亿/年）.
-- **阿里云百炼**: ¥40–¥200/月. 千问系列 + 第三方模型，Lite 已停售，Pro 每日限量抢购.
-- **腾讯云 Coding Plan**: 已下线（2026/4/22），仅历史参考.
-- **白云智算**: 按量 API，无固定月费；注册实名 ¥150 + 首调 ¥300 代金券.
+### China (Chinese)
+- **智谱 GLM**: ¥118 / ¥538 / ¥1,078 连续包月（包季 8 折 ¥94.4 起，包年 7 折 ¥82.6 起），GLM-5.4（1.5× 用量）+ 非高峰 5 折 + 4 类 MCP。
+- **MiniMax M Plan**: Go ¥49 / Explore ¥119 / Build ¥469 / Scale ¥1,299（年付买 10 送 2），M4 仅扣周额度免 5h 限，MiniMax Code 闲时 23:00–09:00 翻倍。
+- **Kimi 新会员**: Go ¥49（不含编程）/ Plus ¥99 / Pro ¥199 / Max ¥699 / Ultra ¥1,399，K3.1 Pro 开源旗舰，取消周限额，永不过期加油包。
+- **火山引擎方舟**: Coding Plan ¥40/¥200 常规价；Agent Plan Small ¥9.9 / Medium ¥49.9 首两月 2.5 折延至 2027/3/31，聚合 GLM-5.4 / K3.1 Pro / MiniMax M4 / DS V4.1（3 折）+ 6 大 Harness。
+- **阿里云百炼 Token Plan**: Lite ¥39（首月 ¥19.5）/ Essential ¥79 / Standard ¥139 / Pro ¥312，20K–200K Credits/月，Qwen4-Max + GLM-5.4。
+- **小米 MiMo Token Plan**: ¥39 / ¥99 / ¥329 / ¥659（包年 88 折 ¥408 起），MIT 开源 V2.6-Pro/Flash，全档无 5h/周限额，夜间 0.8×。
+- **腾讯云（旧版归档 / 新版 TokenHub）**: 旧 Coding Plan 已下线，官方已推出 TokenHub Token Plan（通用版 ¥39 起 / Hy 专属版 ¥28 起，含混元 Hy4）。
+- **白云智算**: 按量 API，注册实名+首调最高领 ¥450 代金券。
 
-Prices and quotas can change. Verify current information on each provider's official website.
+Last verified: 2026-12-10. Verify live checkout prices on each provider's official website.

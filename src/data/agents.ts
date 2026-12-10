@@ -1,89 +1,81 @@
 /**
- * [INPUT]: 依赖 content-page 的 defineContentPage 装配器与 plans.ts 各平台 tools 清单
- * [OUTPUT]: 对外提供 6 个 AI 编程智能体页数据（Claude Code/Codex/OpenCode/Cursor/Cline/Roo Code）
- * [POS]: data 的工具意图承接层，承接「工具名 + 价格/配置/coding plan」查询并导向平台详情
+ * [INPUT]: 依赖 content-page 的 defineContentPage 装配器与 agents-new 的 6 款新增智能体数据
+ * [OUTPUT]: 对外提供全站 12 个 AI 编程智能体页数据、agentSlugs、agentsBySlug 与 getAgent 查询函数
+ * [POS]: data 的工具意图承接层与统一聚合入口，承接「智能体名 + 价格/配置/coding plan」查询并导向平台详情
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
+import type { ContentPageData } from '../types'
+import { newAgentsBySlug } from './agents-new'
 import { defineContentPage } from './content-page'
-
-export const agentSlugs = ['claude-code', 'codex', 'opencode', 'cursor', 'cline', 'roo-code'] as const
 
 export const claudeCodeTool = defineContentPage({
   slug: 'claude-code',
   accent: 'red',
   seo: {
-    title: 'Claude Code 用哪个 Coding Plan？2026 价格 / 支持套餐 / 配置入口全解',
-    description: 'Claude Code 支持的 Coding Plan 汇总：官方订阅 Pro $20 起，或接入智谱 GLM（年付 ¥94.4/月）、Kimi（¥99/月起）、火山方舟（¥9.9 起）、MiniMax、阿里云、OpenCode Go 等国内套餐。含各平台配置教程入口与选购建议。',
+    title: 'Claude Code 用哪个 Coding Plan？2026 Ultra 订阅、Agent Teams 与国内套餐全解',
+    description: 'Claude Code（v2.1.341+）最新全解：官方订阅 Pro $20 / Max $100 / Ultra $200（取消 5h 限额）+ Fable 5.2 / Opus 5.5，支持 Desktop、Cloud Sessions、Agent Teams、Plugins 与 Mods；同时支持 8+ 国内 Coding Plan（GLM-5.4 / MiniMax M4 / K3.1 Pro / Qwen4-Max）兼容端点接入。',
     canonical: 'https://codingplan.org/agents/claude-code',
     locale: 'zh-CN',
     ogType: 'article',
   },
   hero: {
-    badge: '工具 · Claude Code',
+    badge: '终端/桌面/云端 · Claude Code',
     title: 'Claude Code',
     highlight: '用哪个 Coding Plan？',
-    description: 'Claude Code 是 Anthropic 官方终端/IDE 编程智能体，也是当前生态最成熟的 AI 编码工具。它既可以用官方订阅，也可以通过 Anthropic 兼容端点接入几乎全部国产 Coding Plan。',
+    description: 'Anthropic 官方编程智能体已演进为 CLI（v2.1.341+）+ Desktop + IDE + Cloud Sessions 全形态，支持 Subagents、Agent Teams、Mods 钩子与本地 Computer Use。既可用官方 Pro/Max/Ultra，也可通过环境变量无缝接入 8+ 国产 Coding Plan。',
     stats: [
-      { value: '$20', label: '官方订阅起价' },
-      { value: '7+', label: '可接国内套餐' },
-      { value: '终端+IDE', label: '运行形态' },
+      { value: '$20 / $200', label: 'Pro / Ultra（免 5h 限）' },
+      { value: '8+', label: '可接国内套餐' },
+      { value: 'v2.1.341+', label: '支持 Fable 5.2' },
     ],
   },
   sections: [
     {
-      title: '两种用法',
+      title: '2026 年底新特性与两种用法',
       cards: [
-        { icon: '🌍', title: '官方订阅（国际）', description: 'Claude Pro $20/月（年付 $17）含 Claude Code 与 Opus 5.5 / Sonnet 5；Max $100/$200 提供 5x/20x 用量与高峰优先，Fable 5.1 在 Max 上最多用周额度的 50%（Pro 需额外 Usage credits）。' },
-        { icon: '🇨🇳', title: '国内套餐接入', description: '智谱、Kimi、火山、MiniMax、阿里云、小米、OpenCode Go 均官方列明支持 Claude Code，设置两个环境变量即可切换。' },
+        { icon: '🌍', title: '官方订阅（Pro / Max / Ultra）', description: 'Pro $20（年付 $17）含 Opus/Sonnet/Haiku 5.5（Fable 5.2 需按量 Usage Credits）；Max $100（5× + $100 API）；Ultra $200（已验证免 5h 限 + 10× 周 + $200 API）。' },
+        { icon: '🇨🇳', title: '国内 Coding Plan 兼容端点', description: '通过 ~/.claude/settings.json 设置 ANTHROPIC_BASE_URL 与 AUTH_TOKEN，无缝跑 GLM-5.4、MiniMax M4、Kimi K3.1 Pro、Qwen4-Max、DeepSeek V4.1 与 OpenCode Go。' },
+        { icon: '🐝', title: 'Subagents & Agent Teams', description: '支持 .claude/agents/ 独立子代理与实验性 Agent Teams（1 个 Lead 协调多独立会话双向通信）；11/30 起 Skills/Connectors/Plugins 统一归口为 Plugins。' },
+        { icon: '☁️', title: 'Desktop / Cloud / Mods / Computer Use', description: '支持桌面端与手机远程控制（Remote Control）、云端续跑（Cloud Sessions）、TypeScript Mods 钩子、无人值守权限策略与本地 Computer Use。' },
       ],
     },
     {
-      title: '支持的国内 Coding Plan（按入门价）',
-      description: '数据取自各平台官网工具清单，点击平台名查看套餐详情。',
+      title: '支持 Claude Code 的国内与国际聚合套餐（2026 年 12 月）',
+      description: '数据取自各平台官网最新清单，点击平台名查看完整细则。',
       table: {
-        columns: ['平台', '入门价', '旗舰模型', '额度口径'],
+        columns: ['平台', '入门价', '核心旗舰模型', '额度口径'],
         featuredColumn: 1,
         rows: [
-          ['火山引擎方舟', '¥9.9/月起', '6+ 款可切换 + Auto', '5h + 周 + 月三重窗口'],
-          ['Kimi Code Plan', '¥99/月起', 'K3 / K2.8 Preview', '5h 滚动窗口'],
-          ['MiniMax Token Plan', '¥49/月', 'M3 / M2.7', '6亿+ token/月'],
-          ['小米 MiMo', '¥39/月', 'MiMo-V2.6 系列', 'Credits 年度制'],
-          ['OpenCode Go', '$10/月', '32 款模型', '5h $12 / 月 $60'],
-          ['智谱 GLM', '¥118/月', 'GLM-5.3', '10K-140K Credits/周'],
-          ['阿里云百炼', '¥39/月起', 'Qwen3.8-Max', '11,500-180,000 Credits/月'],
-          ['白云智算', '按量 API', '多模型', 'token 后付费'],
+          ['火山引擎方舟 Agent Plan', '¥9.9/月起（首两月）', 'GLM-5.4 / K3.1 Pro / M4 / DS V4.1（3 折）', '20K–500K AFP/月 + 6 大 Harness'],
+          ['阿里云百炼 Token Plan', '¥19.5 首月 / ¥39', 'Qwen4-Max / GLM-5.4 / DS V4.1', '20K–200K Credits/月'],
+          ['小米 MiMo Token Plan', '¥39/月（年付 ¥34）', 'MiMo-V2.6-Pro（MIT 开源 1T）', '41–820 亿/月 · 无 5h/周限额'],
+          ['MiniMax M Plan', '¥49/月（年付 ¥490）', 'MiniMax M4 / M3.1 Flash', 'M4 免 5h 限 · Scale 全免 5h 限'],
+          ['OpenCode Go', '$10/月（年付 $9）', '37 款（GLM-5.4/M4/K3.1 Pro/Qwen4）', '共享池 $15–$400/模型 + 4 免费'],
+          ['智谱 GLM Coding Plan', '¥118/月（包年 ¥82.6）', 'GLM-5.4（1.5× 用量）/ 5.3-Flash', '2K–28K/5h · 10K–140K/周'],
+          ['Kimi 新会员（Plus 起）', '¥99/月（年付 ¥79）', 'Kimi K3.1 Pro / K2.8 Preview', '5h 滚动 + 月共享池（无周限额）'],
+          ['白云智算（按量 API）', '¥0 月费（领 ¥450 券）', '多厂商聚合 API', '按 token 后付费'],
         ],
-        rowLinks: ['/plans/volcengine', '/plans/kimi', '/plans/minimax', '/plans/xiaomi', '/plans/opencode-go', '/plans/zhipu', '/plans/aliyun', '/plans/baiyunzhisuan'],
+        rowLinks: ['/plans/volcengine', '/plans/aliyun', '/plans/xiaomi', '/plans/minimax', '/plans/opencode-go', '/plans/zhipu', '/plans/kimi', '/plans/baiyunzhisuan'],
       },
     },
     {
-      title: '怎么选',
+      title: '合规与选型提醒',
+      warning: 'Anthropic 明确禁止第三方 Harness（如 OpenCode、OpenClaw 等）冒充或复用 Claude 订阅 OAuth 凭证；但使用官方 Claude Code 客户端接国产兼容 API 端点完全合规，只是 Computer Use / Chrome 联动等官方特性在第三方端点下不可用。',
       highlights: [
-        '要 Opus 5.5 / Fable 5.1 原生体验：官方 Pro $20/月起，年付约 ¥146/月',
-        '要最强国产旗舰：智谱 GLM-5.3/5.2（年付 ¥94.4/月），Terminal-Bench / LMArena 代码榜开源第一',
-        '最便宜跑起来：火山 ¥9.9 首购或 Kimi Plus 年付 ¥79/月（Kimi 编程需 Plus 起）',
-        '要 1M 上下文：Kimi Pro ¥199/月起（K3），或 GLM 全系',
-        '多模型轮换：火山方舟一份额度切 6+ 款模型',
-      ],
-    },
-    {
-      title: '配置入口',
-      paragraphs: [
-        '接入国内套餐只需把 ANTHROPIC_BASE_URL 与 ANTHROPIC_AUTH_TOKEN 指向对应厂商的 Anthropic 兼容端点。本站已备好三篇逐平台教程：智谱 GLM、Kimi、火山方舟，含环境变量、模型选择与常见报错排查。',
+        '使用官方 Fable 5.2 请先将 Claude Code CLI 升级至 v2.1.321+',
+        '低预算跑国产旗舰：火山方舟 Agent Plan Small 首两月 ¥9.9 或百炼 Lite 首月 ¥19.5',
+        '免 5 小时限额连续冲刺：官方选 Claude Ultra ($200)，国产选小米 MiMo（¥39 起）或 MiniMax M4（¥49 起）',
       ],
     },
   ],
   faqs: [
-    { question: 'Claude Code 本身收费吗？', answer: '工具免费，消耗的是背后订阅额度：官方订阅消耗 Claude 额度，接入国内套餐则消耗对应 Coding Plan 额度。' },
-    { question: '国内套餐接 Claude Code 违反条款吗？', answer: '不违反。智谱、Kimi、火山、MiniMax 等均官方列明支持 Claude Code 并提供兼容端点，属于厂商主动兼容。' },
-    { question: '用国产套餐和官方订阅体验差在哪？', answer: '模型不同：官方是 Opus 5.5 / Fable 5.1，国产是 GLM-5.3/5.3-Flash/K3/M3/V2.6 等。工具功能（终端、IDE 插件、MCP）基本一致；官方的 extended thinking 与跨会话记忆部分依赖模型能力。' },
-    { question: '可以多个套餐随时切换吗？', answer: '可以，切换只是改环境变量；配合 ccswitch 等工具可一键切换多套配置。' },
+    { question: 'Claude Code 接国产套餐稳定吗？支持哪些配置？', answer: '非常成熟。智谱、Kimi、MiniMax、火山方舟、百炼、小米、OpenCode Go 均提供原生 Anthropic Messages 兼容端点，配置 ANTHROPIC_BASE_URL 与 AUTH_TOKEN 后即可正常使用代码编辑、终端执行、MCP 与 Subagents。' },
+    { question: 'Claude Code 和 Cowork 是什么关系？', answer: 'Cowork 面向通用办公与桌面任务（2026/12 起 Team 版支持 Chat 与 Cowork 统一体验），Claude Code 聚焦专业软件工程；两者共享底层账号额度、Plugins 与 Skills。' },
   ],
   related: [
-    { kind: '教程', title: 'Claude Code 配置智谱 GLM', description: '五分钟接入教程。', href: '/blogs/claude-code-with-glm' },
-    { kind: '教程', title: 'Claude Code 配置 Kimi', description: '含档位要求与端点配置。', href: '/blogs/claude-code-with-kimi' },
-    { kind: '教程', title: 'Claude Code 接入火山方舟', description: '多模型 + Auto 调度。', href: '/blogs/claude-code-with-volcengine' },
-    { kind: '对比', title: 'Claude vs GLM（英文）', description: '官方订阅与 GLM 正面对比。', href: '/en/blogs/claude-vs-glm' },
+    { kind: '模型', title: 'Claude Fable 5.2 & Opus 5.5', description: '最新模型与 Ultra 订阅权益全解。', href: '/models/claude-fable-5.2' },
+    { kind: '教程', title: 'Claude Code 配置智谱 GLM', description: '五分钟接入 GLM-5.4 教程。', href: '/blogs/claude-code-with-glm' },
+    { kind: '教程', title: 'Claude Code 接入火山方舟', description: '多模型与 Agent Plan 接入指南。', href: '/blogs/claude-code-with-volcengine' },
   ],
 })
 
@@ -91,66 +83,57 @@ export const codexTool = defineContentPage({
   slug: 'codex',
   accent: 'green',
   seo: {
-    title: 'Codex CLI 支持哪些 Coding Plan？2026 OpenAI Codex 配置与套餐选择',
-    description: 'OpenAI Codex CLI 编程智能体的套餐选择：ChatGPT Plus $20 内置，或通过自定义模型服务商接入阿里云百炼、MiniMax、小米 MiMo 等国内 Coding Plan。含各平台支持清单与配置要点。',
+    title: 'OpenAI Codex 指南 2026 - GPT-6.2 Astra/Sol、Pro 翻倍与 Responses 自定义接入',
+    description: 'OpenAI Codex 全形态解析（CLI v0.166.0+ / Desktop / IDE / Cloud + 免费 Auto-review）：ChatGPT Plus $20 起用 GPT-6.2 Astra & Sol，10/29 起 Pro $100/$200/$500 用量翻倍；附 wire_api="responses" 直连 Kimi / 智谱 / OpenCode Go 实测。',
     canonical: 'https://codingplan.org/agents/codex',
     locale: 'zh-CN',
     ogType: 'article',
   },
   hero: {
-    badge: '工具 · OpenAI Codex',
-    title: 'Codex',
-    highlight: '配哪个 Coding Plan？',
-    description: 'Codex 是 OpenAI 的终端/IDE 编程智能体（前身为开源 Codex CLI），ChatGPT 订阅内置；同时支持自定义模型服务商，国内已有多个 Coding Plan 官方列明支持。',
+    badge: 'OpenAI 全矩阵 · Codex',
+    title: 'OpenAI Codex',
+    highlight: 'GPT-6.2 与自定义 Provider 全解',
+    description: 'Codex 已形成开源 Rust CLI（13 万+ Stars）+ 全平台 Desktop App（支持实时语音与免费 Auto-review）+ IDE 插件 + Cloud 托管云端任务矩阵。CLI 升至 v0.166.0+ 即可用上 GPT-6.2 Astra & Sol。',
     stats: [
-      { value: '$8', label: 'ChatGPT Go 起' },
-      { value: '4+', label: '国内可接套餐' },
-      { value: 'OSS', label: 'CLI 开源' },
+      { value: '$20 / $100+', label: 'Plus / Pro 翻倍' },
+      { value: 'GPT-6.2', label: 'Astra & Sol 主力' },
+      { value: 'Responses', label: '自定义唯一协议' },
     ],
   },
   sections: [
     {
-      title: '官方列明支持的套餐',
-      description: '以各平台官网工具清单为准，点击查看详情。',
+      title: '官方订阅与兼容 Responses 协议的套餐清单',
+      description: 'Codex 已弃用旧 chat/completions，自定义 ~/.codex/config.toml 仅支持 wire_api = "responses" 协议。',
       table: {
-        columns: ['平台', '入门价', '支持说明'],
+        columns: ['平台', '入门价', 'Codex 接入与兼容说明'],
         featuredColumn: 1,
         rows: [
-          ['MiniMax M Plan', '¥49/月', '工具清单含 Codex CLI'],
-          ['阿里云百炼', '¥39/月起', '工具清单含 Codex'],
-          ['小米 MiMo', '¥39/月', '工具清单含 Codex'],
-          ['ChatGPT（官方）', '$8-20/月', 'Go $8 / Plus $20 内置 Codex'],
+          ['ChatGPT Plus / Pro（官方）', '$20 / $100–$500', '全端支持 GPT-6.2 Astra/Sol；Pro 10/29 翻倍且无 5h 限；Go $8 仅限桌面端 GPT-6 Luna'],
+          ['OpenCode Go', '$10/月（年付 $9）', '官方认证直连，/inference/go/openai/v1 自动转换 Responses 协议，畅用 37 款模型'],
+          ['Kimi 新会员（Plus 起）', '¥99/月 / $19', '原生支持 Responses 协议直连 K3.1 Pro 与 K2.8 Preview'],
+          ['智谱 GLM / Z.ai', '¥118 / $18', '原生支持 Responses 协议直连 GLM-5.4 / 5.3'],
+          ['火山方舟 / 百炼 / 小米 / MiniMax', '¥9.9–¥49 起', '官方工具清单含 Codex CLI；仅提供 chat/completions 的接口需经 LiteLLM 等本地桥接'],
         ],
-        rowLinks: ['/plans/minimax', '/plans/aliyun', '/plans/xiaomi', 'https://chatgpt.com/'],
+        rowLinks: ['/models/gpt-6.2', '/plans/opencode-go', '/plans/kimi', '/plans/zhipu', '/plans/volcengine'],
       },
     },
     {
-      title: 'Codex 的定位',
-      paragraphs: [
-        'Codex 与 ChatGPT 订阅深度绑定：Go（$8/月）与 Plus（$20/月）均可使用，模型为 GPT-6 家族（Astra / Sol 为 Plus/Pro 主推，Luna 面向 Free 与 Go 的桌面端）。相比 Claude Code 的终端优先，Codex 同时提供云端任务执行与代码审查工作流。',
-        '国内套餐接入依赖 Codex 的自定义 provider 能力（config.toml 指定 OpenAI 兼容端点与 Key）。MiniMax、阿里云、小米在官方文档中列明支持；其余平台若提供 OpenAI 兼容 API（如火山方舟、OpenCode Go），通常也可手动配置。',
-      ],
-    },
-    {
-      title: '怎么选',
-      highlights: [
-        '要 GPT-6 原生体验：ChatGPT Plus $20/月（Go $8 仅轻量使用，GPT-6 Luna 限桌面端）',
-        '国内低成本：小米 MiMo ¥39/月 或 MiniMax ¥49/月（均官方列明支持）',
-        '多工具混用：阿里云 Pro（Codex + Claude Code + Cursor 全支持）',
-        '注意：各家「支持」含义不同——官方适配 vs 兼容端点自配，购买前查平台文档',
+      title: 'Codex 核心特性与配置要点',
+      cards: [
+        { icon: '🖥️', title: 'Desktop + 语音 + Auto-review', description: '覆盖 macOS / Windows / Linux 桌面端，支持多 Agent 并行、ChatGPT Voice 实时语音驱动，以及免费不占额度的独立安全审查器 Auto-review。' },
+        { icon: '⚡', title: 'Ultrafast 4.5× 极速权限', description: 'Pro $200 解锁 GPT-6.2 Sol Ultrafast，Pro $500 全解锁 Astra & Sol Ultrafast；Pro 三档均赠等额 $100/$200/$500 月度 API 平台额度。' },
+        { icon: '🔧', title: '用户级 config.toml 配置', description: '自定义 Provider 须写入用户级 ~/.codex/config.toml（项目级不生效）并指定 wire_api = "responses"；Desktop 端切自定义源可能覆盖原生模型菜单。' },
       ],
     },
   ],
   faqs: [
-    { question: 'Codex CLI 免费吗？', answer: 'CLI 本身开源免费，但需要模型额度：ChatGPT 订阅内置，或接入国内套餐/OpenAI 兼容 API。' },
-    { question: 'Codex 和 Claude Code 选哪个？', answer: '深度终端工作流两者都强；Codex 胜在与 ChatGPT 生态整合（云端任务、代码审查），Claude Code 胜在国产套餐官方适配面更广。可都装，按任务切换。' },
-    { question: '火山方舟能接 Codex 吗？', answer: '方舟官方工具清单未列 Codex，但提供 OpenAI 兼容 API，技术上可通过自定义 provider 配置；稳定性以官方适配为准。' },
-    { question: 'ChatGPT Go 套餐能用 Codex 吗？', answer: 'Go（$8/月）可以使用 Codex，但用量窗口远小于 Plus；重度使用建议 Plus $20/月。' },
+    { question: '为什么我把国产 API 填进 Codex CLI 报错？', answer: '大概率是因为协议不匹配：新版 Codex 已弃用 chat/completions，只认 wire_api = "responses"。建议优先选原生支持 Responses 的 OpenCode Go、Kimi、智谱或 DeepSeek 官方接口，或通过 LiteLLM 做本地协议转换。' },
+    { question: 'ChatGPT Go ($8/月) 适合跑 Codex 吗？', answer: '仅限轻量尝鲜：Go 档只在桌面端逐步开放 GPT-6 Luna 且额度很小；要完整使用 CLI/IDE/Cloud 与 GPT-6.2 Astra/Sol 至少需要 Plus（$20/月）。' },
   ],
   related: [
-    { kind: '详情', title: 'MiniMax M Plan 详解', description: '官方支持 Codex CLI 的最低价套餐。', href: '/plans/minimax' },
-    { kind: '详情', title: '阿里云百炼详解', description: 'Codex + Claude Code 双支持。', href: '/plans/aliyun' },
-    { kind: '百科', title: 'Coding Plan 是什么？', description: '订阅制与按量 API 的区别。', href: '/blogs/what-is-coding-plan' },
+    { kind: '模型', title: 'GPT-6.2 Astra & Sol 评测', description: 'Pro 100/200/500 翻倍与 Ultrafast 细则。', href: '/models/gpt-6.2' },
+    { kind: '详情', title: 'OpenCode Go 详解', description: '免代理自动转 Responses 协议的多模型订阅。', href: '/plans/opencode-go' },
+    { kind: '工具', title: 'GitHub Copilot 指南', description: '付费版已直接内置 Codex 代理。', href: '/agents/github-copilot' },
   ],
 })
 
@@ -158,68 +141,58 @@ export const opencodeTool = defineContentPage({
   slug: 'opencode',
   accent: 'slate',
   seo: {
-    title: 'OpenCode 智能体详解 2026 - 免费开源 Agent + Go 订阅 $10/月怎么用',
-    description: 'OpenCode（opencode.ai）开源终端编程智能体详解：免费使用任意模型服务商、官方订阅 OpenCode Go $10/月享 6 倍用量（32 款模型）、支持的国内 Coding Plan 清单与配置方式。',
+    title: 'OpenCode 2.0 详解 2026 - 23 万星开源 Agent + Go / Plus / Teams 37 款模型',
+    description: 'OpenCode 2.0（v2.4.5，23 万+ Stars MIT 开源）全解：CLI/Desktop/Web/Mobile 全形态、新插件/权限/企业策略架构，支持零抽成 BYOK 或订阅 OpenCode Go（$10/$40/$20）畅用 GLM-5.4 / MiniMax M4 / K3.1 Pro 等 37 款模型。',
     canonical: 'https://codingplan.org/agents/opencode',
     locale: 'zh-CN',
     ogType: 'article',
   },
   hero: {
-    badge: '工具 · OpenCode',
-    title: 'OpenCode',
-    highlight: '开源编程智能体',
-    description: 'OpenCode 是模型无关的开源终端 Agent：不绑定任何厂商，接谁的 Key 就用谁的模型。它也有自己的订阅 OpenCode Go——$10/月打包 32 款模型。',
+    badge: '开源终端顶流 · OpenCode 2.0',
+    title: 'OpenCode 2.0',
+    highlight: '23 万星中立编程智能体',
+    description: '由 Anomaly 维护的 MIT 开源编程智能体（GitHub 23.1 万+ Stars），已于 2026/09 进化至 2.0 架构（当前 v2.4.5），覆盖 CLI、Desktop、Web 与移动端，零锁定接入任意国产套餐或官方 37 款模型的 OpenCode Go 订阅。',
     stats: [
-      { value: '免费', label: '工具本体' },
-      { value: '$10/月', label: 'Go 订阅' },
-      { value: '32 款', label: 'Go 含模型数' },
+      { value: '23 万+', label: 'GitHub Stars' },
+      { value: '$10 / $40', label: 'Go / Go Plus' },
+      { value: '37 款', label: 'Go 实时模型数' },
     ],
   },
   sections: [
     {
-      title: '两种打开方式',
+      title: 'v2 架构亮点与使用方式',
       cards: [
-        { icon: '🔑', title: '自带 Key（免费工具）', description: '把任意厂商的 API Key 或 Coding Plan 端点配进 OpenCode，工具本身零成本。' },
-        { icon: '🚀', title: 'OpenCode Go 订阅', description: '$10/月，享 5h $12 / 周 $30 / 月 $60 美元额度（约 6 倍），覆盖 GPT 6 Luna、GLM-5.3/5.3-Flash、Kimi K3、DeepSeek V4 等 32 款模型。' },
+        { icon: '🏗️', title: 'OpenCode 2.0 全新架构', description: '统一 cli.json 配置、全新插件与 Server API、有序 permissions 权限数组、model#variant 思考变体参数与企业 SSO/SCIM/预算策略；Kilo Code CLI 也已基于其 MIT 内核重构。' },
+        { icon: '🚀', title: 'OpenCode Go / Plus / Teams', description: 'Go $10（年付 $9）、Go Plus $40（年付 $36）、Go Teams $20/成员/月，一站覆盖 GLM-5.4、MiniMax M4、K3.1 Pro、Qwen4 Max、DeepSeek V4.1、Step-5 等 37 款模型 + 4 款免费兜底。' },
+        { icon: '🔑', title: '中立 BYOK + 订阅接管', description: '零抽成接入全部国产 Coding Plan 与按量 API，并支持接入 ChatGPT Plus/Pro 与 GitHub Copilot 订阅（注：Anthropic 官方订阅 OAuth 已因 ToS 移除）。' },
+        { icon: '📱', title: '跨端与移动端续跑', description: '提供原生 macOS/Win/Linux 桌面端、opencode pair Web 配对、官方 Mobile App 及开源社区移动客户端 kkcode.app。' },
       ],
     },
     {
-      title: '官方列明支持的国内套餐',
+      title: '最适合搭配 OpenCode 的套餐',
       table: {
-        columns: ['平台', '入门价', '接入方式'],
+        columns: ['平台', '入门价', '接入亮点'],
         featuredColumn: 1,
         rows: [
-          ['OpenCode Go（官方订阅）', '$10/月', '/connect 直接接入，模型 ID opencode-go/<model>'],
-          ['智谱 GLM', '¥118/月', 'OpenAI 兼容端点 + API Key'],
-          ['阿里云百炼', '¥39/月起', '工具清单官方支持'],
-          ['火山引擎方舟', '¥9.9/月起', '工具清单官方支持'],
-          ['MiniMax M Plan', '¥49/月', '工具清单官方支持'],
-          ['小米 MiMo', '¥39/月', '工具清单官方支持'],
-          ['白云智算', '按量 API', '任意兼容端点'],
+          ['OpenCode Go（官方）', '$10/月（年付 $9）', '/connect 一键开箱，GLM-5.3 月额高达 $200、DS V4.1 达 $100'],
+          ['火山引擎方舟 Agent Plan', '¥9.9/月起（首两月）', '工具清单官方支持，15+ 模型 + DS V4.1 3 折'],
+          ['阿里云百炼 Token Plan', '¥19.5 首月 / ¥39', '工具清单官方支持，Qwen4-Max + GLM-5.4'],
+          ['小米 MiMo Token Plan', '¥39/月（无 5h 限）', '工具清单官方支持，MIT 开源 V2.6 全系'],
+          ['MiniMax M Plan', '¥49/月', '工具清单官方支持，M4 免 5 小时限额'],
+          ['智谱 GLM / Kimi', '¥82.6 / ¥79 包年折月起', '原生兼容端点直连 GLM-5.4 / K3.1 Pro'],
         ],
-        rowLinks: ['/plans/opencode-go', '/plans/zhipu', '/plans/aliyun', '/plans/volcengine', '/plans/minimax', '/plans/xiaomi', '/plans/baiyunzhisuan'],
+        rowLinks: ['/plans/opencode-go', '/plans/volcengine', '/plans/aliyun', '/plans/xiaomi', '/plans/minimax', '/plans/zhipu'],
       },
-    },
-    {
-      title: '为什么选 OpenCode',
-      highlights: [
-        '不锁定厂商：一套配置多服务商切换，Codex/Claude Code 之外的中立选择',
-        'Go 订阅性价比：$60/月额度只收 $10，MiMo-V2.6-Flash 5h 可跑 3 万+ 次请求',
-        '移动端延伸：kkcode.app 提供 iOS/Android 客户端，手机上续写任务',
-        '隐私友好：多数模型 0 天数据保留、不用于训练',
-      ],
     },
   ],
   faqs: [
-    { question: 'OpenCode 和 OpenCode Go 是什么关系？', answer: 'OpenCode 是开源工具（免费）；OpenCode Go 是其官方推出的模型订阅（$10/月 6 倍用量）。工具可以不用 Go 订阅，Go 订阅也可以配合其他工具使用（兼容 OpenAI/Anthropic API）。' },
-    { question: 'OpenCode 免费能用吗？', answer: '工具免费，但需要模型：接自己的 API Key（按量付费）或任意已订阅的 Coding Plan；Go 订阅额度用尽后仍可用免费模型。' },
-    { question: '和 Claude Code 比怎么样？', answer: 'OpenCode 模型选择更自由、无厂商锁定；Claude Code 生态更成熟（MCP、IDE 插件、记忆）。重度终端用户两者并用很常见。' },
-    { question: 'Go 的 6 倍用量是什么意思？', answer: '月付 $10 获得 $60 美元计价的月度额度（另有 5h $12 / 周 $30 窗口），额度按模型单价消耗，等效约 6 倍于订阅费的价值。' },
+    { question: '不买 OpenCode Go 能用 OpenCode 2.0 吗？', answer: '完全可以。OpenCode 2.0 本体 MIT 开源免费，自带 13 款限免模型（仅限 OpenCode 客户端内使用）且可零抽成接入任意国产 Coding Plan 或 API Key。' },
+    { question: 'OpenCode 还能直接登录 Claude Pro/Max 订阅吗？', answer: '不能。Anthropic 自 2026/04 起禁止第三方 Harness 复用 Claude 订阅 OAuth，OpenCode 已移除该接入方式，但仍可通过标准 Anthropic API Key 或国产兼容端点使用。' },
   ],
   related: [
-    { kind: '详情', title: 'OpenCode Go 详解', description: '32 款模型与额度制度全解。', href: '/plans/opencode-go' },
-    { kind: '榜单', title: 'Coding Plan 性价比排行榜', description: 'Go 的单位成本排名依据。', href: '/leaderboard' },
-    { kind: '优惠', title: '优惠与邀请入口汇总', description: '各平台当前活动价。', href: '/deals' },
+    { kind: '详情', title: 'OpenCode Go 三档详解', description: 'Go / Plus / Teams 与 37 款模型配额明细。', href: '/plans/opencode-go' },
+    { kind: '工具', title: 'Kilo Code 指南', description: '基于 OpenCode 内核重构的 IDE+CLI 分支。', href: '/agents/kilo-code' },
+    { kind: '榜单', title: '性价比排行榜', description: '对比 OpenCode Go 与各国产套餐。', href: '/leaderboard' },
   ],
 })
 
@@ -227,73 +200,65 @@ export const cursorTool = defineContentPage({
   slug: 'cursor',
   accent: 'blue',
   seo: {
-    title: 'Cursor 用哪个 Coding Plan？2026 支持 API 接入的国产套餐清单',
-    description: 'AI IDE Cursor 接入国产 Coding Plan 指南：智谱 GLM、阿里云百炼、火山方舟、OpenCode Go 等官方列明支持 Cursor 的套餐清单、配置方式与模型选择建议。',
+    title: 'Cursor 新版 X Subscription 定价与 BYOK 限制全解 2026 - 旧 Pro $20 已停售',
+    description: 'Cursor 2026/10/12 重大改版核实：并入 The X Subscription（Free / Plus $8 / Premium $30 / Super $100 / Ultra $200），旧 Pro $20 归存量；周额度仅覆 Grok & Composer 2.5，用 Claude/GPT 另按 API 计费，BYOK 需 Premium 起。',
     canonical: 'https://codingplan.org/agents/cursor',
     locale: 'zh-CN',
     ogType: 'article',
   },
   hero: {
-    badge: '工具 · Cursor',
+    badge: '10/12 重大改版 · Cursor（X Subscription）',
     title: 'Cursor',
-    highlight: '配哪个 Coding Plan？',
-    description: 'Cursor 是最流行的 AI IDE 之一。除自带订阅外，它支持自定义 API Key——多数国产 Coding Plan 官方列明支持 Cursor，把 IDE 挂到套餐额度上。',
+    highlight: '新版 X Subscription 避坑与 BYOK 指南',
+    description: '2026 年 10 月 12 日 Cursor 正式切换为 The X Subscription（合并 Cursor + Grok + X Premium），旧版 Pro $20 停止新购！最关键的变化：新版周额度仅限 Grok 与自研 Composer 2.5，调用 Claude / GPT / Gemini 从第 1 次起就必须另按 API 扣费。',
     stats: [
-      { value: 'IDE', label: '产品形态' },
-      { value: '6+', label: '国内可接套餐' },
-      { value: 'API Key', label: '接入方式' },
+      { value: '$8 / $30', label: 'Plus / Premium 月价' },
+      { value: 'Composer 2.5', label: '自研 Agent 模型' },
+      { value: 'Premium 起', label: '解锁 BYOK & 云代理' },
     ],
   },
   sections: [
     {
-      title: '官方列明支持的套餐',
+      title: 'The X Subscription 个人五档全览（旧 Pro $20 已归 Legacy）',
+      warning: '重大计费变化：新版 X Subscription 套餐周池仅覆盖 Grok（4.7/4.6/4.5）与 Composer 2.5；使用 Claude 5.5 / GPT-6.2 / Gemini 4 等第三方模型完全不走套餐额度，从第 1 次请求起即按 API 原价从预付余额另扣！',
       table: {
-        columns: ['平台', '入门价', '接入方式'],
+        columns: ['档位', '月付 / 年付', '周池倍率', '模型、Cloud Agents 与 BYOK 权限'],
         featuredColumn: 1,
         rows: [
-          ['火山引擎方舟', '¥9.9/月起', 'OpenAI 兼容 API Key'],
-          ['智谱 GLM', '¥118/月', '工具清单官方支持'],
-          ['阿里云百炼', '¥39/月起', '工具清单官方支持'],
-          ['MiniMax M Plan', '¥49/月', '工具清单官方支持'],
-          ['OpenCode Go', '$10/月', 'OpenAI 兼容 API'],
-          ['小米 MiMo', '按平台清单', '部分档位支持'],
+          ['Free', '$0', '极有限', '有限体验，不含第三方模型'],
+          ['Plus', '$8/月（$80/年）', '1× 基准', '仅限 Grok 与 Composer 2.5（固定 Medium、无 Fast）；不支持 Auto、Cloud Agents、Bugbot 与 BYOK'],
+          ['Premium', '$30/月（$300/年）', '4× Plus', '解锁 Cloud Agents & Automations、Bugbot、Origin、BYOK，以及预付余额调用第三方模型'],
+          ['Super', '$100/月（$1,000/年）', '15× Plus', '高峰期优先访问 + 全套 Cloud Agents 与 Grok 权益'],
+          ['Ultra', '$200/月（$2,000/年）', '50× Plus', '最高周额度 + 新模型/产品最早体验（旧 Pro $20 仅存量保留）'],
         ],
-        rowLinks: ['/plans/volcengine', '/plans/zhipu', '/plans/aliyun', '/plans/minimax', '/plans/opencode-go', '/plans/xiaomi'],
+        rowLinks: ['https://cursor.com/en-US/pricing', 'https://cursor.com/en-US/pricing', 'https://cursor.com/en-US/pricing', 'https://cursor.com/en-US/pricing', 'https://cursor.com/en-US/pricing'],
       },
     },
     {
-      title: 'Cursor 的两种付费路线',
+      title: '自研模型 Composer 2.5 与 BYOK 接入国产套餐的真实限制',
       cards: [
-        { icon: '🧾', title: 'Cursor 自带订阅', description: 'Pro $20/月含额度与高级模型访问，配置零门槛。' },
-        { icon: '🔑', title: '自定义 API Key', description: '在设置里填国内套餐的 OpenAI 兼容端点与 Key，消耗 Coding Plan 额度，通常更便宜且模型可选。' },
+        { icon: '🎼', title: 'Composer 2.5 自研主力', description: '基于 Kimi K2.5 持续预训练 + 海量 Cursor 真实会话 RL 打造，主打长程 Agent 性价比（超额参考价 Standard $0.5/$2.5，默认 Fast $3/$15）。' },
+        { icon: '☁️', title: 'Cloud Agents 无额外 VM 费', description: '原 Background Agents 更名 Cloud Agents & Automations（Premium $30+ 可用），支持多端与 API 触发，不收额外算力费、仅按模型扣费。' },
+        { icon: '🚧', title: 'BYOK 三大限制须知', description: '① Plus $8 禁止 BYOK；② 自定义端点经 Cursor 服务端中转且无固定出口 IP（企业防火墙易 403）；③ Teams/Enterprise 下 BYOK 仍可能被叠加 Cursor Token Rate，且 Cloud Agents 往往扣按需余额。' },
       ],
     },
     {
-      title: '背景与生态',
-      paragraphs: [
-        'Cursor 基于VS Code 分叉，凭借深度索引与 Composer 多文件改写成为 AI IDE 的标杆产品。国产厂商普遍把 Cursor 列入官方支持清单，原因很简单：它的自定义 API Key 路径成熟，厂商只需提供 OpenAI 兼容端点即可接入，无需专门适配。',
-        '需要注意的是，Cursor 的部分招牌能力（如 Tab 补全、代码库索引）与自家模型和基础设施绑定，走 BYOK 路线时主要覆盖 Chat/Agent 对话链路；如果你重度依赖 Tab 补全，自带订阅仍是完整体验，国内套餐则作为对话与生成的额度池。',
-      ],
-    },
-    {
-      title: '怎么选',
+      title: '想要低成本配国产 Coding Plan？对比替代方案',
       highlights: [
-        'GLM-5.3/5.2 写码主力：智谱 Lite 年付 ¥94.4/月，Cursor + Claude Code 共享额度',
-        '多模型轮换：火山方舟一份额度切 6+ 款模型，¥9.9 起试',
-        '全模态补图：MiniMax M3 原生多模态，UI 截图理解',
-        '国际模型：OpenCode Go（GPT 6 Luna / K3 / GLM-5.3）$10/月',
+        '如果你已经持有 Cursor Premium ($30+)：可配火山方舟、智谱 GLM、百炼、MiniMax 或 OpenCode Go 的兼容端点作为本地对话池',
+        '如果你只是想零抽成把国产套餐塞进 IDE：新版 TRAE（免费版即支持完整 BYOK 且不扣积分）、Qoder（免费 BYOK）、Cline 与 Kilo Code 比 Cursor $30 起步门槛划算得多',
+        '如果你想要统一订阅含 Claude 5.5 + Gemini 4：Google Antigravity Pro（$19.99）或 GitHub Copilot Pro+（$39）在第三方旗舰模型上比 Cursor 新版友好得多',
       ],
     },
   ],
   faqs: [
-    { question: 'Cursor 接国内套餐麻烦吗？', answer: '不麻烦：Cursor Settings → Models → OpenAI API Key 处填厂商的 OpenAI 兼容端点与 Key 即可，与填 OpenAI Key 的路径相同。' },
-    { question: '接国内套餐后 Tab 补全还能用吗？', answer: 'Cursor 部分功能（如 Tab 自动补全）绑定自家模型；自定义 Key 主要作用于 Chat/Composer 的对话与生成。以 Cursor 官方说明为准。' },
-    { question: '哪个套餐对 Cursor 支持最好？', answer: '智谱、阿里云、火山、MiniMax 都在官方工具清单里点名 Cursor；阿里云支持的工具面最广（11+），火山胜在多模型。' },
+    { question: 'Cursor 还有 $20 的 Pro 套餐吗？', answer: '新用户已无法购买。2026/10/12 起 Cursor 切换为 The X Subscription（Plus $8 / Premium $30 / Super $100 / Ultra $200），老 Pro $20 用户转为 Legacy 存量保留。' },
+    { question: '买 Cursor Plus ($8) 能填国产 API Key 吗？', answer: '不能。官方明确 Plus ($8) 禁用 BYOK、Auto 与 Cloud Agents，只能使用内置的 Grok 与 Composer 2.5；要自带 API Key 至少需要 Premium ($30/月)。' },
   ],
   related: [
-    { kind: '工具', title: 'Claude Code 用哪个套餐', description: '终端党看这篇。', href: '/agents/claude-code' },
-    { kind: '详情', title: '智谱 GLM 详解', description: 'Cursor 官方支持的主力套餐。', href: '/plans/zhipu' },
-    { kind: '榜单', title: '性价比排行榜', description: '全部可接套餐价格对比。', href: '/leaderboard' },
+    { kind: '工具', title: 'TRAE 智能体指南', description: '免费版即享零扣分 BYOK 的 AI IDE 替代。', href: '/agents/trae' },
+    { kind: '工具', title: 'Google Antigravity 指南', description: '$19.99 直接包含 Gemini 4 + Claude 5.5。', href: '/agents/antigravity' },
+    { kind: '工具', title: 'Kilo Code 指南', description: 'VS Code / JetBrains 开源免费 BYOK 插件。', href: '/agents/kilo-code' },
   ],
 })
 
@@ -301,144 +266,154 @@ export const clineTool = defineContentPage({
   slug: 'cline',
   accent: 'orange',
   seo: {
-    title: 'Cline 支持哪些 Coding Plan？2026 VS Code 开源 Agent 配置指南',
-    description: 'VS Code 开源编程智能体 Cline 的套餐选择：智谱、阿里云、火山方舟、MiniMax、OpenCode Go 等官方支持 Cline 的国产 Coding Plan 清单、API Key 配置与模型建议。',
+    title: 'Cline 智能体详解 2026 - VS Code/Desktop/Cloud 全端 + ClinePass $9.99 + 国产套餐',
+    description: '开源编程智能体 Cline（v4.1.28）最新全解：已进化为 VS Code/JetBrains/CLI/Desktop/Cloud/Kanban 全端平台，集成 Plugins Hub 与 $9.99 ClinePass，零抽成支持 GLM-5.4、MiniMax M4、Kimi K3.1 Pro 与 DeepSeek V4.1。',
     canonical: 'https://codingplan.org/agents/cline',
     locale: 'zh-CN',
     ogType: 'article',
   },
   hero: {
-    badge: '工具 · Cline',
+    badge: '全端开源 Agent · Cline v4',
     title: 'Cline',
-    highlight: '配哪个 Coding Plan？',
-    description: 'Cline 是 VS Code 市场最受欢迎的开源编程 Agent 之一，自带 API Key 即用（BYOK），不强制订阅。国内主流 Coding Plan 均官方列明支持。',
+    highlight: 'IDE / Desktop / Cloud 全栈开源',
+    description: '从经典 VS Code 插件全面进化为多端开源平台：覆盖 VS Code & JetBrains（v4.1.28）、无头 CLI、开源 Desktop 桌面端、Cline Cloud 并行沙箱与多 Agent Kanban 看板，零订阅 BYOK 全系国产套餐或选用 $9.99/月 ClinePass。',
     stats: [
-      { value: '免费', label: '开源插件' },
-      { value: 'BYOK', label: '自带 Key' },
-      { value: '6+', label: '国内可接套餐' },
+      { value: '全端免费', label: 'IDE/CLI/Desktop' },
+      { value: '$9.99/月', label: '可选 ClinePass' },
+      { value: '10 并行', label: 'Cline Cloud 沙箱' },
     ],
   },
   sections: [
     {
-      title: '官方列明支持的套餐',
+      title: '2026 下半年核心进化',
+      cards: [
+        { icon: '🖥️', title: 'Cline Desktop & CLI & Cloud', description: '新增面向开源权重模型的 Cline Desktop（支持从 Claude Code & Codex 导入会话、定时任务与语音）；Cline Cloud 支持浏览器内最多 10 个并发任务自动提 PR；Kanban 提供多 Agent 看板。' },
+        { icon: '🧩', title: 'Plugins Hub & MCP 大结果缓存', description: '统一自动发现 ~/.agents/plugins/* 规范插件，内置 MCP 自动托管；超大工具输出改为按需缓存分页恢复（cline://cache/...），大幅节省上下文额度。' },
+        { icon: '💳', title: 'ClinePass $9.99 与实时模型目录', description: '推出可选低价开源订阅 ClinePass（$9.99/月，2–5× 用量）；Live Catalog 实时收录 Kimi K3.1 Pro、DeepSeek V4.1 Flash（1M）、GLM-5.3/5.4 与 MiniMax M3.1/M4。' },
+      ],
+    },
+    {
+      title: '官方列明支持 Cline 的 Coding Plan',
       table: {
         columns: ['平台', '入门价', '接入方式'],
         featuredColumn: 1,
         rows: [
-          ['火山引擎方舟', '¥9.9/月起', 'OpenAI 兼容端点'],
-          ['小米 MiMo', '¥39/月', '工具清单官方支持'],
-          ['MiniMax M Plan', '¥49/月', '工具清单官方支持'],
-          ['OpenCode Go', '$10/月', 'OpenAI/Anthropic 兼容'],
-          ['智谱 GLM', '¥118/月', '工具清单官方支持'],
-          ['阿里云百炼', '¥39/月起', '工具清单官方支持'],
+          ['火山引擎方舟 Agent Plan', '¥9.9/月起（首两月）', 'OpenAI / Anthropic 兼容端点'],
+          ['阿里云百炼 Token Plan', '¥19.5 首月 / ¥39', '工具清单官方支持（Qwen4-Max + GLM-5.4）'],
+          ['小米 MiMo Token Plan', '¥39/月（无 5h 限）', '工具清单官方支持（V2.6 全系）'],
+          ['MiniMax M Plan', '¥49/月（M4 免 5h 限）', '工具清单官方支持（M4 + M3.1 Flash）'],
+          ['OpenCode Go', '$10/月（年付 $9）', '兼容端点直连 37 款模型'],
+          ['智谱 GLM Coding Plan', '¥118/月（包年 ¥82.6）', '工具清单官方支持（GLM-5.4 + MCP）'],
         ],
-        rowLinks: ['/plans/volcengine', '/plans/xiaomi', '/plans/minimax', '/plans/opencode-go', '/plans/zhipu', '/plans/aliyun'],
+        rowLinks: ['/plans/volcengine', '/plans/aliyun', '/plans/xiaomi', '/plans/minimax', '/plans/opencode-go', '/plans/zhipu'],
       },
-    },
-    {
-      title: 'Cline 适合谁',
-      highlights: [
-        '重度 VS Code 用户：不想换 IDE，一个插件获得 Agent 能力',
-        '预算敏感：BYOK 模式下接 ¥39-49 档国产套餐即可全天使用',
-        '想要透明可控：开源代码、每步操作可见可回滚，配额消耗自己掌握',
-        '与 Roo Code 同源生态：配置习惯可平滑迁移',
-      ],
-    },
-    {
-      title: '配置要点',
-      paragraphs: [
-        'Cline 设置中选择 OpenAI Compatible（或 Anthropic）Provider，填入厂商的 Base URL 与 API Key，模型名用套餐内模型 ID。额度与你在终端、Cursor 等工具的消耗共享同一套餐池。',
-      ],
-    },
-    {
-      title: '背景与生态',
-      paragraphs: [
-        'Cline 起源于 VS Code 插件市场，靠「计划-执行」两段式工作流与完全透明的操作审批赢得口碑，后来衍生出 Roo Code 等分支，形成事实上的开源 Agent 小生态。对国产厂商而言，适配 Cline 的成本低（标准 OpenAI/Anthropic 兼容端点即可），因此它出现在几乎所有平台的官方工具清单里。',
-        '与 IDE 自带助手相比，Cline 的优势是不锁定厂商：你可以今天用 GLM-5.3，明天把同一个插件指向 Kimi 或方舟，配置只改一行。缺点是重度 Agent 任务多轮调用多，5h 窗口消耗比交互式问答快得多，选档位时要留出余量。',
-      ],
     },
   ],
   faqs: [
-    { question: 'Cline 免费吗？', answer: '插件免费开源；消耗的是你接入的模型额度（Coding Plan 或按量 API）。' },
-    { question: 'Cline 和 Roo Code 什么关系？', answer: 'Roo Code 是 Cline 的社区分支，交互与配置方式相近，均支持自定义 API Key；两者都在多数国产套餐的官方工具清单中。' },
-    { question: 'Cline 和 Cursor 怎么选？', answer: 'Cursor 是完整 IDE（自带订阅），Cline 是 VS Code 插件（BYOK）。已有 VS Code 工作流、想控制成本选 Cline；想要一体化体验选 Cursor。' },
+    { question: 'Cline 和已停服的 Roo Code 怎么选？', answer: 'Roo Code 已于 2026/05/15 正式停服归档；留在开源插件生态可在持续高频迭代的 Cline（已进化为 IDE+Desktop+Cloud 全端）与承接 Roo 配置的 Kilo Code 之间二选一。' },
+    { question: 'Cline Desktop 支持接国产 Coding Plan 吗？', answer: '支持。通过 OpenAI Compatible 或 Anthropic Provider 填入国产套餐端点与 Key，即可在桌面端使用 GLM-5.4、MiniMax M4、Kimi K3.1 Pro 与 DeepSeek V4.1。' },
   ],
   related: [
-    { kind: '工具', title: 'Roo Code 配置指南', description: '同源分支工具。', href: '/agents/roo-code' },
-    { kind: '详情', title: '火山引擎方舟详解', description: 'Cline 支持的多模型套餐。', href: '/plans/volcengine' },
-    { kind: '百科', title: 'Coding Plan 是什么？', description: 'BYOK 与订阅的关系。', href: '/blogs/what-is-coding-plan' },
+    { kind: '工具', title: 'Kilo Code 指南', description: '同生态另一大开源 Agent。', href: '/agents/kilo-code' },
+    { kind: '工具', title: 'OpenCode 2.0 指南', description: '偏好终端 TUI 看这篇。', href: '/agents/opencode' },
+    { kind: '详情', title: '火山引擎方舟详解', description: '低价多模型底座搭配 Cline。', href: '/plans/volcengine' },
   ],
 })
 
 export const rooCodeTool = defineContentPage({
   slug: 'roo-code',
-  accent: 'purple',
+  accent: 'slate',
   seo: {
-    title: 'Roo Code 支持哪些 Coding Plan？2026 配置与套餐选择指南',
-    description: 'VS Code 开源 Agent Roo Code 的套餐选择：Kimi、智谱、阿里云、火山方舟、MiniMax、OpenCode Go 等官方支持 Roo Code 的国产 Coding Plan 清单、多模式工作流与配置要点。',
+    title: 'Roo Code 已停服归档（2026-05-15）- 迁移至 Kilo Code / Cline 完整指南',
+    description: '重要状态更新：Roo Code VS Code 扩展仓库、Roo Code Cloud 与 Router 已于 2026 年 5 月 15 日正式停服归档，原团队转向 Roomote 云端 Agent。本页提供 ~/.roo/ 迁移至 Kilo Code 与 Cline 的无缝替代方案。',
     canonical: 'https://codingplan.org/agents/roo-code',
     locale: 'zh-CN',
     ogType: 'article',
   },
   hero: {
-    badge: '工具 · Roo Code',
+    badge: '已停服归档（2026-05-15）· Roo Code',
     title: 'Roo Code',
-    highlight: '配哪个 Coding Plan？',
-    description: 'Roo Code 是 Cline 系的开源 VS Code Agent，以多模式（Code/Architect/Ask）工作流著称，同样自带 Key 即用。Kimi 官方工具清单点名支持。',
+    highlight: '已停止维护 · 迁移替代指南',
+    description: '官方已于 2026 年 5 月 15 日正式关停 Roo Code 全线产品：VS Code 扩展仓库归档只读、Roo Code Cloud 停服、Router 退还余额，团队转向云端 Agent 产品 Roomote。建议立即迁移至 Kilo Code 或 Cline。',
     stats: [
-      { value: '免费', label: '开源插件' },
-      { value: '3 模式', label: 'Code/Architect/Ask' },
-      { value: '6+', label: '国内可接套餐' },
+      { value: '2026-05-15', label: '官方停服日' },
+      { value: 'Kilo Code', label: '推荐直接迁移' },
+      { value: '~/.kilocode/', label: '配置平滑路径' },
     ],
   },
   sections: [
     {
-      title: '官方列明支持的套餐',
+      title: '官方停服说明与替代方案对比',
+      warning: '请勿继续在新环境中安装已归档的 Roo Code 扩展，其不再获得安全更新与 2026 Q4 新模型（GLM-5.4 / MiniMax M4 / K3.1 Pro）适配。',
       table: {
-        columns: ['平台', '入门价', '接入方式'],
-        featuredColumn: 1,
+        columns: ['推荐替代工具', '迁移成本', '核心优势'],
+        featuredColumn: 0,
         rows: [
-          ['Kimi Code Plan', '¥99/月起', '工具清单点名支持（Plus 起）'],
-          ['MiniMax Token Plan', '¥49/月', '工具清单官方支持'],
-          ['OpenCode Go', '$10/月', 'OpenAI/Anthropic 兼容'],
-          ['智谱 GLM', '¥118/月', '工具清单官方支持'],
-          ['阿里云百炼', '¥39/月起', '工具清单官方支持'],
-          ['火山引擎方舟', '按平台清单', '部分工具清单收录'],
+          ['Kilo Code（首选继承者）', '极低（~/.roo/ 直迁 ~/.kilocode/）', '原 Roo 社区最大开源分支，核心已基于 OpenCode MIT 重构，支持全端与全系国产套餐'],
+          ['Cline（同源鼻祖）', '低', '已进化为 VS Code/JetBrains/CLI/Desktop/Cloud 全端平台，内置 Plugins Hub 与 ClinePass'],
+          ['OpenCode 2.0', '中等（终端优先）', '23 万+ Stars 开源顶流，配 Go 订阅 $10 畅用 37 款最新模型'],
         ],
-        rowLinks: ['/plans/kimi', '/plans/minimax', '/plans/opencode-go', '/plans/zhipu', '/plans/aliyun', '/plans/volcengine'],
+        rowLinks: ['/agents/kilo-code', '/agents/cline', '/agents/opencode'],
       },
     },
     {
-      title: 'Roo Code 的特色',
+      title: '三步无痛迁移至 Kilo Code',
       highlights: [
-        '多模式切换：Code 执行 / Architect 规划 / Ask 问答，任务分层更清晰',
-        'Kimi 深度适配：Kimi 官方将 Roo Code 列为推荐工具之一（Plus 起）',
-        '开源透明：与 Cline 同源，配置与快捷习惯可复用',
-        'BYOK 成本可控：接 ¥39-49 档套餐即可承担全天候 Agent 任务',
-      ],
-    },
-    {
-      title: '配置要点',
-      paragraphs: [
-        '在 Roo Code 的 Provider 设置中选择 OpenAI Compatible 或 Anthropic，填入 Base URL 与 API Key。用 Kimi 时注意：Kimi Code 需 Plus 及以上档位（K3 从 Plus 起、1M 上下文与 K2.7 Code 高速版需 Pro 起）；额度与 Kimi CLI、Claude Code 共享。',
-      ],
-    },
-    {
-      title: '背景与生态',
-      paragraphs: [
-        'Roo Code 从 Cline 分叉而来，核心增量是把 Agent 拆成 Code / Architect / Ask 等模式：规划、执行、问答各司其职，减少「一个模式干所有事」带来的额度浪费。对按 5h 窗口计费的国产套餐来说，这种分层工作流能明显降低无效消耗。',
-        '选型上它和 Cline 不必二选一：两者配置格式接近，先把一家跑通，另一家复制配置即可对比体验。真正的决策点在套餐侧——Kimi 用户优先 Roo Code（官方点名），多模型用户则看哪个工具对 Auto 调度类特性支持更好。',
+        '在 VS Code / JetBrains 市场卸载旧版 Roo Code，安装官方开源的 Kilo Code 插件（或安装 Kilo Code CLI）',
+        '将原有的自定义模式、Rules 与 MCP 配置从 ~/.roo/ 复制迁移到 ~/.kilocode/ 目录',
+        '重新验证既有国产 Coding Plan（Kimi K3.1 Pro / 智谱 GLM-5.4 / 火山方舟 / 百炼 / MiniMax M4）的 API Key 即可无缝开工',
       ],
     },
   ],
   faqs: [
-    { question: 'Roo Code 和 Cline 选哪个？', answer: '功能相近且同源。Roo Code 多模式工作流更细；Cline 社区更大、迭代稳。都免费，可各装一个试用一周再定。' },
-    { question: '用 Kimi + Roo Code 需要哪个档位？', answer: '官方在工具支持处标注 Kimi CLI / Claude Code / Roo Code 由 Plus（¥99/月）起支持（旧体系对应档位为 Moderato）；Free 与 Go ¥49 档不含编程额度，无法接入。' },
-    { question: 'Roo Code 消耗套餐额度快吗？', answer: 'Agent 类工具多轮调用较多，5h 窗口消耗明显；建议把重规划任务交给 Architect 模式一次性输出，减少反复迭代。' },
+    { question: '为什么 Roo Code 停服了？', answer: '2026 年 5 月 15 日团队发布 Sunset 公告，表态不再认为传统 IDE 插件是编程的未来，遂归档 Roo Code 仓库、关停云服务并退还 Router 余额，全力转向云端产品 Roomote。' },
+    { question: '以前在 Roo Code 里配的 Kimi / 智谱套餐怎么办？', answer: '套餐权益完全不受影响。换用 Kilo Code、Cline、Claude Code 或 OpenCode，填入同一个 API Key 与 Base URL 即可继续消耗既有套餐额度。' },
   ],
   related: [
-    { kind: '工具', title: 'Cline 配置指南', description: '同源工具对比。', href: '/agents/cline' },
-    { kind: '详情', title: 'Kimi Code Plan 详解', description: '点名支持 Roo Code 的套餐。', href: '/plans/kimi' },
-    { kind: '教程', title: 'Claude Code 配置 Kimi', description: 'Kimi 端点同样适用于 Roo Code。', href: '/blogs/claude-code-with-kimi' },
+    { kind: '首选替代', title: 'Kilo Code 指南', description: '直接继承 ~/.roo/ 配置的开源方案。', href: '/agents/kilo-code' },
+    { kind: '开源替代', title: 'Cline 智能体指南', description: '持续高频迭代的同源全端平台。', href: '/agents/cline' },
+    { kind: '集合', title: '全部 12 款 AI 编程 Agent', description: '查看 2026 年底最新智能体全景。', href: '/agents' },
   ],
 })
+
+const coreAgentsBySlug = {
+  'claude-code': claudeCodeTool,
+  codex: codexTool,
+  opencode: opencodeTool,
+  cursor: cursorTool,
+  cline: clineTool,
+  'roo-code': rooCodeTool,
+} as const
+
+export const agentsBySlug: Record<string, ContentPageData> = {
+  ...coreAgentsBySlug,
+  ...newAgentsBySlug,
+}
+
+export const agentSlugs = [
+  'claude-code',
+  'codex',
+  'opencode',
+  'antigravity',
+  'cursor',
+  'github-copilot',
+  'trae',
+  'qoder',
+  'workbuddy',
+  'cline',
+  'kilo-code',
+  'roo-code',
+] as const
+
+export function getAgent(slug: string): ContentPageData | undefined {
+  return agentsBySlug[slug]
+}
+
+export {
+  antigravityTool,
+  traeTool,
+  qoderTool,
+  workbuddyTool,
+  githubCopilotTool,
+  kiloCodeTool,
+} from './agents-new'
