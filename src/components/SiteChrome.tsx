@@ -34,8 +34,8 @@ export function defaultHeaderLinks(locale: 'zh-CN' | 'en'): Array<{ label: strin
     ? [
         { label: 'Agents', href: '/en/agents' },
         { label: 'Models', href: '/en/models' },
-        { label: 'Plans', href: '/en#platforms' },
         { label: 'Blog', href: '/en/blogs' },
+        { label: 'Deals', href: '/en/deals' },
       ]
     : [
         { label: '工具', href: '/agents' },
@@ -85,6 +85,8 @@ export function SiteFooter({ disclaimer, locale = 'zh-CN', children }: { disclai
             <>
               <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/models">Models</a>
               <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/agents">Agents</a>
+              <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/leaderboard">Leaderboard</a>
+              <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/deals">Deals</a>
               <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/blogs/claude-vs-glm">Claude vs GLM</a>
             </>
           )}

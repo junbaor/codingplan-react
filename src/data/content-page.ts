@@ -15,6 +15,8 @@ function inferAlternates(canonical: string): SeoData['alternates'] {
   if (pathname === '/models' || pathname === '/en/models') return bilingualPathAlternates('/models', '/en/models')
   if (pathname === '/agents' || pathname === '/en/agents') return bilingualPathAlternates('/agents', '/en/agents')
   if (pathname === '/blogs' || pathname === '/en/blogs') return bilingualPathAlternates('/blogs', '/en/blogs')
+  if (pathname === '/deals' || pathname === '/en/deals') return bilingualPathAlternates('/deals', '/en/deals')
+  if (pathname === '/leaderboard' || pathname === '/en/leaderboard') return bilingualPathAlternates('/leaderboard', '/en/leaderboard')
   if (pathname.startsWith('/models/')) return zhModelAlternates(pathname.slice('/models/'.length))
   if (pathname.startsWith('/en/models/')) return enModelAlternates(pathname.slice('/en/models/'.length))
   if (pathname.startsWith('/agents/')) return zhAgentAlternates(pathname.slice('/agents/'.length))

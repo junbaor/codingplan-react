@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: 依赖 node:fs/promises 与 node:path，读取 src/data、app、scripts、src/components 源码及 .next/server/app 构建产物
- * [OUTPUT]: 对外提供全站内容与架构硬门禁（推广参数、过期促销、单文件≤800行、GEB L2/L3 一致性、0 断链、hreflang 双向对称、sitemap 同源与反抄袭注入）
+ * [OUTPUT]: 对外提供全站内容与架构硬门禁（推广参数、中英过期促销、单文件≤800行、GEB L2/L3 同构、OG 图实存、0 断链、hreflang 双向对称、sitemap 同源与反抄袭注入）
  * [POS]: scripts 的自动化形式化校验门禁，被 npm run check 与 npm run build 强制调用，违规时非零退出阻断发布
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
-import { access, readdir, readFile } from 'node:fs/promises'
+import { access, readdir, readFile, stat } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 
 const ROOT = process.cwd()
@@ -18,6 +18,7 @@ const SITE_URL = 'https://codingplan.org'
 const REQUIRED_AFFILIATES: Array<{ name: string; token: string; file: string }> = [
   { name: '智谱国内推广码', token: 'ic=TOFGVCLIVG', file: 'src/data/plans.ts' },
   { name: '智谱国际推广码', token: 'ic=Q2I4GGSKVU', file: 'src/data/plans-en.ts' },
+  { name: '英文优惠页智谱推广码', token: 'ic=Q2I4GGSKVU', file: 'src/data/deals-en.ts' },
   { name: '阿里云百炼推广码', token: 'userCode=j0hv8tuh', file: 'src/data/plans.ts' },
   { name: 'OpenCode Go 推广码', token: 'ref=JBT5KJRCD4', file: 'src/data/plans.ts' },
   { name: 'MiniMax 推广码', token: 'code=GhZIakShS0', file: 'src/data/plans.ts' },
@@ -111,12 +112,12 @@ async function checkSourceGates(): Promise<string> {
     const entries = await readdir(absDir, { withFileTypes: true })
     const actualFiles = new Set(
       entries
-        .filter((e) => e.isFile() && (e.name.endsWith('.ts') || e.name.endsWith('.tsx')))
+        .filter((e) => e.isFile() && /\.(?:ts|tsx|json)$/.test(e.name))
         .map((e) => e.name),
     )
     const l2Doc = await readFile(join(absDir, 'AGENTS.md'), 'utf8')
     const listedFiles = new Set(
-      [...l2Doc.matchAll(/^([A-Za-z0-9_.-]+\.(?:ts|tsx)):/gm)].map((m) => m[1]),
+      [...l2Doc.matchAll(/^([A-Za-z0-9_.-]+\.(?:ts|tsx|json)):/gm)].map((m) => m[1]),
     )
     for (const fileName of actualFiles) {
       if (!listedFiles.has(fileName)) {
@@ -144,18 +145,43 @@ async function checkSourceGates(): Promise<string> {
     }
   }
 
-  // 5. deals.ts 有效优惠主表过期日期检查（只检查「已过期促销避坑提醒」之前段落）
-  const dealsText = await readFile(join(ROOT, 'src/data/deals.ts'), 'utf8')
-  const activePart = dealsText.split('已过期促销避坑提醒')[0] ?? dealsText
+  // 5. 中英文 deals 有效优惠区过期日期检查
   const refDate = new Date(`${updatedAt}T00:00:00Z`)
-  const fullDateRegex = /至\s*(202\d)[/-](\d{1,2})[/-](\d{1,2})/g
-  for (const match of activePart.matchAll(fullDateRegex)) {
-    const [, y, m, d] = match
-    const iso = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`
-    if (new Date(`${iso}T00:00:00Z`) < refDate) {
-      fail('expired-deal', `src/data/deals.ts 有效优惠区包含已过期日期「${match[0]}」（早于 ${updatedAt}）`)
+  const dealChecks: Array<{ file: string; splitMarker: string; regex: RegExp }> = [
+    { file: 'src/data/deals.ts', splitMarker: '已过期促销避坑提醒', regex: /至\s*(202\d)[/-](\d{1,2})[/-](\d{1,2})/g },
+    { file: 'src/data/deals-en.ts', splitMarker: 'Expired Promos to Avoid', regex: /(?:through|ends|until)\s+(202\d)[/-](\d{1,2})[/-](\d{1,2})/gi },
+  ]
+  for (const check of dealChecks) {
+    const text = await readFile(join(ROOT, check.file), 'utf8')
+    const activePart = text.split(check.splitMarker)[0] ?? text
+    for (const match of activePart.matchAll(check.regex)) {
+      const [, y, m, d] = match
+      const iso = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`
+      if (new Date(`${iso}T00:00:00Z`) < refDate) {
+        fail('expired-deal', `${check.file} 有效优惠区包含已过期日期「${match[0]}」（早于 ${updatedAt}）`)
+      }
     }
   }
+
+  // 6. 专属 OG 图清单与产物实存校验
+  const ogCards = JSON.parse(await readFile(join(ROOT, 'src/data/og-cards.json'), 'utf8')) as Array<{ path: string; file: string }>
+  const seenOgPaths = new Set<string>()
+  for (const card of ogCards) {
+    if (seenOgPaths.has(card.path)) {
+      fail('og', `src/data/og-cards.json 存在重复路由「${card.path}」`)
+    }
+    seenOgPaths.add(card.path)
+    const imgPath = join(ROOT, 'public/og', card.file)
+    if (!(await exists(imgPath))) {
+      fail('og', `缺少 OG 图产物 public/og/${card.file}（请运行 npm run og）`)
+    } else {
+      const info = await stat(imgPath)
+      if (info.size < 1024) {
+        fail('og', `public/og/${card.file} 文件异常过小（${info.size} bytes）`)
+      }
+    }
+  }
+  notes.push(`专属 OG 图产物校验 ${ogCards.length} 张`)
 
   return updatedAt
 }
@@ -196,10 +222,20 @@ async function checkPostbuildGates(updatedAt: string): Promise<void> {
     if (!m[1].includes(':')) validPaths.add(m[1])
   }
 
-  // 2. 全站 HTML 0 断链 + 反抄袭注入 + canonical/hreflang 对称性校验
+  // 1.5 验证 og-cards.json 路由无幽灵条目
+  const ogCards = JSON.parse(await readFile(join(ROOT, 'src/data/og-cards.json'), 'utf8')) as Array<{ path: string; file: string }>
+  for (const card of ogCards) {
+    if (!validPaths.has(card.path)) {
+      fail('og', `src/data/og-cards.json 指向不存在路由「${card.path}」`)
+    }
+  }
+
+  // 2. 全站 HTML 0 断链 + 反抄袭注入 + og:image 实存 + canonical/hreflang 对称性校验
   const htmlFiles = await walk(appOutDir, (name) => name.endsWith('.html'))
   const pageAlternates = new Map<string, Map<string, string>>()
+  const ogCheckedFiles = new Set<string>()
   let verifiedHtml = 0
+  let customOgPages = 0
 
   for (const file of htmlFiles) {
     const rel = relative(appOutDir, file)
@@ -211,6 +247,22 @@ async function checkPostbuildGates(updatedAt: string): Promise<void> {
     if (!html.includes(ANTI_PIRACY_COMMENT)) {
       fail('anti-piracy', `${rel} 缺少反抄袭注入注释`)
     }
+
+    // og:image / twitter:image 实存检查
+    let hasCustomOg = false
+    for (const metaMatch of html.matchAll(/<meta[^>]+(?:property="og:image"|name="twitter:image")[^>]*>/gi)) {
+      const contentUrl = metaMatch[0].match(/content="([^"]+)"/i)?.[1]
+      if (!contentUrl?.startsWith(`${SITE_URL}/og/`)) continue
+      const ogFile = contentUrl.slice(`${SITE_URL}/og/`.length)
+      if (ogFile !== 'default.png') hasCustomOg = true
+      if (!ogCheckedFiles.has(ogFile)) {
+        ogCheckedFiles.add(ogFile)
+        if (!(await exists(join(ROOT, 'public/og', ogFile)))) {
+          fail('og', `${rel} 引用的社交分享图不存在: /og/${ogFile}`)
+        }
+      }
+    }
+    if (hasCustomOg) customOgPages++
 
     // 站内链接 0 断链检查
     for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
@@ -276,7 +328,7 @@ async function checkPostbuildGates(updatedAt: string): Promise<void> {
   }
 
   notes.push(`Sitemap 校验 ${locs.length} URL（lastmod=${[...lastmods].join(', ') || 'none'}）`)
-  notes.push(`产物 HTML 0 断链与反抄袭校验 ${verifiedHtml} 页`)
+  notes.push(`产物 HTML 0 断链与反抄袭校验 ${verifiedHtml} 页（专属 OG 图覆盖 ${customOgPages + 1}/${verifiedHtml} 页）`)
   notes.push(`双语 hreflang 双向对称校验 ${Math.floor(symmetricPairs / 2)} 对`)
 }
 

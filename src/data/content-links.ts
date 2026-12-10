@@ -56,6 +56,8 @@ const zhBySlug: Record<string, RelatedLink[]> = {
 }
 
 const enCommon: Record<string, RelatedLink> = {
+  deals: { kind: 'Deals', title: 'AI Coding Plan Deals & Annual Discounts', description: 'Verified Dec 2026 annual discounts, off-peak multipliers & API perks.', href: '/en/deals' },
+  leaderboard: { kind: 'Ranking', title: 'AI Coding Plan Value Leaderboard', description: 'Entry cost, quota freedom & flagship model ranking across global plans.', href: '/en/leaderboard' },
   claudeVsGlm: { kind: 'Comparison', title: 'Claude Code vs GLM Coding Plan', description: 'Claude Ultra & Fable 5.2 vs Z.ai GLM-5.4 compared side by side.', href: '/en/blogs/claude-vs-glm' },
   allPlans: { kind: 'Hub', title: 'All International Plans Compared', description: 'Live pricing, models and quotas across 7 platforms.', href: '/en#platforms' },
   modelClaude: { kind: 'Model', title: 'Claude Fable 5.2 & Opus 5.5 Review', description: '49.1% FrontierCode 2.0, Ultra no-5h-cap breakdown.', href: '/en/models/claude-fable-5.2' },
@@ -70,13 +72,13 @@ const enCommon: Record<string, RelatedLink> = {
 }
 
 const enBySlug: Record<string, RelatedLink[]> = {
-  claude: [enCommon.modelClaude, enCommon.agentClaude, enCommon.claudeVsGlm],
-  antigravity: [enCommon.agentAntigravity, enCommon.modelGemini, enCommon.modelClaude],
-  glm: [enCommon.modelGlm, enCommon.claudeVsGlm, enCommon.allPlans],
-  minimax: [enCommon.modelM4, enCommon.agentOpenCode, enCommon.allPlans],
-  kimi: [enCommon.modelK31, enCommon.agentClaude, enCommon.allPlans],
-  qwen: [enCommon.modelQwen4, enCommon.allPlans],
-  'opencode-go': [enCommon.agentOpenCode, enCommon.modelGlm, enCommon.modelM4],
+  claude: [enCommon.modelClaude, enCommon.agentClaude, enCommon.leaderboard],
+  antigravity: [enCommon.agentAntigravity, enCommon.modelGemini, enCommon.leaderboard],
+  glm: [enCommon.modelGlm, enCommon.claudeVsGlm, enCommon.deals],
+  minimax: [enCommon.modelM4, enCommon.leaderboard, enCommon.deals],
+  kimi: [enCommon.modelK31, enCommon.deals, enCommon.leaderboard],
+  qwen: [enCommon.modelQwen4, enCommon.deals, enCommon.leaderboard],
+  'opencode-go': [enCommon.agentOpenCode, enCommon.deals, enCommon.leaderboard],
 }
 
 export function getRelatedLinks(slug: string, locale: Locale): RelatedLink[] {

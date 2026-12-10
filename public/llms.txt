@@ -2,14 +2,14 @@
 
 > Compare AI coding subscriptions, frontier coding models, and AI coding agents side by side — verified December 11, 2026.
 
-CodingPlan.org is an independent bilingual (Chinese & English) comparison site tracking 12 Chinese & 7 international AI coding plans, 17 coding models (8 Q4 2026 flagships with English mirrors), and 12 AI coding agents (8 with English mirrors) across 85 indexed pages.
+CodingPlan.org is an independent bilingual (Chinese & English) comparison site tracking 12 Chinese & 7 international AI coding plans, 17 coding models (8 Q4 2026 flagships with English mirrors), and 12 AI coding agents (8 with English mirrors) across 87 indexed pages.
 
 ## Core Hubs & Pages
 
 - [Chinese Homepage](https://codingplan.org): 2026 年 12 月 11 平台 AI Coding Plan 横评
 - [English Homepage](https://codingplan.org/en): International AI coding plan comparison — Claude Ultra, Google Antigravity, GLM-5.4, OpenCode Go, MiniMax M4, Kimi K3.1 Pro, Qwen4-Max
-- [Deals & Invite Codes](https://codingplan.org/deals): Verified Dec 2026 promotions (Volcengine Agent Plan ¥9.9, Bailian ¥19.5, GLM 30% annual, MiniMax off-peak 2×)
-- [Leaderboard](https://codingplan.org/leaderboard): Price-performance ranking of 11 active platforms
+- [Deals & Invite Codes (ZH)](https://codingplan.org/deals) | [Deals & Discounts (EN)](https://codingplan.org/en/deals): Verified Dec 2026 promotions, annual discounts, off-peak multipliers & API credits
+- [Leaderboard (ZH)](https://codingplan.org/leaderboard) | [Leaderboard (EN)](https://codingplan.org/en/leaderboard): Price-performance and quota-freedom rankings across Chinese & international plans
 - [Changelog](https://codingplan.org/changelog): Reverse-chronological 2026 timeline of launches, price cuts, rebrands and retirements
 - [Models Hub (ZH — 17 Models)](https://codingplan.org/models) | [Models Hub (EN — 8 Q4 Flagships)](https://codingplan.org/en/models)
 - [Agents Hub (ZH — 12 Agents)](https://codingplan.org/agents) | [Agents Hub (EN — 8 Agents)](https://codingplan.org/en/agents)

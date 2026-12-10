@@ -78,7 +78,7 @@ export const dealsPage = defineContentPage({
   cta: { title: '从当前最划算的首购入口开始', label: '查看火山引擎方舟 Agent Plan ¥9.9 首购 →', href: 'https://www.volcengine.com/activity/codingplan?ac=MMAP8JTTCAQ2&rc=33BB3T98' },
   related: [
     { kind: '选型', title: '哪家 Coding Plan 最便宜？', description: '2026 年 12 月入门价与单位成本完整拆解。', href: '/blogs/cheapest-coding-plan' },
-    { kind: '榜单', title: 'Coding Plan 性价比排行榜', description: '九平台全量指标横向对比。', href: '/leaderboard' },
+    { kind: '榜单', title: 'Coding Plan 性价比排行榜', description: '11 平台全量指标横向对比。', href: '/leaderboard' },
     { kind: '动态', title: '价格与模型变更记录', description: '按时间倒序追踪涨跌价与促销起止。', href: '/changelog' },
   ],
 })

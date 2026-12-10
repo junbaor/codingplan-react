@@ -156,7 +156,7 @@ export const agentsHub = defineContentPage({
   ],
   related: [
     { kind: '模型', title: '17 款编程大模型评测集合', description: '为你的 Agent 挑选最合适的 2026 Q4 旗舰模型。', href: '/models' },
-    { kind: '集合', title: '全部 9 家 Coding Plan 对比', description: '回到首页查看各平台最新价格与额度。', href: '/#platforms' },
+    { kind: '集合', title: '全部 11 家 Coding Plan 对比', description: '回到首页查看各平台最新价格与额度。', href: '/#platforms' },
     { kind: '教程', title: 'Claude Code 配置教程合集', description: '智谱 GLM / Kimi / 火山方舟接入实操。', href: '/blogs/claude-code-with-glm' },
   ],
 })
@@ -212,7 +212,7 @@ export const modelsHub = defineContentPage({
   ],
   related: [
     { kind: '工具', title: '12 款 AI 编程 Agent 指南', description: '好模型需要配好用的智能体外壳。', href: '/agents' },
-    { kind: '榜单', title: '性价比排行榜', description: '九平台 12 月最新入门价与量纲排行。', href: '/leaderboard' },
+    { kind: '榜单', title: '性价比排行榜', description: '11 平台 12 月最新入门价与量纲排行。', href: '/leaderboard' },
     { kind: '动态', title: '变更记录时间线', description: '追踪模型发布、降价与下线公告。', href: '/changelog' },
   ],
 })
@@ -240,12 +240,12 @@ export const enBlogsHub = defineContentPage({
   ],
   sections: [],
   faqs: [
-    { question: 'Where can I compare all 6 international platforms?', answer: 'Visit the English homepage comparison table for Claude Code, GLM, OpenCode Go, MiniMax M Plan, Kimi Code and Qwen Token Plan.' },
+    { question: 'Where can I compare all 7 international platforms?', answer: 'Visit the English homepage comparison table or the AI Coding Plan Leaderboard (/en/leaderboard) for Claude Code, Google Antigravity, GLM, OpenCode Go, MiniMax M Plan, Kimi Code and Qwen Token Plan.' },
   ],
   related: [
-    { kind: 'Hub', title: 'All International Plans', description: 'Seven platforms compared side by side.', href: '/en#platforms' },
+    { kind: 'Ranking', title: 'AI Coding Plan Leaderboard', description: 'Seven global platforms ranked by cost & quota.', href: '/en/leaderboard' },
+    { kind: 'Deals', title: 'Verified Dec 2026 Deals', description: 'Annual discounts, off-peak multipliers & API perks.', href: '/en/deals' },
     { kind: 'Hub', title: 'Frontier Coding Models (EN)', description: '8 Q4 2026 model reviews & benchmarks.', href: '/en/models' },
-    { kind: 'Hub', title: 'AI Coding Agents (EN)', description: '8 top agent guides & BYOK rules.', href: '/en/agents' },
   ],
 })
 
@@ -296,9 +296,9 @@ export const enModelsHub = defineContentPage({
     { question: 'Which model ranks #1 for coding agents in December 2026?', answer: 'Gemini 4 Neon leads the Artificial Analysis Coding Agent Index (58.6), Claude Fable 5.2 leads FrontierCode 2.0 (49.1%), and GPT-6.2 Astra leads Agents’ Last Exam. In the open-source tier, MiniMax M4 and Kimi K3.1 Pro sit at the top.' },
   ],
   related: [
+    { kind: 'Ranking', title: 'AI Coding Plan Leaderboard', description: 'See which plan runs each model cheapest.', href: '/en/leaderboard' },
+    { kind: 'Deals', title: 'Verified Dec 2026 Deals', description: 'Active annual discounts & off-peak multipliers.', href: '/en/deals' },
     { kind: 'Hub', title: 'AI Coding Agents (EN)', description: 'Pick the best harness for these models.', href: '/en/agents' },
-    { kind: 'Hub', title: 'All International Plans', description: 'Compare all 7 global subscriptions.', href: '/en#platforms' },
-    { kind: 'Comparison', title: 'Claude Code vs GLM', description: 'Head-to-head comparison.', href: '/en/blogs/claude-vs-glm' },
   ],
 })
 
@@ -349,8 +349,8 @@ export const enAgentsHub = defineContentPage({
     { question: 'Why is Cursor no longer the default BYOK IDE?', answer: 'Under Cursor’s Oct 12 X Subscription, Plus ($8) blocks BYOK and third-party models bill API rates from prompt #1; Premium ($30+) is required for BYOK. OpenCode, Cline and Kilo Code offer zero-markup BYOK for free.' },
   ],
   related: [
+    { kind: 'Ranking', title: 'AI Coding Plan Leaderboard', description: 'Rank global plans by entry price & limits.', href: '/en/leaderboard' },
+    { kind: 'Deals', title: 'Verified Dec 2026 Deals', description: 'Save on Z.ai GLM, OpenCode Go, Kimi & more.', href: '/en/deals' },
     { kind: 'Hub', title: 'Frontier Coding Models (EN)', description: 'Compare the 8 Q4 2026 flagships.', href: '/en/models' },
-    { kind: 'Hub', title: 'All International Plans', description: '7 global plans compared side by side.', href: '/en#platforms' },
-    { kind: 'Plan', title: 'Google Antigravity Plans', description: 'Free, Pro $19.99 and Ultra 5x/20x.', href: '/en/plans/antigravity' },
   ],
 })

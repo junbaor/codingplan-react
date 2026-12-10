@@ -10,7 +10,7 @@ export const leaderboardPage = defineContentPage({
   slug: 'leaderboard',
   accent: 'slate',
   seo: {
-    title: 'Coding Plan 性价比排行榜 2026 年 12 月 - 九平台入门价 / 额度 / Q4 新旗舰对比',
+    title: 'Coding Plan 性价比排行榜 2026 年 12 月 - 11 平台入门价 / 额度 / Q4 新旗舰对比',
     description: '2026 年 12 月 AI Coding Plan 性价比榜：入门最低火山方舟 Agent Plan 首购 ¥9.9、百炼新客 ¥19.5、小米 MiMo 无 5h 限 ¥39（包年 ¥34）、MiniMax M4 ¥49、OpenCode Go $10 含 37 款模型、智谱 GLM-5.4 包年 ¥82.6。',
     canonical: 'https://codingplan.org/leaderboard',
     locale: 'zh-CN',
@@ -20,7 +20,7 @@ export const leaderboardPage = defineContentPage({
     badge: '榜单 · 2026 年 12 月实测更新',
     title: 'Coding Plan',
     highlight: '性价比排行榜',
-    description: '一张服务端直出全量表看清九个平台的 2026 年 12 月最新起步价、核心 Q4 旗舰模型、5 小时限额差异与分项冠军，数据与各平台详情页 100% 同源。',
+    description: '一张服务端直出全量表看清 11 个平台的 2026 年 12 月最新起步价、核心 Q4 旗舰模型、5 小时限额差异与分项冠军，数据与各平台详情页 100% 同源。',
     stats: [
       { value: '11', label: '追踪平台全量' },
       { value: '¥9.9', label: '当前最低首购' },

@@ -1,0 +1,688 @@
+[
+  {
+    "path": "/",
+    "file": "default.png",
+    "accent": "cyan",
+    "badge": "2026-12 AI CODING PLANS",
+    "title": "AI Coding Plan",
+    "highlight": "全面对比指南",
+    "subtitle": "11 大平台最新定价 · Q4 旗舰模型 · 12 款主流编程 Agent 一站横评",
+    "stats": [
+      { "value": "¥9.9 起", "label": "方舟 Agent 首两月" },
+      { "value": "17+12", "label": "模型与 Agent 专页" },
+      { "value": "2026-12", "label": "官方实时核实" }
+    ]
+  },
+  {
+    "path": "/en",
+    "file": "en-home.png",
+    "accent": "cyan",
+    "badge": "DEC 2026 · GLOBAL COMPARISON",
+    "title": "AI Coding Plans",
+    "highlight": "Compared Side by Side",
+    "subtitle": "Live pricing, 5h/weekly limits, Q4 flagships & BYOK agent guides across 7 platforms",
+    "stats": [
+      { "value": "$9/mo", "label": "Lowest annual entry" },
+      { "value": "7 Plans", "label": "Claude · Antigravity · GLM" },
+      { "value": "16 Guides", "label": "EN Models & Agents" }
+    ]
+  },
+  {
+    "path": "/deals",
+    "file": "deals.png",
+    "accent": "green",
+    "badge": "DEALS · 2026 年 12 月实测有效",
+    "title": "Coding Plan 优惠",
+    "highlight": "与邀请折扣汇总",
+    "subtitle": "剔除全部过期活动，仅留当前真实有效首购、包年、闲时半价与代金券入口",
+    "stats": [
+      { "value": "¥9.9/月", "label": "方舟 Agent 首两月 2.5 折" },
+      { "value": "¥19.5", "label": "百炼新客首月 5 折" },
+      { "value": "7 折 / 2×", "label": "智谱包年 · MiniMax 闲时" }
+    ]
+  },
+  {
+    "path": "/en/deals",
+    "file": "en-deals.png",
+    "accent": "green",
+    "badge": "VERIFIED DEALS · DEC 2026",
+    "title": "AI Coding Plan Deals",
+    "highlight": "& Annual Discounts",
+    "subtitle": "Active annual discounts, off-peak multipliers & bundled API credits verified Dec 2026",
+    "stats": [
+      { "value": "$9/mo", "label": "OpenCode Go yearly" },
+      { "value": "-30%", "label": "Z.ai GLM annual ($12.6)" },
+      { "value": "+$200", "label": "Claude Ultra API perk" }
+    ]
+  },
+  {
+    "path": "/leaderboard",
+    "file": "leaderboard.png",
+    "accent": "slate",
+    "badge": "LEADERBOARD · 2026-12",
+    "title": "Coding Plan",
+    "highlight": "性价比排行榜",
+    "subtitle": "11 家活跃平台入门价、无 5h 限额自由度与 Q4 旗舰阵容全量横评",
+    "stats": [
+      { "value": "11 平台", "label": "服务端直出全量榜" },
+      { "value": "¥9.9 起", "label": "当前最低首购门槛" },
+      { "value": "37 款", "label": "OpenCode Go 最多模型" }
+    ]
+  },
+  {
+    "path": "/en/leaderboard",
+    "file": "en-leaderboard.png",
+    "accent": "slate",
+    "badge": "LEADERBOARD · DEC 2026",
+    "title": "AI Coding Plan",
+    "highlight": "Value Leaderboard",
+    "subtitle": "Global entry price, 5-hour vs weekly cap freedom & Q4 flagship rankings",
+    "stats": [
+      { "value": "$0 / $9", "label": "Antigravity · OpenCode Go" },
+      { "value": "No 5h Cap", "label": "MiniMax M4 · Claude Ultra" },
+      { "value": "7+ Plans", "label": "Verified Dec 2026" }
+    ]
+  },
+  {
+    "path": "/plans/zhipu",
+    "file": "plan-zhipu.png",
+    "accent": "blue",
+    "badge": "PLAN · 智谱 AI 国内站",
+    "title": "智谱 GLM",
+    "highlight": "Coding Plan 详解",
+    "subtitle": "GLM-5.4 Loop Transformer 系数直降享 1.5× 用量 · 非高峰 5 折 · 4 类内置 MCP",
+    "stats": [
+      { "value": "¥82.6/月", "label": "连包年 7 折（月 ¥118）" },
+      { "value": "GLM-5.4", "label": "1.5× 套餐用量" },
+      { "value": "5 折", "label": "非高峰与周末全天" }
+    ]
+  },
+  {
+    "path": "/plans/minimax",
+    "file": "plan-minimax.png",
+    "accent": "orange",
+    "badge": "PLAN · MINIMAX M PLAN",
+    "title": "MiniMax M Plan",
+    "highlight": "M4 免 5h 限额四档全解",
+    "subtitle": "Go 至 Scale 四档升级 · 2.74T M4 仅扣周池 · MiniMax Code 端内 23:00–09:00 翻倍",
+    "stats": [
+      { "value": "¥49/月起", "label": "年付买 10 送 2（¥40.8）" },
+      { "value": "M4 无 5h 限", "label": "Scale 全模型免 5h" },
+      { "value": "2× 闲时", "label": "MiniMax Code 夜间翻倍" }
+    ]
+  },
+  {
+    "path": "/plans/kimi",
+    "file": "plan-kimi.png",
+    "accent": "purple",
+    "badge": "PLAN · MOONSHOT KIMI CODE",
+    "title": "Kimi 新会员",
+    "highlight": "K3.1 Pro 与无周限额",
+    "subtitle": "Plus 起含 Kimi Code 编程 · 取消周限额 + 永不过期加油包 · Pro 解锁 1M 与高速版",
+    "stats": [
+      { "value": "¥99/月起", "label": "Plus 连包年 8 折 ¥79" },
+      { "value": "K3.1 Pro", "label": "Terminal-Bench 4.0 65.7%" },
+      { "value": "无周限额", "label": "加油包余额永不过期" }
+    ]
+  },
+  {
+    "path": "/plans/volcengine",
+    "file": "plan-volcengine.png",
+    "accent": "cyan",
+    "badge": "PLAN · 火山引擎方舟纯代码线",
+    "title": "火山方舟",
+    "highlight": "Coding Plan 详解",
+    "subtitle": "Lite ¥40 / Pro ¥200 纯代码双档封顶不超支 · 聚合 GLM-5.4 / K3.1 Pro / DS V4.1",
+    "stats": [
+      { "value": "¥40/月起", "label": "包年 9.5 折 ¥456/年" },
+      { "value": "DS V4.1 3 折", "label": "K3.1 Pro 5 折抵扣" },
+      { "value": "三窗封顶", "label": "5h / 周 / 月不超支" }
+    ]
+  },
+  {
+    "path": "/plans/volcengine-agent",
+    "file": "plan-volcengine-agent.png",
+    "accent": "green",
+    "badge": "PLAN · 火山方舟升级主推线",
+    "title": "火山方舟",
+    "highlight": "Agent Plan 详解",
+    "subtitle": "首两月 2.5 折延至 2027/3/31 · AFP 积分 + MiniMax M4 + 6 大官方 Harness",
+    "stats": [
+      { "value": "¥9.9/月", "label": "Small 首两月 2.5 折" },
+      { "value": "15+ 模型", "label": "含 M4 / GLM-5.4 / K3.1" },
+      { "value": "6 Harness", "label": "搜索/沙箱/记忆/数据库" }
+    ]
+  },
+  {
+    "path": "/plans/aliyun",
+    "file": "plan-aliyun.png",
+    "accent": "orange",
+    "badge": "PLAN · 阿里云百炼 TOKEN PLAN",
+    "title": "阿里云百炼",
+    "highlight": "Token Plan 降价全解",
+    "subtitle": "Pro 直降 ¥312 · 新客首月 5 折 ¥19.5 起 · 主力 Qwen4-Max + GLM-5.4 夜间 4~5 折",
+    "stats": [
+      { "value": "¥19.5 首月", "label": "新客 5 折至 2027/1/1" },
+      { "value": "Pro ¥312", "label": "从 ¥499 直降 200K 分" },
+      { "value": "Qwen4-Max", "label": "含 GLM-5.4 + 夜间折扣" }
+    ]
+  },
+  {
+    "path": "/plans/xiaomi",
+    "file": "plan-xiaomi.png",
+    "accent": "orange",
+    "badge": "PLAN · 小米 MIMO TOKEN PLAN",
+    "title": "小米 MiMo",
+    "highlight": "无 5h/周限额 Token Plan",
+    "subtitle": "MIT 开源 1.02T MiMo-V2.6-Pro 全模态主力 · 全档无 5h/周限额 · 夜间 0.8× 折扣",
+    "stats": [
+      { "value": "¥34/月起", "label": "包年 88 折（月 ¥39）" },
+      { "value": "0 限额墙", "label": "全档免 5h 与周限额" },
+      { "value": "MIT 1.02T", "label": "MiMo-V2.6-Pro / Flash" }
+    ]
+  },
+  {
+    "path": "/plans/tencent-token-plan",
+    "file": "plan-tencent-token-plan.png",
+    "accent": "blue",
+    "badge": "PLAN · 腾讯云 TOKENHUB 新版",
+    "title": "腾讯云",
+    "highlight": "TokenHub Token Plan",
+    "subtitle": "替代旧 Coding Plan 的在售积分制套餐 · 1 元 = 20 积分 · 混元 Hy4 与 GLM-5.4 同池",
+    "stats": [
+      { "value": "¥28 / ¥39", "label": "Hy 混元版 / 通用版" },
+      { "value": "1 元=20 分", "label": "透明积分跨模共享" },
+      { "value": "Hy4 + M4", "label": "原生直连 WorkBuddy" }
+    ]
+  },
+  {
+    "path": "/plans/tencentcloud",
+    "file": "plan-tencentcloud.png",
+    "accent": "slate",
+    "badge": "ARCHIVED · 腾讯云旧版归档",
+    "title": "腾讯云 Coding Plan",
+    "highlight": "停售归档与迁移指南",
+    "subtitle": "旧版已于 2026 年 4 月下架，请直接切换在售新版 TokenHub Token Plan（¥28 起）",
+    "stats": [
+      { "value": "已下架", "label": "旧 Coding Plan 归档" },
+      { "value": "¥28 起", "label": "新版 TokenHub 在售" },
+      { "value": "Hy4", "label": "混元 4.0 + 多旗舰" }
+    ]
+  },
+  {
+    "path": "/plans/baiyunzhisuan",
+    "file": "plan-baiyunzhisuan.png",
+    "accent": "cyan",
+    "badge": "PAYG API · 按量后付费兜底",
+    "title": "白云智算",
+    "highlight": "领 ¥450 券按量 API",
+    "subtitle": "零月租按 Token 后付费聚合接口 · 实名注册领 ¥150 + 首调审核再领 ¥300 代金券",
+    "stats": [
+      { "value": "¥0 月租", "label": "按量后付费不浪费" },
+      { "value": "¥450 券", "label": "实名 + 首调审核领取" },
+      { "value": "多模型聚合", "label": "低频与脚本兜底" }
+    ]
+  },
+  {
+    "path": "/plans/opencode-go",
+    "file": "plan-opencode-go.png",
+    "accent": "slate",
+    "badge": "PLAN · OPENCODE GO / PLUS / TEAMS",
+    "title": "OpenCode Go",
+    "highlight": "37 款旗舰模型共享池",
+    "subtitle": "Go $10（年付 $9）/ Plus $40 / Teams $20 · 一单通吃 GLM-5.4 / M4 / K3.1 / Qwen4",
+    "stats": [
+      { "value": "$9/月起", "label": "年付 9 折（月付 $10）" },
+      { "value": "37 款模型", "label": "+ 4 款超限免费兜底" },
+      { "value": "8+ Agent", "label": "官方认证主流 CLI" }
+    ]
+  },
+  {
+    "path": "/plans/antigravity",
+    "file": "plan-antigravity.png",
+    "accent": "cyan",
+    "badge": "PLAN · GOOGLE ANTIGRAVITY",
+    "title": "Google Antigravity",
+    "highlight": "一站畅用 Gemini 4 + Claude 5.5",
+    "subtitle": "Google 官方 Agent-First 平台 · Free 免费档 + Pro $19.99 双巨头旗舰与 5TB 存储",
+    "stats": [
+      { "value": "$0 / $19.99", "label": "Free 免费 · Pro 年 $16.67" },
+      { "value": "双系旗舰", "label": "Gemini 4 + Claude 5.5" },
+      { "value": "/swarm", "label": "原生多 Agent 编排" }
+    ]
+  },
+  {
+    "path": "/en/plans/claude",
+    "file": "plan-en-claude.png",
+    "accent": "red",
+    "badge": "ANTHROPIC · CLAUDE CODE",
+    "title": "Claude Code",
+    "highlight": "Pro, Max & Ultra Plans",
+    "subtitle": "Fable 5.2 & Opus 5.5 · Ultra ($200) removes 5h cap · Max/Ultra bundle $100/$200 API credits",
+    "stats": [
+      { "value": "$20 / $100", "label": "Pro ($17 yr) · Max +$100 API" },
+      { "value": "$200 Ultra", "label": "No 5h cap + $200 API" },
+      { "value": "Fable 5.2", "label": "49.1% FrontierCode 2.0" }
+    ]
+  },
+  {
+    "path": "/en/plans/antigravity",
+    "file": "plan-en-antigravity.png",
+    "accent": "cyan",
+    "badge": "GOOGLE · ANTIGRAVITY",
+    "title": "Google Antigravity",
+    "highlight": "Free, Pro & Ultra Pricing",
+    "subtitle": "Bundle Gemini 4 Neon/Carbon + Claude Opus/Sonnet 5.5 + 5TB storage from $19.99/mo",
+    "stats": [
+      { "value": "$0 Free", "label": "Gemini 4 Hydrogen + Tab" },
+      { "value": "$19.99 Pro", "label": "$16.67/mo yearly · 5TB" },
+      { "value": "5x / 20x", "label": "Ultra $99.99 / $199.99" }
+    ]
+  },
+  {
+    "path": "/en/plans/glm",
+    "file": "plan-en-glm.png",
+    "accent": "blue",
+    "badge": "ZHIPU AI · Z.AI GLOBAL",
+    "title": "GLM Coding Plan",
+    "highlight": "GLM-5.4 1.5× Quota Guide",
+    "subtitle": "Lite $18 / Pro $80 / Max $168 (-30% yearly) · 50% off-peak Credits + 4 built-in MCP tools",
+    "stats": [
+      { "value": "$12.6/mo", "label": "Yearly -30% ($18 monthly)" },
+      { "value": "1.5× Quota", "label": "GLM-5.4 Loop Transformer" },
+      { "value": "50% Off", "label": "Off-peak & full weekends" }
+    ]
+  },
+  {
+    "path": "/en/plans/minimax",
+    "file": "plan-en-minimax.png",
+    "accent": "orange",
+    "badge": "MINIMAX · M PLAN GLOBAL",
+    "title": "MiniMax M Plan",
+    "highlight": "M4 No-5h-Cap Pricing",
+    "subtitle": "Go $22 to Scale $200 (10-for-12 yearly) · M4 weekly-only quota & 2× off-peak in MiniMax Code",
+    "stats": [
+      { "value": "$18.3/mo", "label": "Yearly Go ($22 monthly)" },
+      { "value": "No 5h Cap", "label": "M4 all tiers · Scale all" },
+      { "value": "2× Quota", "label": "Off-peak in MiniMax Code" }
+    ]
+  },
+  {
+    "path": "/en/plans/kimi",
+    "file": "plan-en-kimi.png",
+    "accent": "purple",
+    "badge": "MOONSHOT AI · KIMI CODE",
+    "title": "Kimi Code Global",
+    "highlight": "K3.1 Pro & No Weekly Cap",
+    "subtitle": "Plus $19 to Ultra $199 (-20% annual) · Open-weights K3.1 Pro + non-expiring Extra Usage",
+    "stats": [
+      { "value": "$15/mo", "label": "Plus yearly ($19 monthly)" },
+      { "value": "65.7% TB4", "label": "Kimi K3.1 Pro (1M on Pro+)" },
+      { "value": "No Wk Cap", "label": "Non-expiring top-up pool" }
+    ]
+  },
+  {
+    "path": "/en/plans/qwen",
+    "file": "plan-en-qwen.png",
+    "accent": "orange",
+    "badge": "ALIBABA CLOUD · BAILIAN",
+    "title": "Qwen Token Plan",
+    "highlight": "Qwen4-Max & Pro Cut",
+    "subtitle": "4 monthly Credits tiers (Lite ¥39 to Pro ¥312) · 50% new-user 1st mo + GLM-5.4 included",
+    "stats": [
+      { "value": "¥19.5", "label": "50% off 1st mo (to 2027/1)" },
+      { "value": "Pro ¥312", "label": "Cut from ¥499 · 200K/mo" },
+      { "value": "Qwen4-Max", "label": "+ GLM-5.4 · 0.4× overnight" }
+    ]
+  },
+  {
+    "path": "/en/plans/opencode-go",
+    "file": "plan-en-opencode-go.png",
+    "accent": "slate",
+    "badge": "ANOMALY · OPENCODE GO",
+    "title": "OpenCode Go",
+    "highlight": "37 Live Models from $9/mo",
+    "subtitle": "Go $10 ($9 yr) / Plus $40 / Teams $20/seat · Shared pool across GLM-5.4, M4, K3.1 & Qwen4",
+    "stats": [
+      { "value": "$9/mo", "label": "Annual Go ($10 monthly)" },
+      { "value": "37 Models", "label": "+ 4 unlimited free models" },
+      { "value": "8+ Agents", "label": "Certified multi-harness" }
+    ]
+  },
+  {
+    "path": "/models/glm-5.4",
+    "file": "model-glm-5.4.png",
+    "accent": "blue",
+    "badge": "MODEL · 智谱 Q4 新旗舰",
+    "title": "GLM-5.4",
+    "highlight": "Loop Transformer 深度评测",
+    "subtitle": "1M 上下文原生多模态泛 Coding · 智谱套餐系数降至 2/3（1.5× 用量）",
+    "stats": [
+      { "value": "1.5× 用量", "label": "相比 GLM-5.3 更省积分" },
+      { "value": "1M 上下文", "label": "原生视频/图像/文件输入" },
+      { "value": "¥9.9 起", "label": "方舟/智谱/百炼/Go 均可用" }
+    ]
+  },
+  {
+    "path": "/models/minimax-m4",
+    "file": "model-minimax-m4.png",
+    "accent": "orange",
+    "badge": "MODEL · 2.74T 开源新王",
+    "title": "MiniMax M4",
+    "highlight": "27/30 项开源第一评测",
+    "subtitle": "2.74T MoE（78B 激活）· M Plan 仅扣周池免 5h 限 · 方舟 Agent Plan 同步在服",
+    "stats": [
+      { "value": "27/30 #1", "label": "开源综合基准领跑" },
+      { "value": "免 5h 限额", "label": "M Plan 仅扣周额度" },
+      { "value": "2.74T MoE", "label": "78B 激活 · 1M 上下文" }
+    ]
+  },
+  {
+    "path": "/models/kimi-k3.1-pro",
+    "file": "model-kimi-k3.1-pro.png",
+    "accent": "purple",
+    "badge": "MODEL · 2.8T 开源终端旗舰",
+    "title": "Kimi K3.1 Pro",
+    "highlight": "Terminal-Bench 4.0 65.7%",
+    "subtitle": "幻觉率仅 8.3% · 1M 上下文与高速版 · 覆盖 Kimi / 方舟 5 折 / OpenCode Go",
+    "stats": [
+      { "value": "65.7%", "label": "Terminal-Bench 4.0 开源强" },
+      { "value": "8.3%", "label": "行业超低幻觉率" },
+      { "value": "5 折抵扣", "label": "火山方舟限时优惠" }
+    ]
+  },
+  {
+    "path": "/models/qwen4-max",
+    "file": "model-qwen4-max.png",
+    "accent": "orange",
+    "badge": "MODEL · 阿里 GDN+QSA 旗舰",
+    "title": "Qwen4-Max",
+    "highlight": "DeepSWE 75.7 降本 60%",
+    "subtitle": "2.4T 混合架构正式版 · 百炼首月 ¥19.5 起 · Qoder 端内享 0.4× 超低倍率",
+    "stats": [
+      { "value": "75.7%", "label": "DeepSWE v1.1 顶尖工程" },
+      { "value": "-60% 成本", "label": "GDN+QSA 混合降本" },
+      { "value": "0.4× 倍率", "label": "Qoder 端内特惠消耗" }
+    ]
+  },
+  {
+    "path": "/models/mimo-v2.6-pro",
+    "file": "model-mimo-v2.6-pro.png",
+    "accent": "orange",
+    "badge": "MODEL · 小米 MIT 开源 1T",
+    "title": "MiMo-V2.6-Pro",
+    "highlight": "MIT 协议全模态编程旗舰",
+    "subtitle": "1.02T MoE 开源权重 · DeepSWE v1.1 71.9 · MiMo 套餐全档免 5h/周限额",
+    "stats": [
+      { "value": "MIT 开源", "label": "1.02T 全模态商用友好" },
+      { "value": "71.9%", "label": "DeepSWE v1.1 实测" },
+      { "value": "¥34/月起", "label": "全档免 5h 与周限额" }
+    ]
+  },
+  {
+    "path": "/models/gpt-6.2",
+    "file": "model-gpt-6.2.png",
+    "accent": "green",
+    "badge": "MODEL · OPENAI 11/17 旗舰",
+    "title": "GPT-6.2",
+    "highlight": "Astra & Sol 双档全解",
+    "subtitle": "Sol 以 1/5 成本逼近 Astra 0.5 分内 · 4.5× Ultrafast · ChatGPT Pro 含等额 API 额度",
+    "stats": [
+      { "value": "1/5 成本", "label": "Sol 逼近 Astra 0.5 分" },
+      { "value": "4.5× 提速", "label": "Ultrafast 极速输出" },
+      { "value": "2× Pro", "label": "Pro 用量翻倍 + API 返还" }
+    ]
+  },
+  {
+    "path": "/models/claude-fable-5.2",
+    "file": "model-claude-fable-5.2.png",
+    "accent": "red",
+    "badge": "MODEL · ANTHROPIC FRONTIER",
+    "title": "Claude Fable 5.2",
+    "highlight": "& Opus 5.5 编程评测",
+    "subtitle": "FrontierCode 2.0 49.1% · OSWorld 2.1 89.3% · 配合 Claude Ultra $200 免 5h 限",
+    "stats": [
+      { "value": "49.1%", "label": "FrontierCode 2.0 领跑" },
+      { "value": "89.3%", "label": "OSWorld 2.1 桌面操控" },
+      { "value": "1M / 128K", "label": "上下文与输出上限" }
+    ]
+  },
+  {
+    "path": "/models/gemini-4-neon",
+    "file": "model-gemini-4-neon.png",
+    "accent": "cyan",
+    "badge": "MODEL · GOOGLE 11/18 旗舰",
+    "title": "Gemini 4 Neon",
+    "highlight": "& Carbon 编程评测",
+    "subtitle": "AA Coding Agent 指数 #1（58.6）· Antigravity Pro $19.99 打包 Gemini 4 + Claude 5.5",
+    "stats": [
+      { "value": "#1 (58.6)", "label": "AA Coding Agent 指数" },
+      { "value": "1M 输出", "label": "Hydrogen 超长输出" },
+      { "value": "$19.99", "label": "Antigravity Pro 打包用" }
+    ]
+  },
+  {
+    "path": "/en/models/glm-5.4",
+    "file": "model-en-glm-5.4.png",
+    "accent": "blue",
+    "badge": "MODEL REVIEW · NOV 23",
+    "title": "GLM-5.4",
+    "highlight": "Loop Transformer Review",
+    "subtitle": "Native multimodal 1M-context flagship delivering 1.5× token quota on Z.ai Coding Plans",
+    "stats": [
+      { "value": "1.5× Quota", "label": "2/3 Credits rate vs 5.3" },
+      { "value": "1M Context", "label": "Video · Image · File input" },
+      { "value": "$9–$12.6", "label": "OpenCode Go & Z.ai yearly" }
+    ]
+  },
+  {
+    "path": "/en/models/minimax-m4",
+    "file": "model-en-minimax-m4.png",
+    "accent": "orange",
+    "badge": "MODEL REVIEW · DEC 3",
+    "title": "MiniMax M4",
+    "highlight": "2.74T Open-Weights Leader",
+    "subtitle": "#1 open-source on 27/30 coding & OS evals · Weekly-only quota (no 5h cap) on M Plan",
+    "stats": [
+      { "value": "27/30 #1", "label": "Open-source benchmark sweep" },
+      { "value": "No 5h Cap", "label": "Weekly-only on M Plan" },
+      { "value": "2.74T MoE", "label": "78B active · 1M context" }
+    ]
+  },
+  {
+    "path": "/en/models/kimi-k3.1-pro",
+    "file": "model-en-kimi-k3.1-pro.png",
+    "accent": "purple",
+    "badge": "MODEL REVIEW · OPEN WEIGHTS",
+    "title": "Kimi K3.1 Pro",
+    "highlight": "65.7% Terminal-Bench 4.0",
+    "subtitle": "2.8T open-weights terminal engineering flagship with 8.3% hallucination & 1M Highspeed",
+    "stats": [
+      { "value": "65.7%", "label": "Terminal-Bench 4.0 score" },
+      { "value": "8.3%", "label": "Ultra-low hallucination" },
+      { "value": "$10 / $15", "label": "OpenCode Go & Kimi yearly" }
+    ]
+  },
+  {
+    "path": "/en/models/qwen4-max",
+    "file": "model-en-qwen4-max.png",
+    "accent": "orange",
+    "badge": "MODEL REVIEW · NOV 16 GA",
+    "title": "Qwen4-Max",
+    "highlight": "75.7 DeepSWE at -60% Cost",
+    "subtitle": "2.4T GDN+QSA hybrid flagship · Available on Alibaba Token Plan, Qoder & OpenCode Go",
+    "stats": [
+      { "value": "75.7%", "label": "DeepSWE v1.1 verified" },
+      { "value": "-60% Cost", "label": "GDN+QSA efficiency gain" },
+      { "value": "35B Open", "label": "Apache-2.0 sibling model" }
+    ]
+  },
+  {
+    "path": "/en/models/mimo-v2.6-pro",
+    "file": "model-en-mimo-v2.6-pro.png",
+    "accent": "orange",
+    "badge": "MODEL REVIEW · MIT LICENSE",
+    "title": "MiMo-V2.6-Pro",
+    "highlight": "1.02T MIT Omnibimodal MoE",
+    "subtitle": "71.9 DeepSWE v1.1 with commercial-friendly MIT weights · No 5h/weekly cap on MiMo Plan",
+    "stats": [
+      { "value": "MIT 1.02T", "label": "Open omnibimodal weights" },
+      { "value": "71.9%", "label": "DeepSWE v1.1 coding score" },
+      { "value": "$9–$10", "label": "Included in OpenCode Go" }
+    ]
+  },
+  {
+    "path": "/en/models/gpt-6.2",
+    "file": "model-en-gpt-6.2.png",
+    "accent": "green",
+    "badge": "MODEL REVIEW · OPENAI NOV 17",
+    "title": "GPT-6.2",
+    "highlight": "Astra & Sol Benchmarks",
+    "subtitle": "Sol scores within 0.5 pts of Astra at 1/5 cost · 4.5× Ultrafast · Paired with Codex CLI",
+    "stats": [
+      { "value": "1/5 Cost", "label": "Sol vs Astra price ratio" },
+      { "value": "4.5× Fast", "label": "Ultrafast inference tier" },
+      { "value": "2× Pro", "label": "Doubled cap + API credits" }
+    ]
+  },
+  {
+    "path": "/en/models/claude-fable-5.2",
+    "file": "model-en-claude-fable-5.2.png",
+    "accent": "red",
+    "badge": "MODEL REVIEW · ANTHROPIC",
+    "title": "Claude Fable 5.2",
+    "highlight": "& Opus 5.5 Deep Dive",
+    "subtitle": "49.1% FrontierCode 2.0 · 89.3% OSWorld 2.1 · Built for multi-hour agentic engineering",
+    "stats": [
+      { "value": "49.1%", "label": "FrontierCode 2.0 leader" },
+      { "value": "89.3%", "label": "OSWorld 2.1 agent score" },
+      { "value": "$100/$200", "label": "Included in Max & Ultra" }
+    ]
+  },
+  {
+    "path": "/en/models/gemini-4-neon",
+    "file": "model-en-gemini-4-neon.png",
+    "accent": "cyan",
+    "badge": "MODEL REVIEW · GOOGLE NOV 18",
+    "title": "Gemini 4 Neon",
+    "highlight": "& Carbon Coding Review",
+    "subtitle": "#1 AA Coding Agent Index (58.6) · Default powerhouse inside Google Antigravity Pro",
+    "stats": [
+      { "value": "#1 (58.6)", "label": "AA Coding Agent Index" },
+      { "value": "1M Output", "label": "Gemini 4 Hydrogen tier" },
+      { "value": "$19.99/mo", "label": "Bundled in Antigravity Pro" }
+    ]
+  },
+  {
+    "path": "/agents/antigravity",
+    "file": "agent-antigravity.png",
+    "accent": "cyan",
+    "badge": "AGENT · GOOGLE AGENT-FIRST",
+    "title": "Google Antigravity",
+    "highlight": "Orchestrator 与 /swarm 指南",
+    "subtitle": "全面替代 Gemini CLI · 覆盖 App / IDE / CLI (agy) · Pro $19.99 兼得双巨头模型",
+    "stats": [
+      { "value": "App+IDE+CLI", "label": "全形态多端协同" },
+      { "value": "/swarm", "label": "原生多 Agent 并发" },
+      { "value": "$0 / $19.99", "label": "Gemini 4 + Claude 5.5" }
+    ]
+  },
+  {
+    "path": "/agents/claude-code",
+    "file": "agent-claude-code.png",
+    "accent": "red",
+    "badge": "AGENT · ANTHROPIC 官方主力",
+    "title": "Claude Code",
+    "highlight": "Agent Teams 与国产接入",
+    "subtitle": "v2.1.341+ 桌面端、云会话与 Agent Teams · 支持直连智谱/Kimi/MiniMax/方舟套餐",
+    "stats": [
+      { "value": "CLI+Desktop", "label": "含 Cloud Sessions" },
+      { "value": "Agent Teams", "label": "原生子任务协同" },
+      { "value": "BYOK", "label": "环境变量直连国产套餐" }
+    ]
+  },
+  {
+    "path": "/agents/codex",
+    "file": "agent-codex.png",
+    "accent": "green",
+    "badge": "AGENT · OPENAI RUST CLI",
+    "title": "OpenAI Codex",
+    "highlight": "GPT-6.2 与 Responses BYOK",
+    "subtitle": "Rust CLI / Desktop / Cloud / Auto-review · 通过 wire_api=\"responses\" 接第三方套餐",
+    "stats": [
+      { "value": "Rust CLI", "label": "桌面端 + 云沙箱审查" },
+      { "value": "GPT-6.2", "label": "Astra / Sol 原生调度" },
+      { "value": "Responses", "label": "兼容方舟/Kimi/MiniMax" }
+    ]
+  },
+  {
+    "path": "/agents/opencode",
+    "file": "agent-opencode.png",
+    "accent": "cyan",
+    "badge": "AGENT · 230K STAR MIT 开源",
+    "title": "OpenCode 2.0",
+    "highlight": "开源终端 Agent 与 Go 订阅",
+    "subtitle": "零锁定 MIT 开源编程智能体 · 任意 BYOK 零抽成 · 官方 Go $10/月直连 37 款模型",
+    "stats": [
+      { "value": "230K+ ★", "label": "最火 MIT 开源 Agent" },
+      { "value": "0 抽成", "label": "全平台 BYOK 自由切换" },
+      { "value": "Go $10/月", "label": "官方 37 模型聚合池" }
+    ]
+  },
+  {
+    "path": "/en/agents/antigravity",
+    "file": "agent-en-antigravity.png",
+    "accent": "cyan",
+    "badge": "AGENT GUIDE · GOOGLE",
+    "title": "Google Antigravity",
+    "highlight": "Orchestrator & /swarm Guide",
+    "subtitle": "Replaces Gemini CLI across App, IDE & agy CLI · Pro $19.99 bundles Gemini 4 + Claude 5.5",
+    "stats": [
+      { "value": "App/IDE/CLI", "label": "Unified agent workspace" },
+      { "value": "/swarm", "label": "Parallel multi-agent runs" },
+      { "value": "$0 / $19.99", "label": "Gemini 4 + Claude 5.5" }
+    ]
+  },
+  {
+    "path": "/en/agents/claude-code",
+    "file": "agent-en-claude-code.png",
+    "accent": "red",
+    "badge": "AGENT GUIDE · ANTHROPIC",
+    "title": "Claude Code",
+    "highlight": "Teams, Cloud & BYOK Guide",
+    "subtitle": "v2.1.341+ CLI, Desktop & Cloud Sessions · Pair with Ultra ($200) or Anthropic-compatible plans",
+    "stats": [
+      { "value": "v2.1.341+", "label": "Desktop · Cloud · Mods" },
+      { "value": "Fable 5.2", "label": "Native Anthropic frontier" },
+      { "value": "API BYOK", "label": "Works with GLM/Kimi/M4" }
+    ]
+  },
+  {
+    "path": "/en/agents/codex",
+    "file": "agent-en-codex.png",
+    "accent": "green",
+    "badge": "AGENT GUIDE · OPENAI",
+    "title": "OpenAI Codex",
+    "highlight": "Rust CLI & GPT-6.2 Guide",
+    "subtitle": "Open-source Rust CLI, Desktop & Cloud auto-review · Supports wire_api=\"responses\" BYOK",
+    "stats": [
+      { "value": "Rust CLI", "label": "Fast terminal + Desktop" },
+      { "value": "GPT-6.2", "label": "Astra & Sol native tuning" },
+      { "value": "Pro 2×", "label": "$100–$500 + API credits" }
+    ]
+  },
+  {
+    "path": "/en/agents/opencode",
+    "file": "agent-en-opencode.png",
+    "accent": "cyan",
+    "badge": "AGENT GUIDE · 230K-STAR MIT",
+    "title": "OpenCode 2.0",
+    "highlight": "Open-Source Agent & Go Plan",
+    "subtitle": "Vendor-neutral MIT agent for terminal & desktop · Zero-markup BYOK or $10/mo Go (37 models)",
+    "stats": [
+      { "value": "230K+ ★", "label": "Leading MIT coding agent" },
+      { "value": "0% Markup", "label": "Any OpenAI/Anthropic key" },
+      { "value": "$9–$10/mo", "label": "OpenCode Go 37 models" }
+    ]
+  }
+]

@@ -167,6 +167,8 @@ const enHubLabels: Record<string, string> = {
   agents: 'Agents',
   tools: 'Tools',
   models: 'Models',
+  deals: 'Deals & Discounts',
+  leaderboard: 'Leaderboard',
 }
 
 function ContentBlockSection({ block, index }: { block: ContentBlock; index: number }) {

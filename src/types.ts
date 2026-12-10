@@ -14,6 +14,7 @@ export interface SeoData {
   canonical: string
   locale: Locale
   ogType?: 'website' | 'article'
+  ogImage?: string
   alternates?: Array<{ lang: string; href: string }>
   publishedAt?: string
   jsonLd: Record<string, unknown>[]

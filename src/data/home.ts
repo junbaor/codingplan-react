@@ -227,7 +227,7 @@ function makeHome(locale: 'zh-CN' | 'en', platforms: PlatformSummary[], faqs: Fa
     : 'Coding Plan 对比 2026：ChatGPT/Claude/GLM/Kimi 横评'
   const description = isEn
     ? 'Compare 2026 AI coding plans: Claude Ultra, GLM-5.4, MiniMax M4, Kimi K3.1 Pro, Qwen4-Max and OpenCode Go. Live pricing, limits and agents side by side.'
-    : '2026 年 12 月 9 款 AI Coding Plan 横评：ChatGPT GPT-6.2、Claude Fable 5.2、智谱 GLM-5.4、MiniMax M4 与 Kimi K3.1 Pro 价格额度对比，选对 Coding Plan。'
+    : '2026 年 12 月 11 家 AI Coding Plan 横评：Antigravity、方舟 Agent、百炼、腾讯云、智谱 GLM-5.4、MiniMax M4 与 Kimi K3.1 Pro 价格额度对比。'
   const canonical = isEn ? 'https://codingplan.org/en' : 'https://codingplan.org'
   const seo = {
     title, description, canonical, locale,

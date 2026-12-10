@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Next.js MetadataRoute 类型、中英文 plans/models/agents/blogs/hubs 集合清单与 DATA_UPDATED_AT
- * [OUTPUT]: 对外提供全站 85 个 URL 的 /sitemap.xml（含完整 zh↔en hreflang alternates），lastmod 与全站数据更新日期同源
+ * [OUTPUT]: 对外提供全站 87 个 URL 的 /sitemap.xml（含完整 zh↔en hreflang alternates），lastmod 与全站数据更新日期同源
  * [POS]: app 的站点地图入口，与静态生成路由共用各集合 slug 数据源
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -8,7 +8,11 @@ import type { MetadataRoute } from 'next'
 import { agentSlugs, getAgent } from '@/src/data/agents'
 import { enAgentSlugs, getEnAgent } from '@/src/data/agents-en'
 import { blogSlugs, enBlogSlugs } from '@/src/data/blogs'
+import { dealsPage } from '@/src/data/deals'
+import { enDealsPage } from '@/src/data/deals-en'
 import { agentsHub, blogsHub, enAgentsHub, enBlogsHub, enModelsHub, modelsHub } from '@/src/data/hubs'
+import { leaderboardPage } from '@/src/data/leaderboard'
+import { enLeaderboardPage } from '@/src/data/leaderboard-en'
 import { getModel, modelSlugs } from '@/src/data/models'
 import { enModelSlugs, getEnModel } from '@/src/data/models-en'
 import { planSlugs, plansBySlug } from '@/src/data/plans'
@@ -57,6 +61,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
+      alternates: languagesOf(dealsPage.seo.alternates),
+    },
+    {
+      url: `${siteUrl}/en/deals`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      alternates: languagesOf(enDealsPage.seo.alternates),
     },
     {
       url: `${siteUrl}/changelog`,
@@ -82,6 +94,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
+      alternates: languagesOf(leaderboardPage.seo.alternates),
+    },
+    {
+      url: `${siteUrl}/en/leaderboard`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      alternates: languagesOf(enLeaderboardPage.seo.alternates),
     },
     {
       url: `${siteUrl}/agents`,

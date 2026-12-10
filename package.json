@@ -10,6 +10,7 @@
     "start": "next start",
     "preview": "next start",
     "typecheck": "tsc --noEmit",
+    "og": "node --experimental-strip-types scripts/generate-og.ts",
     "indexnow": "node --experimental-strip-types scripts/indexnow-submit.ts",
     "indexnow:dry": "node --experimental-strip-types scripts/indexnow-submit.ts --dry-run"
   },

@@ -5,6 +5,7 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import type { ContentPageData, FaqItem, PlatformSummary, PlanPageData } from '../types'
+import { ogImageForPath } from './og-map'
 import { DATA_UPDATED_AT, siteUrl } from './site-version'
 
 const organization = {
@@ -42,6 +43,7 @@ export function buildArticleJsonLd(options: {
   locale: string
   datePublished: string
 }) {
+  const imagePath = ogImageForPath(new URL(options.url).pathname || '/')
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -50,7 +52,7 @@ export function buildArticleJsonLd(options: {
     mainEntityOfPage: options.url,
     url: options.url,
     inLanguage: options.locale,
-    image: `${siteUrl}/og/default.png`,
+    image: `${siteUrl}${imagePath}`,
     datePublished: options.datePublished,
     dateModified: DATA_UPDATED_AT,
     author: organization,
@@ -132,6 +134,7 @@ export function buildPlanJsonLd(plan: PlanPageData) {
         '@type': 'Product',
         name: planTitle,
         description: plan.seo.description,
+        image: `${siteUrl}${ogImageForPath(new URL(plan.seo.canonical).pathname || '/')}`,
         url: plan.seo.canonical,
         brand: { '@type': 'Brand', name: providers[plan.slug] },
         offers: plan.plans.map((item) => ({
@@ -217,4 +220,6 @@ const enContentHubNames: Record<string, string> = {
   agents: 'Agents',
   tools: 'Tools',
   models: 'Models',
+  deals: 'Deals & Discounts',
+  leaderboard: 'Leaderboard',
 }
