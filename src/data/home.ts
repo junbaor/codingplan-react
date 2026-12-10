@@ -42,6 +42,16 @@ const zhPlatforms: PlatformSummary[] = [
     cta: { label: '加企业微信咨询', contact: true },
   },
   {
+    id: 'antigravity', name: 'Google Antigravity', heading: 'Google Antigravity · Pro $19.99 兼得 Gemini 4 与 Claude 5.5', subtitle: 'Google 官方 Agent-First 平台（替代 Gemini CLI），内置 Orchestrator 与 /swarm，Free 档即可用 Gemini 4 Hydrogen', accent: 'cyan',
+    models: ['Gemini 4 Neon', 'Gemini 4 Carbon', 'Gemini 4 Hydrogen', 'Claude Opus/Sonnet 5.5'], entryPrice: '$0 / $19.99', quota: 'Free 周刷 · Pro 5h · Ultra 5×/20×',
+    plans: [
+      { name: 'Individual Free', badge: '免费体验', price: '$0', unit: '/月', details: ['含 Gemini 4 Hydrogen + 无限 Tab 补全', 'App / IDE / CLI（agy）全端可用', '基础额度每周刷新'] },
+      { name: 'Google AI Pro', badge: '海外 $20 神价', price: '$19.99', unit: '/月', note: '年付 $199.99 · 含 5TB 云盘', details: ['解锁 Gemini 4 Neon/Carbon + Claude 5.5', '每 5 小时刷新 + Orchestrator 自定义', 'Ultra 5x $99.99 / 20x $199.99'], featured: true },
+    ],
+    tools: ['Antigravity App', 'IDE', 'CLI (agy)', 'VS Code', 'JetBrains'], features: ['Gemini 4 + Claude', 'Orchestrator', '/swarm 并行'],
+    cta: { label: '查看详情', href: 'https://antigravity.google/pricing/', detailHref: '/plans/antigravity' },
+  },
+  {
     id: 'aliyun', name: '阿里云百炼', heading: '阿里云百炼 Token Plan · Qwen4-Max 上线，Pro 直降 ¥312', subtitle: '11/09 全面扩容为四档月度 Credits（20K–200K），新客首月 ¥19.5 起，新增 Qwen4-Max 与 GLM-5.4', accent: 'orange',
     models: ['Qwen4-Max', 'GLM-5.4', 'DeepSeek-V4.1-Flash', 'Qwen3.8-Max/Flash', 'Wan 3.0'], entryPrice: '¥19.5/月起', quota: '20K–200K Credits/月',
     plans: [
@@ -103,7 +113,17 @@ const zhPlatforms: PlatformSummary[] = [
       { name: 'Agent Medium', badge: '首两月 ¥49.9', price: '¥200', unit: '/月', note: '5× Small · Coding Plan Lite/Pro ¥40/¥200', details: ['100,000 AFP/月 · 解锁 Computer Use（CUA）', '包季 9.7 折 / 包年 9.5 折', 'Large ¥500 / Max ¥1,000 另含 Seedance 视频'] },
     ],
     tools: ['Claude Code', 'Codex CLI', 'OpenCode', 'TRAE', 'Cursor', 'Cline', 'WorkBuddy'], features: ['15+ 旗舰模型', 'Agent 首购 ¥9.9', 'DS V4.1 3 折', '6 大 Harness'],
-    cta: { label: '查看详情', href: 'https://www.volcengine.com/activity/codingplan?ac=MMAP8JTTCAQ2&rc=33BB3T98', detailHref: '/plans/volcengine', sponsored: true },
+    cta: { label: '查看详情', href: 'https://www.volcengine.com/activity/codingplan?ac=MMAP8JTTCAQ2&rc=33BB3T98', detailHref: '/plans/volcengine-agent', sponsored: true },
+  },
+  {
+    id: 'tencent-token-plan', name: '腾讯云 Token Plan', heading: '腾讯云 TokenHub Token Plan · Hy4 专属 ¥28 起 / 通用多模型 ¥39 起', subtitle: '旧版 Coding Plan 官方正式升级版，1 元 = 20 积分，支持混元 Hy4 / GLM-5.4 / MiniMax M4 / DeepSeek V4.1', accent: 'blue',
+    models: ['混元 Hy4', 'Hy4 flash', 'GLM-5.4', 'MiniMax M4', 'DeepSeek-V4.1-Flash'], entryPrice: '¥28/月起', quota: '1 元 = 20 积分（560–11,980 分/月）',
+    plans: [
+      { name: 'Hy 专属版 Lite–Max', badge: '混元专享', price: '¥28–¥468', unit: '/月', details: ['560–9,360 积分/月，专跑混元 Hy4 / Hy4 flash', '可与通用版同时持有并共用 1 个 API Key', '原生预置 WorkBuddy / CodeBuddy 接入'] },
+      { name: '通用版 Lite–Max', badge: '多模型聚合', price: '¥39–¥599', unit: '/月', details: ['780–11,980 积分/月，聚合 GLM-5.4 / M4 / DS V4.1', '月度积分用尽即停不转按量扣费', '支持 Claude Code / OpenCode / Cursor'], featured: true },
+    ],
+    tools: ['WorkBuddy', 'CodeBuddy', 'Claude Code', 'OpenCode', 'Cursor', 'Cline'], features: ['Hy4 正式版', '1 元=20 积分', '双线单 Key'],
+    cta: { label: '查看详情', href: 'https://cloud.tencent.com/act/pro/tokenplan', detailHref: '/plans/tencent-token-plan' },
   },
   {
     id: 'xiaomi', name: '小米 MiMo', heading: '小米 MiMo Token Plan · V2.6 开源全模态，全档无 5h 限额', subtitle: 'MiMo-V2.6-Pro（1.02T MIT 开源）+ Pro/Max 限时 UltraSpeed，无 5h/周限额，夜间 0.8×，新增团队版', accent: 'orange',
@@ -138,6 +158,16 @@ const enPlatforms: PlatformSummary[] = [
       { name: 'Ultra', badge: 'No 5h cap', price: '$200', unit: '/mo', note: 'Formerly Max 20x', details: ['No 5-hour limit on verified accounts', '10× Pro weekly cap + $200/mo API credits', 'Highest priority & Agent Teams'] },
     ], tools: ['Claude Code CLI', 'Desktop', 'VS Code', 'JetBrains', 'Cloud'], features: ['Fable 5.2', 'Ultra no 5h cap', 'Monthly API credits'],
     cta: { label: 'View Claude plans', href: 'https://claude.com/pricing', detailHref: '/en/plans/claude' },
+  },
+  {
+    id: 'antigravity', name: 'Google Antigravity', heading: 'Google Antigravity · Gemini 4 + Claude 5.5 from $19.99/mo', subtitle: 'Google’s official agent-first platform (App / IDE / CLI / SDK) bundled with Google AI Free, Pro & Ultra 5x/20x', accent: 'cyan',
+    models: ['Gemini 4 Neon', 'Gemini 4 Carbon', 'Gemini 4 Hydrogen', 'Claude Opus/Sonnet 5.5'], entryPrice: '$0 / $19.99', quota: 'Free weekly · Pro 5h · Ultra 5×/20×',
+    plans: [
+      { name: 'Free', price: '$0', unit: '/mo', details: ['Gemini 4 Hydrogen + unlimited Tab', 'App, IDE & CLI (agy)', 'Weekly refreshed quota'] },
+      { name: 'Google AI Pro', badge: 'Best $20 value', price: '$19.99', unit: '/mo', note: '$199.99/yr · 5TB storage', details: ['Gemini 4 Neon/Carbon + Claude 5.5', '5h refresh + Orchestrator & /swarm'], featured: true },
+      { name: 'Ultra 5x / 20x', price: '$99.99 / $199.99', unit: '/mo', note: '20x incl. $100 Cloud/mo', details: ['5× / 20× Pro limits', 'Separate Gemini & Claude pools'] },
+    ], tools: ['Antigravity App', 'IDE', 'CLI (agy)', 'VS Code', 'JetBrains'], features: ['Gemini 4 + Claude', 'Orchestrator', '/swarm'],
+    cta: { label: 'View Antigravity plans', href: 'https://antigravity.google/pricing/', detailHref: '/en/plans/antigravity' },
   },
   {
     id: 'glm', name: 'GLM Coding Plan', heading: 'GLM Coding Plan · GLM-5.4 (1.5× Quota) from $18/mo', subtitle: 'Z.ai global plans · GLM-5.4 Loop Transformer live on all tiers · 5.3-Flash 50% off through Dec 24 · Yearly -30%', accent: 'blue',
@@ -215,8 +245,8 @@ function makeHome(locale: 'zh-CN' | 'en', platforms: PlatformSummary[], faqs: Fa
       ? { language: '中文', languageHref: '/' }
       : { language: 'EN', languageHref: '/en' },
     hero: isEn
-      ? { badge: 'DEC 2026 AI CODING SUBSCRIPTIONS', title: 'AI Coding Plans', highlight: 'Compared Side by Side', description: 'Live December 2026 comparison of pricing, frontier models (Fable 5.2, GPT-6.2, GLM-5.4, MiniMax M4, K3.1 Pro, Qwen4-Max), usage caps and agent compatibility.', stats: [{ value: '6', label: 'Platforms' }, { value: '$9', label: 'Lowest yearly/mo' }, { value: '37+', label: 'Models tracked' }] }
-      : { badge: '2026 年 12 月最新 AI 编程订阅指南', title: 'AI Coding Plan', highlight: '全面对比', description: '一站核对 9 家平台最新 Coding Plan 价格、2026 Q4 旗舰模型（GLM-5.4 / MiniMax M4 / K3.1 Pro / Qwen4-Max / GPT-6.2 / Fable 5.2）、额度口径与 12 款主流编程 Agent 适配。', stats: [{ value: '9', label: '平台横评' }, { value: '¥9.9', label: '方舟 Agent 首购' }, { value: '17+12', label: '模型与 Agent 专页' }] },
+      ? { badge: 'DEC 2026 AI CODING SUBSCRIPTIONS', title: 'AI Coding Plans', highlight: 'Compared Side by Side', description: 'Live December 2026 comparison of 7 international plans, frontier models (Fable 5.2, GPT-6.2, Gemini 4 Neon, GLM-5.4, MiniMax M4, K3.1 Pro, Qwen4-Max) and agent compatibility.', stats: [{ value: '7', label: 'Platforms' }, { value: '$9', label: 'Lowest yearly/mo' }, { value: '16', label: 'EN Model & Agent guides' }] }
+      : { badge: '2026 年 12 月最新 AI 编程订阅指南', title: 'AI Coding Plan', highlight: '全面对比', description: '一站核对 11 家平台最新 Coding Plan 价格、2026 Q4 旗舰模型（GLM-5.4 / MiniMax M4 / K3.1 Pro / Qwen4-Max / GPT-6.2 / Fable 5.2 / Gemini 4）、额度口径与 12 款主流编程 Agent 适配。', stats: [{ value: '11', label: '平台横评' }, { value: '¥9.9', label: '方舟 Agent 首购' }, { value: '17+12', label: '模型与 Agent 专页' }] },
     comparison: isEn
       ? { title: 'Quick Comparison', description: 'Current entry points, flagship models and quota structures at a glance.', columns: ['Platform', 'Entry price', 'Models', 'Usage', 'Status'] }
       : { title: '快速对比', description: '先看各款 Coding Plan 的起步价、2026 Q4 旗舰模型和额度口径，再进详情页核对最新限制。', columns: ['平台', '起步价', '核心模型', '额度口径', '状态'] },

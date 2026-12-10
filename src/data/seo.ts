@@ -111,9 +111,12 @@ export function buildPlanJsonLd(plan: PlanPageData) {
   const publishedAt = plan.seo.publishedAt ?? (isEn ? '2026-08-11' : '2026-08-03')
   const providers: Record<string, string> = {
     zhipu: '智谱 AI', minimax: 'MiniMax', kimi: 'Moonshot AI', volcengine: '火山引擎',
-    aliyun: '阿里云', tencentcloud: '腾讯云', xiaomi: '小米', baiyunzhisuan: '白云智算',
+    'volcengine-agent': '火山引擎', aliyun: '阿里云', tencentcloud: '腾讯云',
+    'tencent-token-plan': '腾讯云', xiaomi: '小米', baiyunzhisuan: '白云智算',
     'opencode-go': 'Anomaly', claude: 'Anthropic', glm: 'Zhipu AI (Z.ai)', qwen: 'Alibaba Cloud',
+    antigravity: 'Google',
   }
+  const currencyOf = (price: string) => (price.includes('$') ? 'USD' : price.includes('¥') ? 'CNY' : (isEn ? 'USD' : 'CNY'))
   const primaryEntity = plan.slug === 'baiyunzhisuan'
     ? {
         '@context': 'https://schema.org',
@@ -135,7 +138,7 @@ export function buildPlanJsonLd(plan: PlanPageData) {
           '@type': 'Offer',
           name: item.name,
           url: plan.purchaseUrl,
-          priceCurrency: isEn ? 'USD' : 'CNY',
+          priceCurrency: currencyOf(item.price),
           price: item.price.replace(/[^\d.]/g, '') || '0',
           availability:
             item.disabled || plan.availability === 'discontinued' || plan.availability === 'archived'
@@ -211,6 +214,7 @@ export function buildContentJsonLd(page: ContentPageData) {
 const enContentHubNames: Record<string, string> = {
   blogs: 'Blog',
   plans: 'Coding Plans',
+  agents: 'Agents',
   tools: 'Tools',
   models: 'Models',
 }

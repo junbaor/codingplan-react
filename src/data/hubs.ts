@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 content-page 的 defineContentPage、models 的 17 款模型清单
- * [OUTPUT]: 对外提供 4 个集合首页数据：/blogs、/agents（12 款独立页 + 新锐生态速查 + 国产工具直达）、/models（17 款模型）与 /en/blogs（en）
- * [POS]: data 的集合层，保证每个二级路径都有 200 的列表页作为面包屑父级与权重汇聚点
+ * [INPUT]: 依赖 content-page 的 defineContentPage、models 的 17 款模型清单与英文模型/Agent 集合口径
+ * [OUTPUT]: 对外提供 6 个集合首页数据：/blogs、/agents、/models（zh）与 /en/blogs、/en/agents、/en/models（en）
+ * [POS]: data 的集合层，保证每个中英文二级路径都有 200 的列表页作为面包屑父级与权重汇聚点
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import { defineContentPage } from './content-page'
@@ -243,8 +243,114 @@ export const enBlogsHub = defineContentPage({
     { question: 'Where can I compare all 6 international platforms?', answer: 'Visit the English homepage comparison table for Claude Code, GLM, OpenCode Go, MiniMax M Plan, Kimi Code and Qwen Token Plan.' },
   ],
   related: [
-    { kind: 'Hub', title: 'All International Plans', description: 'Six platforms compared side by side.', href: '/en#platforms' },
-    { kind: 'Plan', title: 'Claude Code Plan Guide', description: 'Pro, Max and Ultra (no 5h cap).', href: '/en/plans/claude' },
-    { kind: 'Plan', title: 'OpenCode Go Guide', description: '37 live models from $10/mo.', href: '/en/plans/opencode-go' },
+    { kind: 'Hub', title: 'All International Plans', description: 'Seven platforms compared side by side.', href: '/en#platforms' },
+    { kind: 'Hub', title: 'Frontier Coding Models (EN)', description: '8 Q4 2026 model reviews & benchmarks.', href: '/en/models' },
+    { kind: 'Hub', title: 'AI Coding Agents (EN)', description: '8 top agent guides & BYOK rules.', href: '/en/agents' },
+  ],
+})
+
+export const enModelsHub = defineContentPage({
+  slug: 'en-models',
+  accent: 'purple',
+  seo: {
+    title: 'Frontier AI Coding Models 2026 - Fable 5.2, GPT-6.2, Gemini 4 Neon, GLM-5.4 & More',
+    description: 'Compare 8 flagship Q4 2026 coding models side by side: Claude Fable 5.2, GPT-6.2 Astra/Sol, Gemini 4 Neon/Carbon, GLM-5.4, MiniMax M4, Kimi K3.1 Pro, Qwen4-Max and MiMo-V2.6-Pro.',
+    canonical: 'https://codingplan.org/en/models',
+    locale: 'en',
+    ogType: 'website',
+  },
+  hero: {
+    badge: 'Models Hub · 8 Q4 2026 Flagships',
+    title: 'AI Coding Models',
+    highlight: 'Benchmarks & Best Plans',
+    description: 'Every major Q4 2026 coding flagship in one place: compare benchmarks, API rates, open-weights status and the cheapest coding subscriptions to run each model.',
+    stats: [
+      { value: '8', label: 'Q4 2026 flagships' },
+      { value: '1M', label: 'Standard context' },
+      { value: '7 Plans', label: 'Global subscriptions' },
+    ],
+  },
+  hubTitle: 'All English Model Reviews',
+  hubItems: [
+    { href: '/en/models/claude-fable-5.2', kind: 'Anthropic · Nov 9', title: 'Claude Fable 5.2 & Opus 5.5', description: '49.1% FrontierCode 2.0, 89.3% OSWorld 2.1, Pro/Max/Ultra' },
+    { href: '/en/models/gpt-6.2', kind: 'OpenAI · Nov 17', title: 'GPT-6.2 Astra & Sol', description: 'Sol within 0.5 pts of Astra at 1/5 cost, 4.5× Ultrafast' },
+    { href: '/en/models/gemini-4-neon', kind: 'Google · Nov 18', title: 'Gemini 4 Neon & Carbon', description: '#1 AA Coding Agent (58.6) & 1M-output Hydrogen' },
+    { href: '/en/models/glm-5.4', kind: 'Zhipu · Nov 23', title: 'GLM-5.4', description: 'Loop Transformer multimodal flagship with 1.5× Z.ai quota' },
+    { href: '/en/models/minimax-m4', kind: 'MiniMax · Dec 3', title: 'MiniMax M4', description: '2.74T MoE #1 open-source on 27/30 evals, no 5h cap on M Plan' },
+    { href: '/en/models/kimi-k3.1-pro', kind: 'Moonshot · Open', title: 'Kimi K3.1 Pro', description: '65.7% Terminal-Bench 4.0, 8.3% hallucination, $60 cap on Go' },
+    { href: '/en/models/qwen4-max', kind: 'Alibaba · Nov 16', title: 'Qwen4-Max', description: '75.7 DeepSWE v1.1 with 60% lower task cost + open 35B-A3B' },
+    { href: '/en/models/mimo-v2.6-pro', kind: 'Xiaomi · MIT 1T', title: 'MiMo-V2.6-Pro', description: 'MIT open-source omnibimodal 1.02T MoE, 71.9 DeepSWE v1.1' },
+  ],
+  sections: [
+    {
+      title: 'Quick pick by category',
+      cards: [
+        { icon: '👑', title: 'Frontier ceiling', description: 'Claude Fable 5.2 / Opus 5.5, GPT-6.2 Astra/Sol and Gemini 4 Neon/Carbon.' },
+        { icon: '🔓', title: 'Open-weights & value leaders', description: 'MiniMax M4, Kimi K3.1 Pro, MiMo-V2.6-Pro (MIT) and GLM-5.4 (1.5× quota).' },
+        { icon: '💸', title: 'Cheapest multi-model access', description: 'OpenCode Go ($10/mo, $9 yearly) packs GLM-5.4, MiniMax M4, K3.1 Pro, Qwen4 Max and MiMo-V2.6 in one pool.' },
+        { icon: '✨', title: 'Best $20 dual-ecosystem plan', description: 'Google Antigravity Pro ($19.99/mo) bundles Gemini 4 Neon/Carbon with Claude Opus/Sonnet 5.5.' },
+      ],
+    },
+  ],
+  faqs: [
+    { question: 'Which model ranks #1 for coding agents in December 2026?', answer: 'Gemini 4 Neon leads the Artificial Analysis Coding Agent Index (58.6), Claude Fable 5.2 leads FrontierCode 2.0 (49.1%), and GPT-6.2 Astra leads Agents’ Last Exam. In the open-source tier, MiniMax M4 and Kimi K3.1 Pro sit at the top.' },
+  ],
+  related: [
+    { kind: 'Hub', title: 'AI Coding Agents (EN)', description: 'Pick the best harness for these models.', href: '/en/agents' },
+    { kind: 'Hub', title: 'All International Plans', description: 'Compare all 7 global subscriptions.', href: '/en#platforms' },
+    { kind: 'Comparison', title: 'Claude Code vs GLM', description: 'Head-to-head comparison.', href: '/en/blogs/claude-vs-glm' },
+  ],
+})
+
+export const enAgentsHub = defineContentPage({
+  slug: 'en-agents',
+  accent: 'orange',
+  seo: {
+    title: 'AI Coding Agents Guide 2026 - Antigravity, Claude Code, Codex, Cursor, OpenCode & Kilo',
+    description: 'Compare 8 leading AI coding agents in December 2026: Google Antigravity, Claude Code, OpenAI Codex, OpenCode 2.0, Cursor (X Subscription), GitHub Copilot, Cline v4 and Kilo Code.',
+    canonical: 'https://codingplan.org/en/agents',
+    locale: 'en',
+    ogType: 'website',
+  },
+  hero: {
+    badge: 'Agents Hub · 8 Major Harnesses',
+    title: 'AI Coding Agents',
+    highlight: 'Pricing, Models & BYOK Rules',
+    description: 'Late 2026 reshaped the coding agent landscape: Google Antigravity replaced Gemini CLI, Cursor switched to The X Subscription, Roo Code sunset in favor of Kilo Code, and GitHub Copilot moved to AI Credits.',
+    stats: [
+      { value: '8', label: 'Agent deep dives' },
+      { value: 'BYOK', label: 'Open-source & CLI' },
+      { value: 'Dec 2026', label: 'Verified policies' },
+    ],
+  },
+  hubTitle: 'All English AI Coding Agent Guides',
+  hubLayout: 'cards-lg',
+  hubItems: [
+    { href: '/en/agents/antigravity', kind: 'Google Agent-First', title: 'Google Antigravity', description: 'Replaces Gemini CLI · Orchestrator & /swarm, Pro $19.99 includes Gemini 4 + Claude 5.5', mark: 'AG', color: '#2563EB' },
+    { href: '/en/agents/claude-code', kind: 'Anthropic Official', title: 'Claude Code', description: 'v2.1.341+ Desktop, Cloud Sessions, Agent Teams & Mods · Pro/Max/Ultra or BYOK', mark: 'CC', color: '#D97757' },
+    { href: '/en/agents/codex', kind: 'OpenAI Official', title: 'OpenAI Codex', description: 'Rust CLI, Desktop, Cloud & Auto-review · GPT-6.2 & wire_api="responses" BYOK', mark: 'CD', color: '#10A37F' },
+    { href: '/en/agents/opencode', kind: '230K-Star MIT', title: 'OpenCode 2.0', description: 'Vendor-neutral open-source agent + OpenCode Go ($10/mo) for 37 live models', mark: 'OC', color: '#06B6D4' },
+    { href: '/en/agents/cursor', kind: 'Oct 12 X Subscription', title: 'Cursor', description: 'Plus $8 to Ultra $200 · Weekly pool covers Grok/Composer 2.5 only; BYOK requires $30+', mark: 'CU', color: '#111827' },
+    { href: '/en/agents/github-copilot', kind: 'GitHub AI Credits', title: 'GitHub Copilot', description: 'Pro $10 to Max $100 · Built-in Claude Code & Codex agents + login-free CLI BYOK', mark: 'GH', color: '#1F2937' },
+    { href: '/en/agents/cline', kind: 'Full-Stack OSS', title: 'Cline v4', description: 'IDE, CLI, Desktop, Cloud (10 parallel PRs), Kanban & optional $9.99 ClinePass', mark: 'CL', color: '#F59E0B' },
+    { href: '/en/agents/kilo-code', kind: 'Roo Code Successor', title: 'Kilo Code', description: 'Rebuilt on OpenCode MIT with direct ~/.roo/ migration & zero-markup BYOK', mark: 'KC', color: '#7C3AED' },
+  ],
+  sections: [
+    {
+      title: 'How to pick your agent stack',
+      cards: [
+        { icon: '⌨️', title: 'Terminal & multi-agent', description: 'Claude Code, OpenCode 2.0, Codex CLI and Antigravity CLI (agy).' },
+        { icon: '🪟', title: 'All-in-one IDE', description: 'Google Antigravity ($19.99 Gemini 4 + Claude 5.5) or GitHub Copilot Pro+ ($39).' },
+        { icon: '🔓', title: 'Zero-markup BYOK', description: 'OpenCode 2.0, Cline v4 and Kilo Code connect to Z.ai GLM, MiniMax, Kimi or OpenCode Go with zero markup.' },
+      ],
+    },
+  ],
+  faqs: [
+    { question: 'Why is Cursor no longer the default BYOK IDE?', answer: 'Under Cursor’s Oct 12 X Subscription, Plus ($8) blocks BYOK and third-party models bill API rates from prompt #1; Premium ($30+) is required for BYOK. OpenCode, Cline and Kilo Code offer zero-markup BYOK for free.' },
+  ],
+  related: [
+    { kind: 'Hub', title: 'Frontier Coding Models (EN)', description: 'Compare the 8 Q4 2026 flagships.', href: '/en/models' },
+    { kind: 'Hub', title: 'All International Plans', description: '7 global plans compared side by side.', href: '/en#platforms' },
+    { kind: 'Plan', title: 'Google Antigravity Plans', description: 'Free, Pro $19.99 and Ultra 5x/20x.', href: '/en/plans/antigravity' },
   ],
 })

@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 ThemeToggle、lucide-react 与页面语言/导航配置
- * [OUTPUT]: 对外提供 SiteHeader 与 SiteFooter 共享站点框架；footer 的 kkcode.app 外链按 locale 切分（中文页 https://kkcode.app/zh，英文页 https://kkcode.app）
- * [POS]: components 的全站导航层，被首页和详情页复用
+ * [INPUT]: 依赖 ThemeToggle、lucide-react、site-version 与页面语言/导航/alternates 配置
+ * [OUTPUT]: 对外提供 SiteHeader、SiteFooter、defaultHeaderLinks 与 alternateLanguageOf 双语切换解析器
+ * [POS]: components 的全站导航层，被首页、套餐详情页与内容矩阵页复用
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import { ArrowUpRight, Languages } from 'lucide-react'
@@ -15,11 +15,25 @@ interface HeaderProps {
   language?: { label: string; href: string }
 }
 
-/** 全站统一主导航：每个集合 hub 都有头部入口（zh 四项 / en 三项）；套餐集合由首页 #platforms 承接 */
+/** 根据页面 seo.alternates 自动解析对端语言切换入口（无对端页面时返回 undefined） */
+export function alternateLanguageOf(
+  locale: 'zh-CN' | 'en',
+  alternates?: Array<{ lang: string; href: string }>,
+): { label: string; href: string } | undefined {
+  if (!alternates) return undefined
+  const targetLang = locale === 'en' ? 'zh-CN' : 'en'
+  const match = alternates.find((item) => item.lang === targetLang)
+  if (!match) return undefined
+  const href = match.href.startsWith('http') ? new URL(match.href).pathname : match.href
+  return { label: locale === 'en' ? '中文' : 'EN', href }
+}
+
+/** 全站统一主导航：中英文各四项集合入口对称覆盖 */
 export function defaultHeaderLinks(locale: 'zh-CN' | 'en'): Array<{ label: string; href: string }> {
   return locale === 'en'
     ? [
-        { label: 'Compare', href: '/en#compare' },
+        { label: 'Agents', href: '/en/agents' },
+        { label: 'Models', href: '/en/models' },
         { label: 'Plans', href: '/en#platforms' },
         { label: 'Blog', href: '/en/blogs' },
       ]
@@ -35,7 +49,7 @@ export function SiteHeader({ locale, links = [], language }: HeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-page/85 backdrop-blur-xl">
       <div className="page-shell flex h-16 items-center justify-between gap-4">
-        <a href="/" className="focus-ring font-mono text-base font-bold tracking-tight text-brand-cyan">CodingPlan</a>
+        <a href={locale === 'en' ? '/en' : '/'} className="focus-ring font-mono text-base font-bold tracking-tight text-brand-cyan">CodingPlan</a>
         <div className="flex items-center gap-2 sm:gap-4">
           <nav className="hidden items-center gap-6 md:flex" aria-label={locale === 'en' ? 'Primary navigation' : '主导航'}>
             {links.map((link) => <a key={link.href} className="focus-ring text-sm text-ink-soft transition hover:text-ink" href={link.href}>{link.label}</a>)}
@@ -68,7 +82,11 @@ export function SiteFooter({ disclaimer, locale = 'zh-CN', children }: { disclai
               <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/changelog">变更记录</a>
             </>
           ) : (
-            <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/blogs/claude-vs-glm">Claude vs GLM</a>
+            <>
+              <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/models">Models</a>
+              <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/agents">Agents</a>
+              <a className="focus-ring inline-flex min-h-11 items-center hover:text-brand-cyan" href="/en/blogs/claude-vs-glm">Claude vs GLM</a>
+            </>
           )}
           <a className="focus-ring inline-flex min-h-11 items-center gap-1 hover:text-brand-cyan" href={kkcodeHref} target="_blank" rel="noopener noreferrer">kkcode.app <ArrowUpRight size={14} /></a>
         </div>

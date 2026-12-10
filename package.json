@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node --experimental-strip-types scripts/inject-anti-piracy.ts",
+    "check": "node --experimental-strip-types scripts/check-content.ts",
+    "check:build": "node --experimental-strip-types scripts/check-content.ts --postbuild",
+    "build": "next build && node --experimental-strip-types scripts/inject-anti-piracy.ts && node --experimental-strip-types scripts/check-content.ts --postbuild",
     "start": "next start",
     "preview": "next start",
     "typecheck": "tsc --noEmit",

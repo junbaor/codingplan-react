@@ -7,7 +7,7 @@
 import { ArrowUpRight, Check, CircleAlert, Code2 } from 'lucide-react'
 import type { Accent, ContentBlock, ContentPageData } from '../types'
 import { FaqList } from './FaqList'
-import { defaultHeaderLinks, SiteFooter, SiteHeader } from './SiteChrome'
+import { alternateLanguageOf, defaultHeaderLinks, SiteFooter, SiteHeader } from './SiteChrome'
 
 const accentClass: Record<Accent, string> = {
   cyan: 'accent-cyan', green: 'accent-green', orange: 'accent-orange', purple: 'accent-purple', blue: 'accent-blue', red: 'accent-red', slate: 'accent-slate',
@@ -25,7 +25,7 @@ export function ArticlePage({ page }: { page: ContentPageData }) {
 
   return (
     <div className={accentClass[page.accent]}>
-      <SiteHeader locale={page.seo.locale} links={defaultHeaderLinks(page.seo.locale)} />
+      <SiteHeader locale={page.seo.locale} links={defaultHeaderLinks(page.seo.locale)} language={alternateLanguageOf(page.seo.locale, page.seo.alternates)} />
       <main>
         <nav aria-label={isEn ? 'Breadcrumb' : '面包屑'} className="page-shell pt-24 sm:pt-28">
           <ol className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
@@ -164,6 +164,7 @@ const zhHubLabels: Record<string, string> = {
 const enHubLabels: Record<string, string> = {
   blogs: 'Blog',
   plans: 'Coding Plans',
+  agents: 'Agents',
   tools: 'Tools',
   models: 'Models',
 }

@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowUpRight, Check, CircleAlert } from 'lucide-react'
 import type { Accent, PlanPageData } from '../types'
 import { getRelatedLinks } from '../data/content-links'
 import { FaqList } from './FaqList'
-import { defaultHeaderLinks, SiteFooter, SiteHeader } from './SiteChrome'
+import { alternateLanguageOf, defaultHeaderLinks, SiteFooter, SiteHeader } from './SiteChrome'
 
 const accentClass: Record<Accent, string> = {
   cyan: 'accent-cyan', green: 'accent-green', orange: 'accent-orange', purple: 'accent-purple', blue: 'accent-blue', red: 'accent-red', slate: 'accent-slate',
@@ -31,7 +31,7 @@ export function PlanPage({ plan }: { plan: PlanPageData }) {
 
   return (
     <div className={accentClass[plan.accent]}>
-      <SiteHeader locale={plan.seo.locale} links={defaultHeaderLinks(plan.seo.locale)} />
+      <SiteHeader locale={plan.seo.locale} links={defaultHeaderLinks(plan.seo.locale)} language={alternateLanguageOf(plan.seo.locale, plan.seo.alternates)} />
       <main>
         {archived && <div className="mt-16 border-b border-brand-orange/30 bg-brand-orange/10 py-3"><div className="page-shell flex items-center justify-center gap-2 text-center text-sm text-brand-orange"><CircleAlert size={17} />{isEn ? 'This product has been discontinued. This page is an archive for reference only.' : '该产品已下线，本页为历史归档，不提供购买入口。'}</div></div>}
         <nav aria-label={isEn ? 'Breadcrumb' : '面包屑'} className={`page-shell ${archived ? 'pt-6' : 'pt-24 sm:pt-28'}`}>
@@ -66,6 +66,7 @@ export function PlanPage({ plan }: { plan: PlanPageData }) {
           {isEn ? (
             <>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/en/plans/claude">Claude Code</a>
+              <a className="min-h-11 py-2 hover:text-brand-cyan" href="/en/plans/antigravity">Antigravity</a>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/en/plans/glm">GLM</a>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/en/plans/minimax">MiniMax</a>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/en/plans/kimi">Kimi</a>
@@ -77,9 +78,11 @@ export function PlanPage({ plan }: { plan: PlanPageData }) {
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/zhipu">智谱</a>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/minimax">MiniMax</a>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/kimi">Kimi</a>
-              <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/volcengine">火山引擎</a>
+              <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/volcengine-agent">方舟 Agent</a>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/aliyun">阿里云</a>
+              <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/tencent-token-plan">腾讯云 Token</a>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/xiaomi">小米 MiMo</a>
+              <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/antigravity">Antigravity</a>
               <a className="min-h-11 py-2 hover:text-brand-cyan" href="/plans/opencode-go">OpenCode Go</a>
             </>
           )}

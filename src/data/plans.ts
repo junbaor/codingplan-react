@@ -1,11 +1,12 @@
 /**
- * [INPUT]: 依赖 types 的详情页领域类型、seo 的结构化数据构造函数与 plan-alternates 的 zh 侧 hreflang 映射
- * [OUTPUT]: 对外提供九个中文平台详情数据、推广参数、套餐、模型、区块、FAQ、slug 与查询函数
- * [POS]: data 的中文详情页唯一数据源，以统一配置驱动九个 /plans/[slug] 静态路由
+ * [INPUT]: 依赖 types 的详情页领域类型、seo 的结构化数据构造函数、plan-alternates 的 zh 侧 hreflang 映射与 plans-extra 扩展平台数据
+ * [OUTPUT]: 对外提供十二个中文平台详情数据、推广参数、套餐、模型、区块、FAQ、slug 与查询函数
+ * [POS]: data 的中文详情页唯一聚合数据源，统一驱动十二个 /plans/[slug] 静态路由
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import type { PlanPageData, SeoData } from '../types'
 import { zhPlanAlternates } from './plan-alternates'
+import { extraPlansBySlug } from './plans-extra'
 import { buildPlanJsonLd } from './seo'
 
 type PlanInput = Omit<PlanPageData, 'seo'> & { seo: Omit<SeoData, 'jsonLd'> }
@@ -580,6 +581,7 @@ export const plansBySlug: Record<string, PlanPageData> = {
   xiaomi,
   baiyunzhisuan,
   'opencode-go': opencodeGo,
+  ...extraPlansBySlug,
 }
 
 export const planSlugs = Object.keys(plansBySlug)

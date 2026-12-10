@@ -45,7 +45,7 @@ export const dealsPage = defineContentPage({
           ['智谱 GLM Coding Plan', '连包季 8 折 / 连包年 7 折（¥82.6 起）+ 非高峰 5 折 + 5.3-Flash 5 折至 12/24', '¥82.6/月（包年）', 'GLM-5.4 系数降至 5.3 的 2/3（1.5× 用量）'],
           ['白云智算（按量 API）', '通过推荐链接注册实名领 ¥150 + 首调审核后领 ¥300 代金券', '¥0 月费（领 ¥450 券）', '按量后付费，适合低频与脚本兜底'],
         ],
-        rowLinks: ['/plans/volcengine', '/plans/aliyun', '/plans/xiaomi', '/plans/minimax', '/plans/opencode-go', '/plans/kimi', '/plans/zhipu', '/plans/baiyunzhisuan'],
+        rowLinks: ['/plans/volcengine-agent', '/plans/aliyun', '/plans/xiaomi', '/plans/minimax', '/plans/opencode-go', '/plans/kimi', '/plans/zhipu', '/plans/baiyunzhisuan'],
       },
     },
     {
