@@ -1,11 +1,12 @@
 /**
  * [INPUT]: 依赖 topic-deepseek-hermes 的 DshHermesIntroData 接口定义与 seo 的 JSON-LD 构造函数
- * [OUTPUT]: 对外提供 DeepSeek Hermes 英文介绍页的完整类型化内容与 SEO 数据
+ * [OUTPUT]: 对外提供 DeepSeek Hermes 英文介绍页的完整类型化内容与共享双语 SEO 数据
  * [POS]: data 的独立专题数据源（英文版），与中文版 topic-deepseek-hermes 同构，由 /en/deepseek-hermes 路由消费
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import type { FaqItem } from '../types'
 import { buildFaqJsonLd } from './seo'
+import { bilingualPathAlternates } from './plan-alternates'
 import type { DshHermesIntroData } from './topic-deepseek-hermes'
 
 const faqs: FaqItem[] = [
@@ -26,11 +27,7 @@ export const dshHermesIntroDataEn: DshHermesIntroData = {
     canonical: 'https://codingplan.org/en/deepseek-hermes',
     locale: 'en',
     ogType: 'article',
-    alternates: [
-      { lang: 'en', href: 'https://codingplan.org/en/deepseek-hermes' },
-      { lang: 'zh-CN', href: 'https://codingplan.org/deepseek-hermes' },
-      { lang: 'x-default', href: 'https://codingplan.org/en/deepseek-hermes' },
-    ],
+    alternates: bilingualPathAlternates('/deepseek-hermes', '/en/deepseek-hermes'),
     jsonLd: [buildFaqJsonLd(faqs)],
   },
   hero: {

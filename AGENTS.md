@@ -10,7 +10,7 @@ docs/ - 内容更新 SOP、SEO 调研、代码审查与核对记录
 </directory>
 
 <config>
-package.json - Next.js 依赖、开发、类型检查、OG 图生成、内容门禁、生产构建与 IndexNow 命令
+package.json - Next.js 依赖、开发、类型检查、OG 图生成、内容门禁、SEO 回归测试、生产构建与 IndexNow 命令
 package-lock.json - npm 依赖锁文件
 next.config.ts - Next.js 严格模式、TypeScript 7 CLI、响应头与旧 URL 301 重定向
 next-env.d.ts - Next.js 自动生成的框架与类型化路由声明
@@ -28,7 +28,7 @@ README.md - 开发命令、App Router 架构与内容维护入口
 - 套餐路由覆盖 12 个中文页（`/plans/[slug]`）与 7 个英文页（`/en/plans/[slug]`）；模型路由覆盖 17 款中文页（`/models/[slug]`）与 8 款英文页（`/en/models/[slug]`）；智能体路由覆盖 12 款中文页（`/agents/[slug]`）与 8 款英文页（`/en/agents/[slug]`）。
 - 双语对应页面通过 `plan-alternates.ts` 与 `content-page.ts` 自动注入 **29 对**双向 `zh-CN ↔ en` `hreflang`（覆盖首页、套餐、模型、Agent、博客、`/deals` 与 `/leaderboard`），并在 `SiteChrome` 顶部提供同路径中英文切换。
 - 社交分享图由 `src/data/og-cards.json` 驱动，经 `npm run og` 批量渲染 **49 张** 1200×630 专属 PNG 至 `public/og/`，自动注入 `og:image`、`twitter:image` 与 `Article`/`Product` JSON-LD。
-- `npm run build` 串联 `next build` → `inject-anti-piracy.ts` → `check-content.ts --postbuild`，自动校验推广参数、过期促销、文件行数、GEB L2/L3 同构、OG 图实存、0 断链与 `hreflang` 对称。
+- `npm run build` 串联 `next build` → `inject-anti-piracy.ts` → `check-content.ts --postbuild`，自动校验推广参数、过期促销、文件行数、GEB L2/L3 同构、OG 图实存、站内 URL 断链与 `hreflang` 去重、对称及 HTML/sitemap 一致。
 - 主题由语义色 token 与 `data-theme` 驱动。
 
 ## 当前数据快照（2026-12-11 全站官方核实）

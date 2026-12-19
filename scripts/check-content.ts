@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: 依赖 node:fs/promises 与 node:path，读取 src/data、app、scripts、src/components 源码及 .next/server/app 构建产物
- * [OUTPUT]: 对外提供全站内容与架构硬门禁（推广参数、中英过期促销、单文件≤800行、GEB L2/L3 同构、OG 图实存、0 断链、hreflang 双向对称、sitemap 同源与反抄袭注入）
+ * [OUTPUT]: 对外提供全站内容与架构硬门禁（推广参数、中英过期促销、单文件≤800行、GEB L2/L3 同构、OG 图实存、站内 URL 解析与断链、英文客服邮箱免边缘重写、hreflang 去重/双向对称/HTML-sitemap 一致、sitemap 同源与反抄袭注入）
  * [POS]: scripts 的自动化形式化校验门禁，被 npm run check 与 npm run build 强制调用，违规时非零退出阻断发布
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import { access, readdir, readFile, stat } from 'node:fs/promises'
-import { join, relative } from 'node:path'
+import { join, relative, sep } from 'node:path'
 
 const ROOT = process.cwd()
 const POSTBUILD = process.argv.includes('--postbuild')
@@ -186,6 +186,42 @@ async function checkSourceGates(): Promise<string> {
   return updatedAt
 }
 
+// Next 生成的 HTML/XML 标签：支持属性顺序、大小写、单双引号；忽略注释与 RSC script 文本。
+function attributes(tag: string): Map<string, string> {
+  const attrs = new Map<string, string>()
+  for (const m of tag.replace(/^<[^\s/>]+/, '').matchAll(/([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+    attrs.set(m[1].toLowerCase(), (m[2] ?? m[3] ?? m[4]).replace(/&(?:amp|#38|#x26);/gi, '&'))
+  }
+  return attrs
+}
+
+function normalizedPath(path: string): string {
+  return path.replace(/\/+$/, '') || '/'
+}
+
+function addAlternate(map: Map<string, string>, lang: string, href: string, source: string, base: string): void {
+  const key = lang.trim().toLowerCase()
+  const url = new URL(href, base).href
+  if (map.has(key)) {
+    fail('hreflang', `${source} 重复 hreflang="${key}": ${map.get(key)} 与 ${url}`)
+    return
+  }
+  map.set(key, url)
+}
+
+// 只处理 next.config.ts 当前使用的固定路径和单个 :slug 模板（包括 .html 后缀）。
+function redirectTarget(path: string, redirects: Array<{ source: string; destination: string }>): string | undefined {
+  for (const { source, destination } of redirects) {
+    if (source === path) return destination
+    if (!source.includes(':slug')) continue
+    const [prefix, suffix] = source.split(':slug')
+    if (!path.startsWith(prefix) || !path.endsWith(suffix)) continue
+    const slug = path.slice(prefix.length, suffix ? -suffix.length : undefined)
+    if (slug && !slug.includes('/')) return destination.replace(':slug', slug)
+  }
+  return undefined
+}
+
 async function checkPostbuildGates(updatedAt: string): Promise<void> {
   const appOutDir = join(ROOT, '.next/server/app')
   const sitemapPath = join(appOutDir, 'sitemap.xml.body')
@@ -210,16 +246,56 @@ async function checkPostbuildGates(updatedAt: string): Promise<void> {
     fail('sitemap', `sitemap.xml lastmod（${[...lastmods].join(', ')}）与 DATA_UPDATED_AT（${expectedLastmod}）不一致`)
   }
 
-  const validPaths = new Set<string>(['/', '/en', '/robots.txt', '/sitemap.xml', '/llms.txt'])
-  for (const loc of locs) {
-    const pathname = new URL(loc).pathname || '/'
-    validPaths.add(pathname)
+  const origin = new URL(SITE_URL).origin
+  const htmlFiles = (await walk(appOutDir, (name) => name.endsWith('.html')))
+    .filter((file) => !relative(appOutDir, file).split(sep).some((part) => part.startsWith('_')))
+  const pagePaths = new Set(htmlFiles.map((file) => {
+    const rel = relative(appOutDir, file).split(sep).join('/')
+    return rel === 'index.html' ? '/' : `/${rel.slice(0, -5)}`
+  }))
+  const validPaths = new Set<string>([...pagePaths, '/robots.txt', '/sitemap.xml'])
+  const publicDir = join(ROOT, 'public')
+  for (const file of await walk(publicDir, () => true)) {
+    validPaths.add(`/${relative(publicDir, file).split(sep).join('/')}`)
   }
 
-  // 从 next.config.ts 收录固定重定向源（不包含参数化模板）
+  // Sitemap 声明不能自己证明路由存在：以静态 HTML 实际产物为准。
+  const sitemapAlternates = new Map<string, Map<string, string>>()
+  for (const entry of sitemapXml.matchAll(/<url(?:\s[^>]*)?>([\s\S]*?)<\/url>/g)) {
+    const loc = entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1].trim()
+    if (!loc) continue
+    const url = new URL(loc)
+    if (url.origin !== origin || !pagePaths.has(normalizedPath(url.pathname))) {
+      fail('sitemap', `<loc> 非本站已生成页面: ${loc}`)
+    }
+    if (sitemapAlternates.has(url.href)) fail('sitemap', `重复 <loc>: ${loc}`)
+    const altMap = new Map<string, string>()
+    for (const match of entry[1].matchAll(/<xhtml:link\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)) {
+      const attrs = attributes(match[0])
+      const lang = attrs.get('hreflang')
+      const href = attrs.get('href')
+      if (attrs.get('rel')?.toLowerCase() === 'alternate' && lang && href) {
+        addAlternate(altMap, lang, href, `sitemap ${loc}`, url.href)
+      }
+    }
+    sitemapAlternates.set(url.href, altMap)
+  }
+
   const nextConfigText = await readFile(join(ROOT, 'next.config.ts'), 'utf8')
-  for (const m of nextConfigText.matchAll(/source:\s*'([^']+)'/g)) {
-    if (!m[1].includes(':')) validPaths.add(m[1])
+  const redirects = [...nextConfigText.matchAll(/source:\s*'([^']+)'\s*,\s*destination:\s*'([^']+)'/g)]
+    .map((m) => ({ source: m[1], destination: m[2] }))
+  function validLink(url: URL): boolean {
+    const seen = new Set<string>()
+    while (url.origin === origin) {
+      const path = normalizedPath(url.pathname)
+      if (validPaths.has(path) || path.startsWith('/_next/')) return true
+      if (seen.has(path)) return false
+      seen.add(path)
+      const target = redirectTarget(path, redirects)
+      if (!target) return false
+      url = new URL(target, SITE_URL)
+    }
+    return true // 外站及外站重定向不在离线门禁的可达性范围内。
   }
 
   // 1.5 验证 og-cards.json 路由无幽灵条目
@@ -231,7 +307,6 @@ async function checkPostbuildGates(updatedAt: string): Promise<void> {
   }
 
   // 2. 全站 HTML 0 断链 + 反抄袭注入 + og:image 实存 + canonical/hreflang 对称性校验
-  const htmlFiles = await walk(appOutDir, (name) => name.endsWith('.html'))
   const pageAlternates = new Map<string, Map<string, string>>()
   const ogCheckedFiles = new Set<string>()
   let verifiedHtml = 0
@@ -239,7 +314,6 @@ async function checkPostbuildGates(updatedAt: string): Promise<void> {
 
   for (const file of htmlFiles) {
     const rel = relative(appOutDir, file)
-    if (rel.includes('_not-found') || rel.includes('_global-error')) continue
     verifiedHtml++
     const html = await readFile(file, 'utf8')
 
@@ -264,38 +338,58 @@ async function checkPostbuildGates(updatedAt: string): Promise<void> {
     }
     if (hasCustomOg) customOgPages++
 
-    // 站内链接 0 断链检查
-    for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
-      const raw = m[1]
-      if (
-        raw.startsWith('/_next/') ||
-        raw.startsWith('/og/') ||
-        raw.startsWith('/favicon') ||
-        raw.startsWith('/wework') ||
-        raw.startsWith('/tools/')
-      ) {
-        continue
-      }
-      const clean = raw.split('#')[0].split('?')[0] || '/'
-      if (!validPaths.has(clean)) {
-        fail('broken-link', `${rel} 存在无效站内链接: ${raw}`)
+    // 以实际页面 URL 为相对链接解析基准，避免把外站 // 链接误认为站内。
+    const route = rel === 'index.html' ? '/' : `/${rel.split(sep).join('/').slice(0, -5)}`
+    const pageUrl = new URL(route, SITE_URL).href
+    // 英文根布局的公开客服 mailto 必须位于 Cloudflare email_off 注释内，
+    // 否则 CDN 会把它改写成爬虫直接请求时返回 404 的 email-protection URL。
+    if (route === '/en' || route.startsWith('/en/')) {
+      const blocks = [...html.matchAll(/<!--email_off-->([\s\S]*?)<!--\/email_off-->/g)]
+      if (!blocks.some((m) => /<a\b[^>]*\bhref=["']mailto:support@codingplan\.org["'][^>]*>/i.test(m[1]))) {
+        fail('contact-link', `${rel} 缺少 email_off 包裹的公开客服邮箱链接`)
       }
     }
-
-    // 采集 canonical 与 hreflang alternates 做双向对称验证
-    const canonicalMatch = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)
-      ?? html.match(/<link[^>]+href="([^"]+)"[^>]+rel="canonical"/i)
-    if (canonicalMatch) {
-      const canonicalUrl = canonicalMatch[1]
-      const altMap = new Map<string, string>()
-      for (const linkTag of html.matchAll(/<link[^>]+rel="alternate"[^>]*>/gi)) {
-        const tag = linkTag[0]
-        const lang = tag.match(/hrefLang="([^"]+)"/i)?.[1]
-        const href = tag.match(/href="([^"]+)"/i)?.[1]
-        if (lang && href) altMap.set(lang, href)
+    const markup = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    const tags = [...markup.matchAll(/<(?:a|area|link)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)]
+      .map((m) => ({ tag: m[0], attrs: attributes(m[0]) }))
+    const altMap = new Map<string, string>()
+    const canonicalUrls: string[] = []
+    for (const { tag, attrs } of tags) {
+      const raw = attrs.get('href')
+      if (!raw) continue
+      let url: URL
+      try {
+        url = new URL(raw, pageUrl)
+      } catch {
+        fail('broken-link', `${rel} 无法解析链接: ${raw}`)
+        continue
       }
-      if (altMap.size > 0) {
-        pageAlternates.set(canonicalUrl, altMap)
+      if (url.origin === origin && !validLink(url)) {
+        fail('broken-link', `${rel} 存在无效站内链接: ${raw} → ${url.href}`)
+      }
+      if (!/^<link\b/i.test(tag)) continue
+      const rels = attrs.get('rel')?.toLowerCase().split(/\s+/) ?? []
+      if (rels.includes('canonical')) canonicalUrls.push(url.href)
+      const lang = attrs.get('hreflang')
+      if (rels.includes('alternate') && lang) addAlternate(altMap, lang, raw, rel, pageUrl)
+    }
+
+    // 同一语言重复声明在写入 Map 前就要失败（包含 x-default）。
+    if (canonicalUrls.length > 1) fail('hreflang', `${rel} 存在多个 canonical`)
+    const canonicalUrl = canonicalUrls[0]
+    if (altMap.size && !canonicalUrl) fail('hreflang', `${rel} 有 hreflang 但缺少 canonical`)
+    if (canonicalUrl) {
+      if (pageAlternates.has(canonicalUrl)) fail('hreflang', `重复 canonical: ${canonicalUrl}`)
+      pageAlternates.set(canonicalUrl, altMap)
+    }
+  }
+
+  // 在 HTML/sitemap 之间比较每个语言键；同样的映射出现于两种渠道是正常的。
+  for (const [url, sitemapMap] of sitemapAlternates) {
+    const htmlMap = pageAlternates.get(url) ?? new Map<string, string>()
+    for (const lang of new Set([...sitemapMap.keys(), ...htmlMap.keys()])) {
+      if (sitemapMap.get(lang) !== htmlMap.get(lang)) {
+        fail('hreflang', `${url} hreflang="${lang}" HTML/sitemap 不一致: ${htmlMap.get(lang) ?? '缺失'} vs ${sitemapMap.get(lang) ?? '缺失'}`)
       }
     }
   }
@@ -304,22 +398,26 @@ async function checkPostbuildGates(updatedAt: string): Promise<void> {
   let symmetricPairs = 0
   for (const [pageUrl, altMap] of pageAlternates.entries()) {
     for (const [lang, targetUrl] of altMap.entries()) {
-      if (lang === 'x-default') continue
-      if (!targetUrl.startsWith(SITE_URL)) continue
-      const targetPath = new URL(targetUrl).pathname || '/'
-      if (!validPaths.has(targetPath)) {
+      const target = new URL(targetUrl)
+      if (target.origin !== origin) continue
+      const targetPath = normalizedPath(target.pathname)
+      if (!pagePaths.has(targetPath)) {
         fail('hreflang', `${pageUrl} 的 hreflang="${lang}" 指向不存在路径: ${targetUrl}`)
         continue
       }
+      if (lang === 'x-default') continue
       if (targetUrl !== pageUrl) {
         const peerMap = pageAlternates.get(targetUrl)
         if (!peerMap) {
           fail('hreflang', `${pageUrl} 指向 ${targetUrl}，但对端页面缺少 alternate 声明`)
         } else {
-          const backLinks = [...peerMap.values()]
-          if (!backLinks.includes(pageUrl)) {
+          const backLinks = [...peerMap].filter(([key]) => key !== 'x-default').map(([, href]) => href)
+          if (peerMap.get(lang) !== targetUrl || !backLinks.includes(pageUrl)) {
             fail('hreflang', `${pageUrl} 与 ${targetUrl} hreflang 不对称（对端未回指）`)
           } else {
+            if (peerMap.get('x-default') !== altMap.get('x-default')) {
+              fail('hreflang', `${pageUrl} 与 ${targetUrl} x-default 不一致`)
+            }
             symmetricPairs++
           }
         }

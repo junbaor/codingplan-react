@@ -1,13 +1,14 @@
 /**
  * [INPUT]: 依赖 Next.js Metadata/Viewport 类型、types.SeoData 页面元数据、og-map 的路由→OG 图映射与 site-version 的 siteUrl
  * [OUTPUT]: 对外提供全站基础 Metadata（按路由解析专属 og:image/twitter 大卡）、Viewport 与页面 Metadata 转换函数
- * [POS]: data 的 Next.js SEO 适配层，将框架无关 SEO 数据投影到 App Router
+ * [POS]: data 的 Next.js SEO 适配层，验证 hreflang 语言唯一后将 SEO 数据投影到 App Router
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import type { Metadata, Viewport } from 'next'
 import type { SeoData } from '../types'
 import { ogImageForPath } from './og-map'
 import { siteUrl } from './site-version'
+import { alternateLanguages } from './alternate-languages'
 
 export const baseMetadata = {
   metadataBase: new URL(siteUrl),
@@ -26,9 +27,7 @@ export const baseViewport = {
 } satisfies Viewport
 
 export function buildMetadata(seo: SeoData): Metadata {
-  const languages = seo.alternates
-    ? Object.fromEntries(seo.alternates.map((alternate) => [alternate.lang, alternate.href]))
-    : undefined
+  const languages = alternateLanguages(seo.alternates, seo.canonical)
   const pathname = new URL(seo.canonical).pathname || '/'
   const imagePath = seo.ogImage ?? ogImageForPath(pathname)
 

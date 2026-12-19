@@ -3,6 +3,7 @@
 
 ## 成员清单
 home.ts: 中文 11 平台与英文 7 平台首页数据、SEO 标题与描述、推广参数与 sponsored 标记、FAQ 与 JSON-LD
+alternate-languages.ts: hreflang 语言键唯一性校验与 Metadata/sitemap languages 序列化
 metadata.ts: 将 SeoData 转换为 Next.js Metadata，结合 og-map 为高频路由注入专属 1200×630 og:image / twitter 大卡，并提供全站 Metadata/Viewport
 og-cards.json: 49 个高频页面专属 OG 社交分享卡片数据清单（路径、主题色、标题、卖点与三联指标），与 generate-og.ts 单源共享
 og-map.ts: 读取 og-cards.json 提供 ogImageForPath(pathname) 查询器，未命中时回落 /og/default.png

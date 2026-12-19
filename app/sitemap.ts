@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 Next.js MetadataRoute 类型、中英文 plans/models/agents/blogs/hubs 集合清单与 DATA_UPDATED_AT
  * [OUTPUT]: 对外提供全站 87 个 URL 的 /sitemap.xml（含完整 zh↔en hreflang alternates），lastmod 与全站数据更新日期同源
- * [POS]: app 的站点地图入口，与静态生成路由共用各集合 slug 数据源
+ * [POS]: app 的站点地图入口，与静态生成路由共用各集合 slug 与专题 hreflang 数据源
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import type { MetadataRoute } from 'next'
@@ -18,12 +18,15 @@ import { enModelSlugs, getEnModel } from '@/src/data/models-en'
 import { planSlugs, plansBySlug } from '@/src/data/plans'
 import { enPlanSlugs, getEnPlan } from '@/src/data/plans-en'
 import { DATA_UPDATED_AT, siteUrl } from '@/src/data/site-version'
+import { alternateLanguages } from '@/src/data/alternate-languages'
+import { dshHermesIntroData } from '@/src/data/topic-deepseek-hermes'
+import { dshHermesIntroDataEn } from '@/src/data/topic-deepseek-hermes-en'
 
 const lastModified = new Date(DATA_UPDATED_AT)
 
 function languagesOf(alternates?: Array<{ lang: string; href: string }>) {
   if (!alternates) return undefined
-  return { languages: Object.fromEntries(alternates.map((alternate) => [alternate.lang, alternate.href])) }
+  return { languages: alternateLanguages(alternates, `sitemap ${alternates.map(({ href }) => href).join(', ')}`) }
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -177,14 +180,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
-      alternates: { languages: { 'zh-CN': `${siteUrl}/deepseek-hermes`, en: `${siteUrl}/en/deepseek-hermes`, 'x-default': `${siteUrl}/deepseek-hermes` } },
+      alternates: languagesOf(dshHermesIntroData.seo.alternates),
     },
     {
       url: `${siteUrl}/en/deepseek-hermes`,
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
-      alternates: { languages: { en: `${siteUrl}/en/deepseek-hermes`, 'zh-CN': `${siteUrl}/deepseek-hermes`, 'x-default': `${siteUrl}/deepseek-hermes` } },
+      alternates: languagesOf(dshHermesIntroDataEn.seo.alternates),
     },
   ]
 }

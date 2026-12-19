@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "check": "node --experimental-strip-types scripts/check-content.ts",
+    "test:seo": "node --experimental-strip-types --test scripts/check-content.test.mjs",
     "check:build": "node --experimental-strip-types scripts/check-content.ts --postbuild",
     "build": "next build && node --experimental-strip-types scripts/inject-anti-piracy.ts && node --experimental-strip-types scripts/check-content.ts --postbuild",
     "start": "next start",
