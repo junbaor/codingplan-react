@@ -13,7 +13,7 @@ JsonLd.tsx: 安全序列化 Schema.org 数据的服务端结构化数据组件
 PlanPage.tsx: 中英文共享详情模板，按数据顺序恢复原站 H 层级、locale 文案、强烈推荐标记、详情 CTA 统计选择器、可见面包屑、双语切换入口与相关内容内链
 DshHermesIntroPage.tsx: DeepSeek Hermes 框架介绍页中英文共享编排器（按 seo.locale 切换导航/文案/插件库外链语言版本，zh→zh/plugin、en→/plugins，含语言切换入口）
 SiteChrome.tsx: 全站 Header/Footer、中英文对称四项导航（含 Deals）与页脚 hub/榜单入口、数据更新日期（<time>），以及基于 alternates 推导同路径双语切换的 alternateLanguageOf 辅助器
-SiteScripts.tsx: Next.js Script 调度的主题、GA4 与 Clarity 全站脚本
+SiteScripts.tsx: 主题、GA4 与 Clarity 的 Next.js Script 调度，以及中英文根布局 head 共用的 PVUV 延迟加载脚本
 ThemeToggle.tsx: auto/dark/light 三态主题控制与持久化
 
 [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

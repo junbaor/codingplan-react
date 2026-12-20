@@ -11,7 +11,7 @@ import { Analytics } from '@/src/components/Analytics'
 import { AntiPiracy } from '@/src/components/AntiPiracy'
 import { AntiPiracyComment } from '@/src/components/AntiPiracyComment'
 import { JsonLd } from '@/src/components/JsonLd'
-import { SiteScripts } from '@/src/components/SiteScripts'
+import { PvuvScript, SiteScripts } from '@/src/components/SiteScripts'
 import { baseMetadata, baseViewport } from '@/src/data/metadata'
 import { buildSiteJsonLd } from '@/src/data/seo'
 import '@/src/styles/global.css'
@@ -28,6 +28,7 @@ export default function ChineseRootLayout({ children }: Readonly<{ children: Rea
     <html lang="zh-CN" className={`${manrope.variable} ${jetbrainsMono.variable} ${notoSansSC.variable}`} suppressHydrationWarning>
       <head>
         <AntiPiracyComment />
+        <PvuvScript />
       </head>
       <body>
         <AntiPiracy />
