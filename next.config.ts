@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
       { source: '/guides/:slug', destination: '/blogs/:slug', permanent: true },
       { source: '/questions/:slug', destination: '/blogs/:slug', permanent: true },
       { source: '/tools', destination: '/agents', permanent: true },
+      { source: '/tools/traffic-story.html', destination: '/traffic-story.html', permanent: true },
       { source: '/tools/:slug', destination: '/agents/:slug', permanent: true },
       { source: '/ai-tools', destination: '/agents', permanent: true },
       { source: '/articles', destination: '/blogs', permanent: true },
