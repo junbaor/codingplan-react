@@ -2,7 +2,7 @@
 Next.js 16.2.12 + React 19.2.8 + TypeScript 7.0.2 + Tailwind CSS 4.3.3
 
 <directory>
-app/ - Next.js App Router、静态页面、Metadata 与爬虫入口（2 路由组: (zh), (en)，87 个站点 URL）
+app/ - Next.js App Router、静态页面、Metadata 与爬虫入口（2 路由组: (zh), (en)，141 个站点 URL）
 src/ - 共享组件、类型化业务数据和全局样式（3 子目录: components, data, styles）
 scripts/ - IndexNow 索引提交、OG 图生成、反抄袭构建注入与全站内容/架构门禁脚本
 public/ - Bing/搜狗验证、llms.txt、OG 图、工具静态页与企业微信二维码
@@ -23,15 +23,20 @@ README.md - 开发命令、App Router 架构与内容维护入口
 ## 架构现状
 
 - 全站页面采用 Server Components，首页、套餐、模型、Agent 与博客路由在构建期静态生成。
-- 业务数据集中存放于 `src/data/`，驱动页面内容、JSON-LD、`/sitemap.xml` 与 `DATA_UPDATED_AT`（当前：`2026-12-11`）。
-- 浏览器客户端岛仅限于 ThemeToggle、Analytics 与 ContactPopover。
-- 套餐路由覆盖 12 个中文页（`/plans/[slug]`）与 7 个英文页（`/en/plans/[slug]`）；模型路由覆盖 17 款中文页（`/models/[slug]`）与 8 款英文页（`/en/models/[slug]`）；智能体路由覆盖 12 款中文页（`/agents/[slug]`）与 8 款英文页（`/en/agents/[slug]`）。
-- 双语对应页面通过 `plan-alternates.ts` 与 `content-page.ts` 自动注入 **29 对**双向 `zh-CN ↔ en` `hreflang`（覆盖首页、套餐、模型、Agent、博客、`/deals` 与 `/leaderboard`），并在 `SiteChrome` 顶部提供同路径中英文切换。
-- 社交分享图由 `src/data/og-cards.json` 驱动，经 `npm run og` 批量渲染 **49 张** 1200×630 专属 PNG 至 `public/og/`，自动注入 `og:image`、`twitter:image` 与 `Article`/`Product` JSON-LD。
-- `npm run build` 串联 `next build` → `inject-anti-piracy.ts` → `check-content.ts --postbuild`，自动校验推广参数、过期促销、文件行数、GEB L2/L3 同构、OG 图实存、站内 URL 断链与 `hreflang` 去重、对称及 HTML/sitemap 一致。
+- 业务数据集中存放于 `src/data/`，驱动页面内容、JSON-LD、`/sitemap.xml` 与 `DATA_UPDATED_AT`（当前：`2026-12-27`）。
+- 浏览器交互包括主题、统计、咨询、反抄袭控制台声明、Agent 列表比较与评测章节语言切换。
+- 套餐路由覆盖 12 个中文页（`/plans/[slug]`）与 7 个英文页（`/en/plans/[slug]`）；模型路由覆盖 17 款中文页（`/models/[slug]`）与 8 款英文页（`/en/models/[slug]`）；智能体路由覆盖 38 个中文页（`/agents/[slug]`）与 36 个英文页（`/en/agents/[slug]`）。
+- 双语对应页面通过 `plan-alternates.ts` 与 `content-page.ts` 自动注入 **57 对**双向 `zh-CN ↔ en` `hreflang`（覆盖首页、套餐、模型、Agent、博客、`/deals` 与 `/leaderboard`），并在 `SiteChrome` 顶部提供同路径中英文切换。
+- 社交分享图由 `src/data/og-cards.json` 驱动（Agent 规格由 `scripts/sync-agent-og.mjs` 同步），经 `npm run og` 批量渲染 **111 张** 1200×630 专属 PNG 至 `public/og/`，自动注入 `og:image`、`twitter:image` 与 `Article`/`Product` JSON-LD。
+- `npm run build` 串联 `next build` → `inject-anti-piracy.ts` → `check-content.ts --postbuild` → Agent 页面与分享卡检查，自动校验推广参数、过期促销、文件行数、GEB L2/L3 同构、OG 图实存、站内 URL 断链与 `hreflang` 去重、对称及 HTML/sitemap 一致。
 - 主题由语义色 token 与 `data-theme` 驱动。
 
-## 当前数据快照（2026-12-11 全站官方核实）
+## Agent 专区（2026-12-27）
+
+- `/agents` 与 `/en/agents` 对照 34 个双语产品主题，支持按版本筛选、选择 2–4 项和只看差异。另保留中文 4 页与英文 2 页既有指南。目录与详情在无脚本时仍可访问。
+- `src/data/agent-catalog.ts` 汇总四组评测，`agent-compare.ts` 负责同版匹配和差异计算，`agent-pages.ts` 生成本地化 SEO 与关联数据。新增主题同步核对 `scripts/check-agents.mjs`、分享图与 `public/llms.txt`。
+
+## 套餐与模型数据快照（2026-12-11，GLM-5.3-Flash 活动期限于 12 月 27 日复核）
 
 - **智谱 GLM（国内/Z.ai）**：连续包月 ¥118/¥538/¥1,078（包季 8 折 ¥94.4 起，包年 7 折 ¥82.6 起；国际 $18/$80/$168 包年 7 折 $12.6 起）；主力 **GLM-5.4**（Loop Transformer，系数 1.5× 用量）+ GLM-5.3 + GLM-5.3-Flash（至 2027/1/31 限时 5 折），非高峰 5 折，内置 4 类 MCP。
 - **MiniMax M Plan（国内/国际）**：四档 **Go / Explore / Build / Scale**（国内 ¥49/¥119/¥469/¥1,299，国际 $22/$55/$132/$200，年付买 10 送 2）；搭载 **MiniMax M4**（仅扣周额度免 5h 限）与 M3.1 Flash（200+ TPS）；Scale 全模型免 5h 限；MiniMax Code 端内 23:00–09:00 闲时翻倍。
@@ -43,6 +48,6 @@ README.md - 开发命令、App Router 架构与内容维护入口
 - **OpenCode Go**：三档 **Go $10**（年付 $9）/ **Go Plus $40**（年付 $36）/ **Go Teams $20/人**；实时 37 款 API 模型 + 4 款超限免费兜底模型，认证兼容 8+ 主流 Agent。
 - **Google Antigravity（中英独立双页）**：`/plans/antigravity` 与 `/en/plans/antigravity`（Free / AI Pro $19.99 / AI Ultra 5x & 20x，内置 Gemini 4 Neon/Carbon + Claude Fable 5.2 + GPT-6.2，无感 Agent Manager 工作流）。
 - **其他海外前沿平台**：Anthropic **Claude Fable 5.2** / Opus 5.5 / Sonnet 5.5（Pro $20 / Max $100 +$100 API / Ultra $200 免 5h 限 +$200 API）；OpenAI **GPT-6.2 Astra & Sol**（Pro $100/$200/$500 用量翻倍 + 等额月 API Credits）；DeepSeek API 收敛为 `deepseek-flash` 与 `deepseek-v4-pro` 且服务端 Search/Fetch 免费。
-- **双语模型与 Agent 专页矩阵**：中文 `/models` 17 款、`/agents` 12 款；英文 `/en/models` 8 款旗舰（`claude-fable-5.2` / `gpt-6.2` / `gemini-4-neon` / `glm-5.4` / `minimax-m4` / `kimi-k3.1-pro` / `qwen4-max` / `mimo-v2.6-pro`）、`/en/agents` 8 款主流工具（`antigravity` / `claude-code` / `codex` / `opencode` / `cursor` / `github-copilot` / `cline` / `kilo-code`）。
+- **双语模型与 Agent 专页矩阵**：中文模型 17 款，英文模型 8 款。Agent 详情中文 38 页、英文 36 页，其中 36 对互有语言切换。
 
 [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
