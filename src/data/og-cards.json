@@ -597,7 +597,7 @@
     "subtitle": "把等待你确认的终端任务排到前面",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "8 条", "label": "一手资料来源" },
       { "value": "Lody", "label": "可对比的产品" }
     ]
   },
@@ -611,7 +611,7 @@
     "subtitle": "在终端、桌面和远程环境管理并行任务",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "11 条", "label": "一手资料来源" },
       { "value": "Gemini CLI", "label": "可对比的产品" }
     ]
   },
@@ -625,7 +625,7 @@
     "subtitle": "让 Agent 查指定资料库，按固定格式交付文件",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "5 条", "label": "一手资料来源" },
+      { "value": "8 条", "label": "一手资料来源" },
       { "value": "WorkBuddy", "label": "可对比的产品" }
     ]
   },
@@ -633,13 +633,13 @@
     "path": "/agents/cindy",
     "file": "agent-cindy.png",
     "accent": "red",
-    "badge": "AGENT 评测 · makecindy",
+    "badge": "AGENT 评测 · XD Inc. · makecindy",
     "title": "Cindy",
     "highlight": "子 Agent · 变更审查",
     "subtitle": "在同一任务中交接 Claude Code、Codex 和 Pi",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "6 条", "label": "一手资料来源" },
       { "value": "Lody", "label": "可对比的产品" }
     ]
   },
@@ -653,7 +653,7 @@
     "subtitle": "把仓库规则、审查与执行分给不同角色",
     "stats": [
       { "value": "4 个", "label": "典型使用场景" },
-      { "value": "8 条", "label": "一手资料来源" },
+      { "value": "16 条", "label": "一手资料来源" },
       { "value": "Codex", "label": "可对比的产品" }
     ]
   },
@@ -667,7 +667,7 @@
     "subtitle": "从文献查询追到论文图表的生成代码",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "5 条", "label": "一手资料来源" },
       { "value": "Cherry Studio", "label": "可对比的产品" }
     ]
   },
@@ -681,7 +681,7 @@
     "subtitle": "本地修改、并行工作树与云端派单",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "13 条", "label": "一手资料来源" },
       { "value": "Claude Code", "label": "可对比的产品" }
     ]
   },
@@ -695,7 +695,7 @@
     "subtitle": "更名后的桌面工作流与旧 CLI 迁移",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "10 条", "label": "一手资料来源" },
+      { "value": "12 条", "label": "一手资料来源" },
       { "value": "Grok Build CLI", "label": "可对比的产品" }
     ]
   },
@@ -709,7 +709,7 @@
     "subtitle": "把工作目录、模型路由和插件组合成自己的 Agent",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "9 条", "label": "一手资料来源" },
+      { "value": "11 条", "label": "一手资料来源" },
       { "value": "DSH Desktop", "label": "可对比的产品" }
     ]
   },
@@ -723,7 +723,7 @@
     "subtitle": "让一组长期工作的 Bot 共用任务清单",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "2 条", "label": "一手资料来源" },
+      { "value": "4 条", "label": "一手资料来源" },
       { "value": "DSH Desktop", "label": "可对比的产品" }
     ]
   },
@@ -737,7 +737,7 @@
     "subtitle": "在本机按现有模板制作可编辑的 Office 文件",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "6 条", "label": "一手资料来源" },
       { "value": "DeepSeek Harness", "label": "可对比的产品" }
     ]
   },
@@ -751,7 +751,7 @@
     "subtitle": "先核对账号资格，再决定是否迁移",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "10 条", "label": "一手资料来源" },
       { "value": "Google Antigravity", "label": "可对比的产品" }
     ]
   },
@@ -765,7 +765,7 @@
     "subtitle": "从终端调查 Issue，到云端接手开发",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "11 条", "label": "一手资料来源" },
       { "value": "VS Code Chat", "label": "可对比的产品" }
     ]
   },
@@ -779,7 +779,7 @@
     "subtitle": "给本地 Grok CLI 加上看板、差异审阅和定时任务",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "7 条", "label": "一手资料来源" },
       { "value": "Grok Build CLI", "label": "可对比的产品" }
     ]
   },
@@ -807,7 +807,7 @@
     "subtitle": "迁移旧会话，用子代理分开探索和实现",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "9 条", "label": "一手资料来源" },
+      { "value": "17 条", "label": "一手资料来源" },
       { "value": "Qwen Code", "label": "可对比的产品" }
     ]
   },
@@ -818,10 +818,10 @@
     "badge": "AGENT 评测 · Kiro",
     "title": "Kiro Crew",
     "highlight": "长期记忆 · 定时任务",
-    "subtitle": "让定时任务、审批记录和项目经验跨会话保留",
+    "subtitle": "让项目经验、定时任务和检查点跨会话保留",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "6 条", "label": "一手资料来源" },
       { "value": "DS Bot", "label": "可对比的产品" }
     ]
   },
@@ -835,7 +835,7 @@
     "subtitle": "把运行中的编程会话和工作树一起交给同事",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "7 条", "label": "一手资料来源" },
       { "value": "Cindy", "label": "可对比的产品" }
     ]
   },
@@ -849,7 +849,7 @@
     "subtitle": "终端自动审查，桌面整理代码与资料",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "13 条", "label": "一手资料来源" },
       { "value": "Kimi Code", "label": "可对比的产品" }
     ]
   },
@@ -863,7 +863,7 @@
     "subtitle": "把交互式开发任务带到 CI",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "7 条", "label": "一手资料来源" },
       { "value": "Pi", "label": "可对比的产品" }
     ]
   },
@@ -877,7 +877,7 @@
     "subtitle": "在终端里用语言服务、调试器和并行子任务改代码",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "5 条", "label": "一手资料来源" },
       { "value": "Pi", "label": "可对比的产品" }
     ]
   },
@@ -885,13 +885,13 @@
     "path": "/agents/openbot",
     "file": "agent-openbot.png",
     "accent": "green",
-    "badge": "AGENT 评测 · OpenBot Hub",
+    "badge": "AGENT 评测 · Synthetify Labs",
     "title": "OpenBot",
-    "highlight": "工作流 · 协作共享",
+    "highlight": "工作流 · 定时任务",
     "subtitle": "把任务分给多个 Agent，交接时保留工作目录",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "2 条", "label": "一手资料来源" },
+      { "value": "7 条", "label": "一手资料来源" },
       { "value": "Cindy", "label": "可对比的产品" }
     ]
   },
@@ -905,7 +905,7 @@
     "subtitle": "让不同任务按需选择模型和权限",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "9 条", "label": "一手资料来源" },
+      { "value": "15 条", "label": "一手资料来源" },
       { "value": "Pi", "label": "可对比的产品" }
     ]
   },
@@ -919,7 +919,7 @@
     "subtitle": "按任务分开 Git 工作树，在差异上逐行反馈",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "12 条", "label": "一手资料来源" },
       { "value": "T3 Code", "label": "可对比的产品" }
     ]
   },
@@ -933,7 +933,7 @@
     "subtitle": "用扩展定制终端，用 Roam 共享工作区",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "10 条", "label": "一手资料来源" },
       { "value": "PI-Desktop", "label": "可对比的产品" }
     ]
   },
@@ -947,7 +947,7 @@
     "subtitle": "把 Pi 的并行任务留在可回看的桌面会话里",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "6 条", "label": "一手资料来源" },
       { "value": "Pi", "label": "可对比的产品" }
     ]
   },
@@ -961,7 +961,7 @@
     "subtitle": "在 Mac 上随手提问，也能并行跟进多个代码任务",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "2 条", "label": "一手资料来源" },
+      { "value": "4 条", "label": "一手资料来源" },
       { "value": "Alma", "label": "可对比的产品" }
     ]
   },
@@ -969,13 +969,13 @@
     "path": "/agents/qoder",
     "file": "agent-qoder.png",
     "accent": "orange",
-    "badge": "AGENT 评测 · Alibaba",
+    "badge": "AGENT 评测 · Alibaba Cloud",
     "title": "Qoder",
     "highlight": "仓库检索 · 知识库",
     "subtitle": "在 IDE、终端与桌面间分配任务",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "19 条", "label": "一手资料来源" },
       { "value": "OpenCode", "label": "可对比的产品" }
     ]
   },
@@ -989,7 +989,7 @@
     "subtitle": "在独立工作树对照多套模型方案",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "18 条", "label": "一手资料来源" },
       { "value": "OpenCode", "label": "可对比的产品" }
     ]
   },
@@ -1003,7 +1003,7 @@
     "subtitle": "让 Claude 和 Codex 分工，在手机上审批下一步",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "9 条", "label": "一手资料来源" },
       { "value": "Orca", "label": "可对比的产品" }
     ]
   },
@@ -1017,7 +1017,7 @@
     "subtitle": "在编辑器里规划改动、跑测试，再逐块审阅",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "10 条", "label": "一手资料来源" },
       { "value": "GitHub Copilot", "label": "可对比的产品" }
     ]
   },
@@ -1031,7 +1031,7 @@
     "subtitle": "把项目资料、表格分析和交付文档放在同一个工作台",
     "stats": [
       { "value": "4 个", "label": "典型使用场景" },
-      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "7 条", "label": "一手资料来源" },
       { "value": "Cherry Studio", "label": "可对比的产品" }
     ]
   },
@@ -1045,7 +1045,7 @@
     "subtitle": "从浏览器选取元素，追到代码变更",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "8 条", "label": "一手资料来源" },
+      { "value": "14 条", "label": "一手资料来源" },
       { "value": "Qoder", "label": "可对比的产品" }
     ]
   },
@@ -1059,7 +1059,7 @@
     "subtitle": "用工具配置区分只读问答与实际改码",
     "stats": [
       { "value": "3 个", "label": "典型使用场景" },
-      { "value": "8 条", "label": "一手资料来源" },
+      { "value": "9 条", "label": "一手资料来源" },
       { "value": "VS Code Chat", "label": "可对比的产品" }
     ]
   },
@@ -1087,7 +1087,7 @@
     "subtitle": "Bring the terminal tasks that need your input to the top",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "3", "label": "First-party sources" },
+      { "value": "8", "label": "First-party sources" },
       { "value": "Lody", "label": "Compare with" }
     ]
   },
@@ -1101,7 +1101,7 @@
     "subtitle": "Coordinate tasks across the terminal, desktop and remote environments",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "6", "label": "First-party sources" },
+      { "value": "11", "label": "First-party sources" },
       { "value": "Gemini CLI", "label": "Compare with" }
     ]
   },
@@ -1115,7 +1115,7 @@
     "subtitle": "Turn a selected knowledge base into a repeatable document workflow",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "5", "label": "First-party sources" },
+      { "value": "8", "label": "First-party sources" },
       { "value": "WorkBuddy", "label": "Compare with" }
     ]
   },
@@ -1123,13 +1123,13 @@
     "path": "/en/agents/cindy",
     "file": "agent-en-cindy.png",
     "accent": "red",
-    "badge": "AGENT REVIEW · makecindy",
+    "badge": "AGENT REVIEW · XD Inc. · makecindy",
     "title": "Cindy",
     "highlight": "Subagents · Change review",
     "subtitle": "Hand an active task between Claude Code, Codex and Pi",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "3", "label": "First-party sources" },
+      { "value": "6", "label": "First-party sources" },
       { "value": "Lody", "label": "Compare with" }
     ]
   },
@@ -1143,7 +1143,7 @@
     "subtitle": "Give each reviewer a focused role in your repository",
     "stats": [
       { "value": "4", "label": "Usage scenarios" },
-      { "value": "8", "label": "First-party sources" },
+      { "value": "16", "label": "First-party sources" },
       { "value": "Codex", "label": "Compare with" }
     ]
   },
@@ -1157,7 +1157,7 @@
     "subtitle": "Trace a research figure back to its analysis code",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "4", "label": "First-party sources" },
+      { "value": "5", "label": "First-party sources" },
       { "value": "Cherry Studio", "label": "Compare with" }
     ]
   },
@@ -1171,7 +1171,7 @@
     "subtitle": "Local edits, parallel worktrees and cloud tasks",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "7", "label": "First-party sources" },
+      { "value": "13", "label": "First-party sources" },
       { "value": "Claude Code", "label": "Compare with" }
     ]
   },
@@ -1185,7 +1185,7 @@
     "subtitle": "The desktop workflow and migration from Cursor CLI",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "10", "label": "First-party sources" },
+      { "value": "12", "label": "First-party sources" },
       { "value": "Grok Build CLI", "label": "Compare with" }
     ]
   },
@@ -1199,7 +1199,7 @@
     "subtitle": "Compose an agent from folders, model routes and plugins",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "9", "label": "First-party sources" },
+      { "value": "11", "label": "First-party sources" },
       { "value": "DSH Desktop", "label": "Compare with" }
     ]
   },
@@ -1213,7 +1213,7 @@
     "subtitle": "Give persistent bots a shared task board",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "2", "label": "First-party sources" },
+      { "value": "4", "label": "First-party sources" },
       { "value": "DSH Desktop", "label": "Compare with" }
     ]
   },
@@ -1227,7 +1227,7 @@
     "subtitle": "Turn existing templates into editable Office files",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "4", "label": "First-party sources" },
+      { "value": "6", "label": "First-party sources" },
       { "value": "DeepSeek Harness", "label": "Compare with" }
     ]
   },
@@ -1241,7 +1241,7 @@
     "subtitle": "Check account eligibility before migrating",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "6", "label": "First-party sources" },
+      { "value": "10", "label": "First-party sources" },
       { "value": "Google Antigravity", "label": "Compare with" }
     ]
   },
@@ -1255,7 +1255,7 @@
     "subtitle": "Move from issue triage in the CLI to cloud execution",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "7", "label": "First-party sources" },
+      { "value": "11", "label": "First-party sources" },
       { "value": "VS Code Chat", "label": "Compare with" }
     ]
   },
@@ -1269,7 +1269,7 @@
     "subtitle": "Add a board, diff review and schedules to a local Grok CLI",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "3", "label": "First-party sources" },
+      { "value": "7", "label": "First-party sources" },
       { "value": "Grok Build CLI", "label": "Compare with" }
     ]
   },
@@ -1297,7 +1297,7 @@
     "subtitle": "Migrate old sessions and delegate focused work",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "9", "label": "First-party sources" },
+      { "value": "17", "label": "First-party sources" },
       { "value": "Qwen Code", "label": "Compare with" }
     ]
   },
@@ -1308,10 +1308,10 @@
     "badge": "AGENT REVIEW · Kiro",
     "title": "Kiro Crew",
     "highlight": "Memory · Scheduling",
-    "subtitle": "Carry schedules, approvals and project lessons across sessions",
+    "subtitle": "Carry schedules, checkpoints and project lessons across sessions",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "4", "label": "First-party sources" },
+      { "value": "6", "label": "First-party sources" },
       { "value": "DS Bot", "label": "Compare with" }
     ]
   },
@@ -1325,7 +1325,7 @@
     "subtitle": "Hand a teammate a live coding session with its worktree",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "4", "label": "First-party sources" },
+      { "value": "7", "label": "First-party sources" },
       { "value": "Cindy", "label": "Compare with" }
     ]
   },
@@ -1339,7 +1339,7 @@
     "subtitle": "Automate reviews in the CLI and work with files on desktop",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "7", "label": "First-party sources" },
+      { "value": "13", "label": "First-party sources" },
       { "value": "Kimi Code", "label": "Compare with" }
     ]
   },
@@ -1353,7 +1353,7 @@
     "subtitle": "Move a terminal task into CI",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "3", "label": "First-party sources" },
+      { "value": "7", "label": "First-party sources" },
       { "value": "Pi", "label": "Compare with" }
     ]
   },
@@ -1367,7 +1367,7 @@
     "subtitle": "Bring language servers, debugging and parallel tasks to the terminal",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "3", "label": "First-party sources" },
+      { "value": "5", "label": "First-party sources" },
       { "value": "Pi", "label": "Compare with" }
     ]
   },
@@ -1375,13 +1375,13 @@
     "path": "/en/agents/openbot",
     "file": "agent-en-openbot.png",
     "accent": "green",
-    "badge": "AGENT REVIEW · OpenBot Hub",
+    "badge": "AGENT REVIEW · Synthetify Labs",
     "title": "OpenBot",
-    "highlight": "Workflows · Sharing",
+    "highlight": "Workflows · Scheduling",
     "subtitle": "Delegate work across agents and keep the workspace intact",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "2", "label": "First-party sources" },
+      { "value": "7", "label": "First-party sources" },
       { "value": "Cindy", "label": "Compare with" }
     ]
   },
@@ -1395,7 +1395,7 @@
     "subtitle": "Choose a model and permission set for each job",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "9", "label": "First-party sources" },
+      { "value": "15", "label": "First-party sources" },
       { "value": "Pi", "label": "Compare with" }
     ]
   },
@@ -1409,7 +1409,7 @@
     "subtitle": "Separate tasks by worktree and send line-level feedback",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "7", "label": "First-party sources" },
+      { "value": "12", "label": "First-party sources" },
       { "value": "T3 Code", "label": "Compare with" }
     ]
   },
@@ -1423,7 +1423,7 @@
     "subtitle": "Customize the CLI or share a workspace with Roam",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "6", "label": "First-party sources" },
+      { "value": "10", "label": "First-party sources" },
       { "value": "PI-Desktop", "label": "Compare with" }
     ]
   },
@@ -1437,7 +1437,7 @@
     "subtitle": "Revisit parallel Pi tasks in a desktop workspace",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "4", "label": "First-party sources" },
+      { "value": "6", "label": "First-party sources" },
       { "value": "Pi", "label": "Compare with" }
     ]
   },
@@ -1451,7 +1451,7 @@
     "subtitle": "A pop-up Mac assistant with parallel coding sessions",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "2", "label": "First-party sources" },
+      { "value": "4", "label": "First-party sources" },
       { "value": "Alma", "label": "Compare with" }
     ]
   },
@@ -1459,13 +1459,13 @@
     "path": "/en/agents/qoder",
     "file": "agent-en-qoder.png",
     "accent": "orange",
-    "badge": "AGENT REVIEW · Alibaba",
+    "badge": "AGENT REVIEW · Alibaba Cloud",
     "title": "Qoder",
     "highlight": "Repository search · Knowledge base",
     "subtitle": "Split work across your editor, terminal and desktop",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "7", "label": "First-party sources" },
+      { "value": "19", "label": "First-party sources" },
       { "value": "OpenCode", "label": "Compare with" }
     ]
   },
@@ -1479,7 +1479,7 @@
     "subtitle": "Compare model implementations in isolated worktrees",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "6", "label": "First-party sources" },
+      { "value": "18", "label": "First-party sources" },
       { "value": "OpenCode", "label": "Compare with" }
     ]
   },
@@ -1493,7 +1493,7 @@
     "subtitle": "Delegate across Claude and Codex and approve steps by phone",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "6", "label": "First-party sources" },
+      { "value": "9", "label": "First-party sources" },
       { "value": "Orca", "label": "Compare with" }
     ]
   },
@@ -1507,7 +1507,7 @@
     "subtitle": "Plan a change, run tests and inspect each edit in the editor",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "7", "label": "First-party sources" },
+      { "value": "10", "label": "First-party sources" },
       { "value": "GitHub Copilot", "label": "Compare with" }
     ]
   },
@@ -1521,7 +1521,7 @@
     "subtitle": "Build deliverables from project files and spreadsheets in one workspace",
     "stats": [
       { "value": "4", "label": "Usage scenarios" },
-      { "value": "6", "label": "First-party sources" },
+      { "value": "7", "label": "First-party sources" },
       { "value": "Cherry Studio", "label": "Compare with" }
     ]
   },
@@ -1535,7 +1535,7 @@
     "subtitle": "Trace a browser element to a code change",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "8", "label": "First-party sources" },
+      { "value": "14", "label": "First-party sources" },
       { "value": "Qoder", "label": "Compare with" }
     ]
   },
@@ -1549,7 +1549,7 @@
     "subtitle": "Choose what the editor agent can read, change and run",
     "stats": [
       { "value": "3", "label": "Usage scenarios" },
-      { "value": "8", "label": "First-party sources" },
+      { "value": "9", "label": "First-party sources" },
       { "value": "VS Code Chat", "label": "Compare with" }
     ]
   }

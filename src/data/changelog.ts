@@ -33,6 +33,7 @@ export const changelogPage = defineContentPage({
       table: {
         columns: ['日期', '平台', '事件'],
         rows: [
+          ['12-27', 'Agent 评测核验', '逐项补齐 34 个主题的中英文官方出处，修订套餐资格、终端与桌面能力、地区限制及客户端授权。'],
           ['12-27', 'Agent 专区', '新增双语 Agent 对比，覆盖 34 个评测主题，支持筛选版本和查看 2 至 4 款工具的功能差异。'],
           ['12-27', '智谱 / Z.ai', '国内与国际 Coding Plan 的 GLM-5.3-Flash 额度 5 折活动截止日更新至 2027 年 1 月 31 日。'],
           ['12-10', '预警提醒', '近期即将下线清单：Gemini 4 Argon（12/15 自动路由至 Carbon）、Kimi Code Plan 旧版 k3 / k3-256k（12/18 20:00 下线）、OpenAI Chat/Codex 旧版 GPT-5.6 Sol/Terra（12/23 退役）。'],

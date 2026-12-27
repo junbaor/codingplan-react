@@ -31,7 +31,7 @@ const focus = {
   'cherry-studio': ['red', 'knowledge', 'workflow'],
   'claude-science': ['orange', 'citations', 'analysis'],
   workbuddy: ['cyan', 'files', 'analysis'],
-  openbot: ['green', 'workflow', 'share'],
+  openbot: ['green', 'workflow', 'schedule'],
   popagent: ['orange', 'sessions', 'search'],
   alma: ['orange', 'remote', 'approval'],
   cindy: ['red', 'subagents', 'review'],

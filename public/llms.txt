@@ -70,7 +70,7 @@ These reviews distinguish documented capabilities from hands-on testing. Check t
 - Grok App ([ZH](https://codingplan.org/agents/grok-app) | [EN](https://codingplan.org/en/agents/grok-app)) — Add a board, diff review and schedules to a local Grok CLI
 - Grok Build CLI ([ZH](https://codingplan.org/agents/grok-build) | [EN](https://codingplan.org/en/agents/grok-build)) — Plan in the terminal and carry repeatable tasks into CI
 - Kimi Code ([ZH](https://codingplan.org/agents/kimi-code) | [EN](https://codingplan.org/en/agents/kimi-code)) — Migrate old sessions and delegate focused work
-- Kiro Crew ([ZH](https://codingplan.org/agents/kiro-crew) | [EN](https://codingplan.org/en/agents/kiro-crew)) — Carry schedules, approvals and project lessons across sessions
+- Kiro Crew ([ZH](https://codingplan.org/agents/kiro-crew) | [EN](https://codingplan.org/en/agents/kiro-crew)) — Carry schedules, checkpoints and project lessons across sessions
 - Lody ([ZH](https://codingplan.org/agents/lody) | [EN](https://codingplan.org/en/agents/lody)) — Hand a teammate a live coding session with its worktree
 - MiniMax Code ([ZH](https://codingplan.org/agents/minimax-code) | [EN](https://codingplan.org/en/agents/minimax-code)) — Automate reviews in the CLI and work with files on desktop
 - Muse Code ([ZH](https://codingplan.org/agents/muse-code) | [EN](https://codingplan.org/en/agents/muse-code)) — Move a terminal task into CI
