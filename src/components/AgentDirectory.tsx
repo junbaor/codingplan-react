@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Columns3, Filter, Search, X } from 'lucide-react'
 import type { Feature, Group, Surface } from '../data/agent-schema'
 import {
-  canCompare, featureNames, featureSections, groups, initialFilters, matchingEditions, plans, support,
+  canCompare, costFor, selectEditions, featureNames, featureSections, groups, initialFilters, matchingEditions, plans, support,
   surfaces, togglePick, unique, valueFor, type Card, type Filters,
 } from '../data/agent-compare'
 import { AgentMark } from './AgentMark'
@@ -21,15 +21,19 @@ const additional = (Object.keys(featureNames) as Feature[]).filter(k => !primary
 const path = (i: Lang, slug: string) => (i ? '/en/agents/' : '/agents/') + slug
 const entryNames = (a: Card, i: Lang) => unique(a.editions.flatMap(e => e.surfaces)).sort().map(k => surfaces[k][i]).join(' / ')
 
-function Compare({ products, i, back, filters }: { products: Card[]; i: Lang; back: () => void; filters: Filters }) {
+type Selection = Record<string, string[]>
+function Compare({ products, i, back, scope }: { products: Card[]; i: Lang; back: () => void; scope: Selection }) {
   const [edition, setEdition] = useState<Record<string,string>>(() =>
     Object.fromEntries(products.map(c => {
-      const matches = matchingEditions(c, filters)
-      return [c.slug, matches.length === 1 ? matches[0].id : '']
+      const ids = scope[c.slug] ?? []
+      const subset = ids.length > 0 && ids.length < c.editions.length
+      return [c.slug, subset ? (ids.length === 1 ? ids[0] : '*') : '']
     })),
   )
-  const chosen = products.map(c => edition[c.slug]
-    ? { ...c, editions: c.editions.filter(e => e.id === edition[c.slug]) } : c)
+  const chosen = products.map(c => {
+    const pick = edition[c.slug]
+    return selectEditions(c, pick === '*' ? scope[c.slug] : [pick])
+  })
 
   const [diff, setDiff] = useState(false)
   const focus = useRef<HTMLButtonElement>(null)
@@ -37,8 +41,8 @@ function Compare({ products, i, back, filters }: { products: Card[]; i: Lang; ba
   const sections = featureSections(chosen, diff)
   const facts = [
     { title: i ? 'Where it runs' : '使用入口', values: chosen.map(c => entryNames(c, i)) },
-    { title: i ? 'Cost' : '费用方式', values: chosen.map(c => c.cost) },
-    { title: i ? 'Verified plans' : '已核实套餐', values: chosen.map(c => unique(c.editions.flatMap(e => e.plan ? [plans[e.plan]] : [])).join(' / ') || support.unknown[i]) },
+    { title: i ? 'Cost or tier' : '费用或档位', values: chosen.map(c => costFor(c, i, !!edition[c.slug])) },
+    { title: i ? 'Plan examples' : '已核实套餐示例', values: chosen.map(c => unique(c.editions.flatMap(e => e.plan ? [plans[e.plan]] : [])).join(' / ') || support.unknown[i]) },
   ]
   const basics = facts.filter(r => !diff || new Set(r.values).size > 1)
   const total = (onlyDiff: boolean) => featureSections(chosen, onlyDiff).reduce((n,s) => n+s.keys.length,0)
@@ -56,9 +60,11 @@ function Compare({ products, i, back, filters }: { products: Card[]; i: Lang; ba
       <div className="ag-line ag-pinned">
         <div className="ag-axis">{i ? 'Product' : '产品'}</div>
         {products.map(a=><div className="ag-col" key={a.slug}>
-          <a href={path(i,a.slug)+(edition[a.slug] ? '#'+edition[a.slug] : '')}><AgentMark slug={a.slug}/>{a.name}</a>
+          <a href={path(i,a.slug)+(edition[a.slug] && edition[a.slug] !== '*' ? '#'+edition[a.slug] : '')}><AgentMark slug={a.slug}/>{a.name}</a>
           {a.editions.length>1 && <select aria-label={a.name+(i?' edition':' 版本')} value={edition[a.slug]} onChange={e=>setEdition({...edition,[a.slug]:e.target.value})}>
             <option value="">{i?'All versions':'全部版本'}</option>
+            {scope[a.slug]?.length > 1 && scope[a.slug].length < a.editions.length &&
+              <option value="*">{i?'Matching versions':'符合筛选的版本'} ({scope[a.slug].length})</option>}
             {a.editions.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}
           </select>}
         </div>)}
@@ -88,6 +94,7 @@ function Compare({ products, i, back, filters }: { products: Card[]; i: Lang; ba
 export function AgentDirectory({ items, i }: { items: Card[]; i: Lang }) {
   const [filters, setFilters] = useState<Filters>(initialFilters)
   const [more,setMore] = useState(false)
+  const [scope,setScope] = useState<Selection>({})
   const [picks,setPicks] = useState<string[]>([])
   const [compare,setCompare] = useState(false)
   const [ready,setReady] = useState(false)
@@ -101,7 +108,14 @@ export function AgentDirectory({ items, i }: { items: Card[]; i: Lang }) {
   })
   const planKeys = unique(items.flatMap(a=>a.editions.flatMap(e=> e.plan ? [e.plan] : [])))
   const hasFilter = !!(filters.group || filters.query || filters.surface || filters.plan || filters.region || filters.features.length)
-  const choose = (slug:string) => setPicks(prev=>togglePick(prev,slug))
+  const choose = (slug:string) => {
+    // Save the matched editions when picked, even if the next product needs different filters.
+    if (!picks.includes(slug)) {
+      const hit = results.find(c=>c.slug===slug)
+      if (hit) setScope(prev => ({ ...prev, [slug]: hit.editions.map(e=>e.id) }))
+    }
+    setPicks(prev=>togglePick(prev,slug))
+  }
   useEffect(()=>{
     setReady(true)
     const params = new URLSearchParams(location.hash.slice(1))
@@ -119,7 +133,7 @@ export function AgentDirectory({ items, i }: { items: Card[]; i: Lang }) {
       start.current?.focus({ preventScroll:true })
     })
   }
-  if (compare) return <div className="page-shell ag-directory"><Compare products={chosen} filters={filters} i={i} back={returnToList}/></div>
+  if (compare) return <div className="page-shell ag-directory"><Compare products={chosen} scope={scope} i={i} back={returnToList}/></div>
 
   const featureButton = (key: Feature) => {
     const active=filters.features.includes(key)
@@ -179,7 +193,7 @@ export function AgentDirectory({ items, i }: { items: Card[]; i: Lang }) {
       </div>
       {results.map(c=>{
         const active = picks.includes(c.slug)
-        const narrowed = filters.surface || filters.plan || filters.region || filters.features.length || filters.query
+        const narrowed = c.editions.length < (items.find(a=>a.slug===c.slug)?.editions.length ?? 0)
         const url = path(i,c.slug)
         return <div className="ag-product" key={c.slug} data-selected={active}>
           <div className="ag-product-name">
@@ -189,8 +203,8 @@ export function AgentDirectory({ items, i }: { items: Card[]; i: Lang }) {
             <a href={url}><AgentMark slug={c.slug}/><span>{c.name}<small>{c.maker}</small></span></a>
           </div>
           <div className="ag-use">{c.headline}</div>
-          <div className="ag-access">{narrowed ? c.editions.map(e=><a href={url+'#'+e.id} key={e.id}>{e.label}{e.tier && ' · '+e.tier}</a>) : entryNames(c,i)}</div>
-          <div className="ag-cost">{c.cost}</div>
+          <div className="ag-access">{narrowed ? c.editions.map(e=><a href={url+'#'+e.id} key={e.id}>{e.label}</a>) : entryNames(c,i)}</div>
+          <div className="ag-cost">{costFor(c, i, narrowed)}</div>
           <a className="ag-arrow" href={url} aria-label={c.name+(i?' review':' 评测')}><ChevronRight size={18}/></a>
         </div>
       })}

@@ -47,7 +47,7 @@ export function reviewPage(a: AgentReview, locale: Locale): ContentPageData {
   if (model) related.push({ kind: en ? 'Model guide' : '相关模型', title: model[1], href: base + '/models/' + model[0] })
   if (a.slug === 'deepseek-harness') related.push({ kind: en ? 'Guide' : '专题', title: 'DeepSeek Harness & Hermes', href: base + '/deepseek-hermes' })
   if (!en && a.slug === 'claude-code') related.push({kind:'配置教程',title:'Claude Code 接入智谱 GLM',href:'/blogs/claude-code-with-glm'})
-  const title = en ? a.name + ' review: features, pricing and alternatives' : a.name + ' 评测：功能、价格、模型接入与替代方案'
+  const title = (en ? a.name + ' review' : a.name + ' 评测') + ' | ' + a.headline[i]
   const page = defineContentPage({
     slug: a.slug, accent: 'cyan',
     seo: { locale, canonical: siteUrl + base + '/agents/' + a.slug, title, description: a.summary[i], ogType: 'article' },
@@ -57,6 +57,8 @@ export function reviewPage(a: AgentReview, locale: Locale): ContentPageData {
   const article = page.seo.jsonLd.find(item => item['@type'] === 'Article')
   if (article) {
     article.headline = title
+    // A site-wide data refresh is not a new publication of each review.
+    delete article.datePublished
     article.dateModified = a.date
     article.citation = a.sources.map(([,url]) => url)
     article.about = { '@type': 'SoftwareApplication', name: a.name, alternateName: a.aliases, applicationCategory: groups[a.groups[0]][i] }

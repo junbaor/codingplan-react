@@ -99,6 +99,21 @@ export function matchingEditions(card: Card, filters: Filters): Version[] {
   )
 }
 
+export function selectEditions(card: Card, ids: string[]): Card {
+  const editions = card.editions.filter(v => ids.includes(v.id))
+  if (!editions.length || editions.length === card.editions.length) return card
+  return { ...card, editions }
+}
+
+// Tier requirements apply to the selected versions. A general starting price cannot stand in for these.
+export function costFor(card: Card, lang: 0 | 1, narrowed: boolean) {
+  if (!narrowed) return card.cost
+  const tiers = unique(card.editions.map(e => e.tier).filter((t): t is string => !!t))
+  if (tiers.length) return tiers.join(' / ')
+  if (card.editions.every(e => e.features.free === 'no')) return lang ? 'Paid access required' : '需要付费权限'
+  return (lang ? 'Product pricing · ' : '产品整体 · ') + card.cost
+}
+
 export function togglePick(picks: string[], slug: string) {
   if (picks.includes(slug)) return picks.filter(v => v !== slug)
   return picks.length < 4 ? [...picks, slug] : picks

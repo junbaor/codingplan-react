@@ -51,6 +51,7 @@ function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
     ['use-cases',i?'Workflows':'使用场景'], ['costs',i?'Models & cost':'模型与费用'],
     ['alternatives',i?'Alternatives':'替代选择'], ['sources',i?'Sources':'资料来源'], ['faq',i?'FAQ':'常见问题'],
   ]
+  const aliases = a.aliases.filter(name=>name.toLowerCase()!==a.name.toLowerCase()).slice(0,3)
   const capability = (key: Feature) => a.editions.some(e=> e.features[key] !== undefined)
   return <article className="ag-article page-shell">
     <header className="ag-hero">
@@ -70,6 +71,7 @@ function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
       <div className="ag-body">
         <section id="versions">
           <h2>{i?'Which version fits?':'版本与使用条件'}</h2>
+          {aliases.length>0 && <p className="ag-hint">{i ? 'Related names and commands · ' : '相关名称与命令 · '}{aliases.join(' / ')}</p>}
           <div className="ag-limit"><Info size={18}/><p>{a.caveat[i]}</p></div>
           {a.editions.map(e=><div key={e.id} id={e.id} className="ag-version" data-edition="">
             <h3>{e.label[i]} <References ids={e.refs} agent={a}/></h3>
