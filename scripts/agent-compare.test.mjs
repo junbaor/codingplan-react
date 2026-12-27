@@ -1,13 +1,15 @@
 /**
- * [INPUT]: 依赖 Node 内置测试、agent-compare 纯函数与 agent-core 版本资料
- * [OUTPUT]: 校验筛选、比较、版本约束及双语目录投影
+ * [INPUT]: 依赖 Node 测试、agent-compare、agent-evidence、双语样本与多端资料
+ * [OUTPUT]: 校验检索、版本条件、官网来源、逐项引用和双语目录投影
  * [POS]: scripts 的 Agent 交互回归测试，随 test:seo 执行
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { coreReviews } from '../src/data/agent-core.ts'
-import { costFor, selectEditions, canCompare, featureNames, featureSections, featureSignature, initialFilters, matchingEditions, sections, toCard, togglePick } from '../src/data/agent-compare.ts'
+import { checkEvidence } from './agent-evidence.mjs'
+import { workbenchReviews } from '../src/data/agent-workbenches.ts'
+import { filterCards, costFor, selectEditions, canCompare, featureNames, featureSections, featureSignature, initialFilters, matchingEditions, sections, toCard, togglePick } from '../src/data/agent-compare.ts'
 
 const versions = [
   { id: 'shell', surfaces: ['cli'], region: 'cn', features: { free: 'yes', byok: 'yes', mcp: 'plugin' } },
@@ -59,4 +61,42 @@ test('选择 2 至 4 项，达到上限时仍可替换任意项', () => {
   const four = ['a','b','c','d']
   assert.deepEqual(togglePick(four,'e'),four)
   assert.deepEqual(togglePick(togglePick(four,'a'),'e'),['b','c','d','e'])
+})
+
+test('官方引用检查拒绝错误维护方、跨产品错引和无依据的问答及功能', () => {
+  const pi = coreReviews.find(r => r.slug === 'pi')
+  assert.doesNotThrow(() => checkEvidence(pi))
+  for (const change of [
+    a => { a.sources[0][1] = 'https://github.com/another-repo/pi' },
+    a => { a.sources[0][1] = 'https://pi.dev.invalid/page' },
+    a => { a.evidence.pricing = a.evidence.alternative },
+    a => { a.faqs[0].refs = [] },
+    a => { a.faqs[0].refs = [0] },
+    a => { a.editions[0].featureRefs.mcp = [999] },
+    a => { delete a.editions[0].featureRefs.skills },
+    a => { delete a.editions[0].features.mcp },
+    a => { a.tasks[0].refs = [1, 1] },
+    a => { a.sources.push(['Unused', 'https://pi.dev/unused']) },
+  ]) {
+    const invalid = structuredClone(pi)
+    change(invalid)
+    assert.throws(() => checkEvidence(invalid),assert.AssertionError)
+  }
+})
+
+test('产品名优先于拼接词，CLI 启动网页不代表 CLI 有该网页功能', () => {
+  for (const lang of [0,1]) {
+    const cards = [...coreReviews,...workbenchReviews].map(a=>toCard(a,lang))
+    const search = query => filterCards(cards,{...initialFilters,query})
+    assert.deepEqual(search('Pi Desktop').map(a=>a.slug),['pi-desktop'])
+    assert.deepEqual(search('Pi').map(a=>a.slug),['pi'])
+    assert.deepEqual(search('通义灵码')[0].editions.map(e=>e.region),['cn','cn'])
+    const dsh = cards.find(c=>c.slug==='deepseek-harness')
+    assert.deepEqual(match({query:'DSH CLI'},dsh),['cli'])
+    assert.deepEqual(match({query:'dsh web'},dsh),['web'])
+    assert.deepEqual(match({surface:'cli',features:['mcp']},dsh),[])
+    for(const plan of ['kimi','minimax','zhipu','opencode-go']) {
+      assert.deepEqual(match({plan}, cards.find(c=>c.slug==='oh-my-pi')),['cli'])
+    }
+  }
 })

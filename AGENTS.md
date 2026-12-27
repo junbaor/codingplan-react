@@ -34,6 +34,7 @@ README.md - 开发命令、App Router 架构与内容维护入口
 ## Agent 专区（2026-12-27）
 
 - `/agents` 与 `/en/agents` 对照 34 个双语产品主题，支持按版本筛选、选择 2–4 项和只看差异。另保留中文 4 页与英文 2 页既有指南。目录与详情在无脚本时仍可访问。
+- 中英文 Agent 评测以维护方及产品官方资料为依据，功能、资费、限制、任务和 FAQ 皆带逐项引用。`scripts/agent-evidence.mjs` 校验发布方与引用范围，`scripts/check-agents.mjs` 核对静态 HTML 和 JSON-LD。详见 `docs/agent-source-audit-2026-12-27.md`。
 - `src/data/agent-catalog.ts` 汇总四组评测，`agent-compare.ts` 负责同版匹配和差异计算，`agent-pages.ts` 生成本地化 SEO 与关联数据。新增主题同步核对 `scripts/check-agents.mjs`、分享图与 `public/llms.txt`。
 
 ## 套餐与模型数据快照（2026-12-11，GLM-5.3-Flash 活动期限于 12 月 27 日复核）

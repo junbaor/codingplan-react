@@ -27,7 +27,8 @@ npm run start
 
 中文 `/agents`、英文 `/en/agents` 共用 34 个可比较主题。同一产品的官方多端放在同一页，独立分支和第三方客户端分开评测。其他既有指南保留原网址。详情可用 `/agents/qoder#cn` 定位版本，对比可以从 `/agents#compare=claude-code,codex` 打开。片段不会进入站点地图。
 
-- 在 `src/data/agent-{core,coding,workspaces,workbenches}.ts` 维护事实、双语说明与来源。先核对一手材料，引用按当前产品来源列表从 1 开始计数。日期是资料核验日，实测需另记环境与结果。
+- 在 `src/data/agent-{core,coding,workspaces,workbenches}.ts` 维护事实、双语说明与来源。先核对一手材料，引用按当前产品来源列表从 1 开始计数。日期是资料核验日，实测需另记环境与结果。详见 [34 款 Agent 双语核对记录](docs/agent-source-audit-2026-12-27.md)。
+- 每条产品概述、价格、模型、限制、替代建议、版本说明、功能、场景和 FAQ 都要引用对应的官方原文。逐功能维护 `featureRefs`，与 `features` 键一一对应。新发布方或官方仓库先核实归属，再维护 `scripts/agent-evidence.mjs`。检查程序不替代对原文含义的人工核对。
 - 同一条版本记录中的功能、套餐、地区和客户端共同生效。遗漏能力表示待核实。存在条件限制时补充 `condition` 标识和两种语言的限制说明。只有明确适用的版本才填写套餐。浏览器只接收本语言比较摘要。
 - 新主题同步核对 `agent-catalog.ts`、`AgentMark.tsx`、`scripts/check-agents.mjs`、`scripts/sync-agent-og.mjs` 和 `public/llms.txt`，再运行 `npm run og -- --agents`。全站分享图运行 `npm run og`。
 - `npm run test:seo` 覆盖筛选与 SEO 回归。`npm run build` 生成静态内容并验证全站链接、语言映射、目录与详情、引用、旧跳转和 OG 规格。已有产物可运行 `npm run check:build` 复查。

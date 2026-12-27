@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * [INPUT]: 依赖四组 AgentReview、站点域名、Next.js 内置 HTML 解析器和 .next 静态构建产物
- * [OUTPUT]: 逐项检查 Agent 评测资料、双语目录与详情 HTML、结构化数据、sitemap 和历史重定向
+ * [INPUT]: 依赖 agent-evidence、四组 AgentReview、站点域名、Next.js 内置 HTML 解析器和 .next 静态构建产物
+ * [OUTPUT]: 逐项检查 Agent 官方依据、可见引用、评测资料、双语目录与详情 HTML、结构化数据、sitemap 和历史重定向
  * [POS]: scripts 的 Agent 专区构建后门禁，补充 check-content.ts 的全站检查
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -13,6 +13,7 @@ import { coreReviews } from '../src/data/agent-core.ts'
 import { codingReviews } from '../src/data/agent-coding.ts'
 import { workbenchReviews } from '../src/data/agent-workbenches.ts'
 import { workspaceReviews } from '../src/data/agent-workspaces.ts'
+import { checkEvidence } from './agent-evidence.mjs'
 import { siteUrl } from '../src/data/site-version.ts'
 
 // 独立保留用户选定的 37 项。按品牌合并的入口还要能定位到各自的版本。
@@ -73,7 +74,10 @@ function checkData() {
     for (const root of ['/agents/', '/en/agents/']) {
       assert(llms.includes('(' + siteUrl + root + r.slug + ')'), 'llms.txt 缺少 ' + root + r.slug)
     }
+    assert(llms.split('\n').some(line=>line.includes('/en/agents/'+r.slug+')') && line.endsWith(r.headline[1])),
+      r.slug + ' llms.txt 摘要与评测不一致')
     const scope = r.slug
+    checkEvidence(r)
     assert(nonempty(r.name) && nonempty(r.maker), `${scope} 缺少产品名或维护者`)
     assert(r.editions.length && r.groups.length, `${scope} 缺少版本或分类`)
     assert(r.tasks.length >= 3 && r.faqs.length >= 2, `${scope} 至少需 3 个任务和 2 个问答`)
@@ -88,13 +92,6 @@ function checkData() {
     for (const e of r.editions) {
       if (Object.values(e.features).includes('limited')) assert(nonempty(e.condition), scope + '#' + e.id + ' 缺少限制条件')
       assert(/^[a-z0-9-]+$/.test(e.id) && e.surfaces.length && Object.keys(e.features).length, `${scope} 版本资料不完整 ${e.id}`)
-    }
-    for (const entry of [...r.editions, ...r.tasks]) {
-      const label = `${scope} ${entry.id ?? entry.title[0]} 的引用`
-      assert(entry.refs.length, `${label}为空`)
-      for (const ref of unique(entry.refs, label)) {
-        assert(Number.isInteger(ref) && ref >= 1 && ref <= r.sources.length, `${label}越界 ${ref}`)
-      }
     }
     const pairs = [
       r.headline, r.summary, r.cost, r.pricing, r.models, r.caveat, r.alternative.why,
@@ -179,6 +176,19 @@ function checkHub(main, schemas, base, slugs) {
 }
 
 function checkReview(main, schemas, path, review, lang) {
+  function citations(node, ids, label) {
+    assert(node, path + ' 找不到 ' + label)
+    const actual = node.querySelectorAll('a[data-source]').map(a =>
+      [a.getAttribute('data-source'), a.getAttribute('href'), a.text.trim()])
+    const expected = ids.map(id => [String(id), review.sources[id-1][1], '[' + id + ']'])
+    assert.deepEqual(actual, expected, path + ' 站点可见的引用与原始来源不一致 ' + label)
+  }
+  for (const [field, refs] of Object.entries(review.evidence)) {
+    citations(main.querySelector('[data-evidence="' + field + '"]'), refs, field)
+  }
+  const features = new Map(main.querySelectorAll('[data-feature]').map(node=>[node.getAttribute('data-feature'),node]))
+  const taskBlocks = main.querySelectorAll('.ag-task')
+  const answers = main.querySelectorAll('#faq details')
   const article = schemas.find(item => item['@type'] === 'Article')
   assert(article?.url === siteUrl + path && article.about?.name === review.name, `${path} Article 未指向评测对象`)
   coverage(article.citation ?? [], new Set(review.sources.map(([, url]) => url)), `${path} Article 来源`)
@@ -189,22 +199,36 @@ function checkReview(main, schemas, path, review, lang) {
     assert(visible.includes(compact(pair[lang])), `${path} 静态正文缺少${label}「${pair[lang].slice(0, 40)}」`)
   }
   for (const key of ['summary', 'pricing', 'models', 'caveat']) requireText(review[key], key)
+  requireText(review.alternative.why, '替代建议')
   const ids = main.querySelectorAll('[id]').map(node => node.getAttribute('id'))
   for (const edition of review.editions) {
     assert.equal(ids.filter(id => id === edition.id).length, 1, `${path}#${edition.id} 版本锚点缺失或重复`)
+    citations(main.querySelector('[id="' + edition.id + '"]'), edition.refs, edition.id)
+    for (const [key, refs] of Object.entries(edition.featureRefs)) {
+      const id = edition.id + '.' + key
+      const block = features.get(id)
+      assert.equal(block?.getAttribute('id'), 'feature-' + edition.id + '-' + key, path + ' ' + id + ' 比较表对应锚点不一致')
+      citations(block, refs, id)
+      assert.equal(block.querySelector('[data-status]')?.getAttribute('data-status'), edition.features[key], path + ' ' + id + ' 功能状态不一致')
+      features.delete(id)
+    }
     requireText(edition.label, '版本名')
     requireText(edition.note, '版本说明')
   }
-  for (const task of review.tasks) {
+  assert.equal(features.size,0,path + ' 发现多余能力行')
+  for (const [index, task] of review.tasks.entries()) {
+    citations(taskBlocks[index], task.refs, 'task ' + index)
     requireText(task.title, '任务标题')
     requireText(task.body, '任务内容')
   }
-  for (const faq of review.faqs) {
+  for (const [index, faq] of review.faqs.entries()) {
+    citations(answers[index],faq.refs,'FAQ ' + index)
     requireText(faq.q, '问题')
     // FaqList 将 Markdown 链接渲染为可见的文字，JSON-LD 将 URL 另附在括号里。
     const link = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g
     requireText(faq.a.map(answer => answer.replace(link, '$1')), '解答')
     const entry = questions.find(q => q.name === faq.q[lang])
+    assert.deepEqual(entry.acceptedAnswer?.citation, faq.refs.map(n=>review.sources[n-1][1]), path + ' FAQ 结构化来源不一致')
     assert.equal(entry.acceptedAnswer?.text, faq.a[lang].replace(link, '$1（$2）'), `${path} FAQPage 解答不一致`)
   }
   const links = new Set(main.querySelectorAll('a[href]').map(a => href(a.getAttribute('href'), path)))
