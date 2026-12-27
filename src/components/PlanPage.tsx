@@ -7,12 +7,15 @@
 import { ArrowLeft, ArrowUpRight, Check, CircleAlert } from 'lucide-react'
 import type { Accent, PlanPageData } from '../types'
 import { getRelatedLinks } from '../data/content-links'
+import { reviews, extraGuides } from '../data/agent-catalog'
 import { FaqList } from './FaqList'
 import { alternateLanguageOf, defaultHeaderLinks, SiteFooter, SiteHeader } from './SiteChrome'
 
 const accentClass: Record<Accent, string> = {
   cyan: 'accent-cyan', green: 'accent-green', orange: 'accent-orange', purple: 'accent-purple', blue: 'accent-blue', red: 'accent-red', slate: 'accent-slate',
 }
+
+const agentLinks = new Map(reviews.flatMap(a => [a.name, ...a.aliases].map(name => [name.toLowerCase(), a.slug] as const)))
 
 export function PlanPage({ plan }: { plan: PlanPageData }) {
   const archived = plan.availability === 'archived' || plan.availability === 'discontinued'
@@ -131,7 +134,16 @@ function PlanContentBlock({ plan, block }: { plan: PlanPageData; block: NonNulla
     </ContentSection>
   }
 
-  if (block === 'tools') return <ContentSection title={plan.toolsTitle ?? '支持的编程工具'}><div className="flex flex-wrap justify-center gap-2">{plan.tools.map((tool) => <span key={tool} className="rounded-xl border border-border bg-surface px-4 py-2 font-mono text-xs text-ink-soft">{tool}</span>)}</div></ContentSection>
+  if (block === 'tools') return <ContentSection title={plan.toolsTitle ?? (isEn ? 'Supported tools' : '支持的编程工具')}>
+    <div className="flex flex-wrap justify-center gap-2">
+      {Array.from(new Set(plan.tools)).map(tool => {
+        const slug = agentLinks.get(tool.toLowerCase()) ?? extraGuides.find(a => a.name === tool && (!isEn || a.en))?.slug
+        const style = 'rounded-xl border border-border bg-surface px-4 py-2 font-mono text-xs text-ink-soft'
+        return slug ? <a key={tool} className={style + ' focus-ring hover:border-brand-cyan hover:text-brand-cyan'} href={(isEn ? '/en/agents/' : '/agents/') + slug}>{tool}</a>
+          : <span key={tool} className={style}>{tool}</span>
+      })}
+    </div>
+  </ContentSection>
 
   if (block === 'faq') return <section id="faq" className="scroll-mt-20 py-16 sm:py-24"><div className="page-shell"><SectionHeading title={isEn ? 'Frequently Asked Questions' : '常见问题'} /><FaqList faqs={plan.faqs} /></div></section>
 

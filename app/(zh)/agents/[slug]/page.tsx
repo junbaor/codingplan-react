@@ -1,12 +1,12 @@
 /**
- * [INPUT]: 依赖 Next.js 静态参数/404 能力、ArticlePage、JsonLd 与 agents 的 agentSlugs / getAgent 映射
- * [OUTPUT]: 对外提供 /agents/[slug] 静态智能体指南页（12 款 AI 编程 Agent）及逐页 Metadata
+ * [INPUT]: 依赖 Next.js 静态参数/404 能力、AgentArticle、JsonLd 与 agents 的 agentSlugs / getAgent 映射
+ * [OUTPUT]: 对外提供 /agents/[slug] 静态智能体指南页（38 页）及逐页 Metadata
  * [POS]: app/(zh)/agents 的参数化入口，承接「智能体名 + 价格/配置」查询并导向平台详情
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ArticlePage } from '@/src/components/ArticlePage'
+import { AgentArticle } from '@/src/components/AgentPages'
 import { JsonLd } from '@/src/components/JsonLd'
 import { agentSlugs, getAgent } from '@/src/data/agents'
 import { buildMetadata } from '@/src/data/metadata'
@@ -33,7 +33,7 @@ export default async function Tool({ params }: ToolRouteProps) {
   return (
     <>
       <JsonLd data={page.seo.jsonLd} />
-      <ArticlePage page={page} />
+      <AgentArticle page={page} />
     </>
   )
 }

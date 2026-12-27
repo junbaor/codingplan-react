@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Next.js MetadataRoute 类型、中英文 plans/models/agents/blogs/hubs 集合清单与 DATA_UPDATED_AT
- * [OUTPUT]: 对外提供全站 87 个 URL 的 /sitemap.xml（含完整 zh↔en hreflang alternates），lastmod 与全站数据更新日期同源
+ * [OUTPUT]: 对外提供全站 141 个 URL 的 /sitemap.xml（含完整 zh↔en hreflang alternates），lastmod 与全站数据更新日期同源
  * [POS]: app 的站点地图入口，与静态生成路由共用各集合 slug 与专题 hreflang 数据源
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */

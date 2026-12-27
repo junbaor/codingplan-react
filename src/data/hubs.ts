@@ -1,10 +1,11 @@
 /**
- * [INPUT]: 依赖 content-page 的 defineContentPage、models 的 17 款模型清单与英文模型/Agent 集合口径
+ * [INPUT]: 依赖 content-page 的 defineContentPage、models 的 17 款模型清单与 agent-pages 的双语评测目录
  * [OUTPUT]: 对外提供 6 个集合首页数据：/blogs、/agents、/models（zh）与 /en/blogs、/en/agents、/en/models（en）
  * [POS]: data 的集合层，保证每个中英文二级路径都有 200 的列表页作为面包屑父级与权重汇聚点
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import { defineContentPage } from './content-page'
+import { directoryPage } from './agent-pages'
 import { modelSlugs } from './models'
 
 const QODER_REFERRAL_URL = 'https://qoder.cn/referral?referral_code=eoGXJ3J7rC3r1faxoxVeoERBoXnbLCxl'
@@ -45,7 +46,7 @@ export const blogsHub = defineContentPage({
     badge: '博客 · 2026 年 12 月同步',
     title: 'Coding Plan',
     highlight: '博客',
-    description: '对比、教程与选型指南，与 9 家平台详情页、12 款 Agent 页、17 款模型评测页保持同源。',
+    description: '对比、教程与选型指南，与 套餐详情页、Agent 评测专区、17 款模型评测页保持同源。',
   },
   hubTitle: '全部文章',
   hubLayout: 'list',
@@ -70,96 +71,11 @@ export const blogsHub = defineContentPage({
   ],
 })
 
-export const agentsHub = defineContentPage({
-  slug: 'agents',
-  accent: 'orange',
-  seo: {
-    title: 'AI 编程 Agent 指南 2026 - Claude Code / Codex / Antigravity / Cursor / TRAE 等 12 款详解',
-    description: '2026 年 12 月最全 AI 编程智能体集合页：12 款主流 Agent 独立指南（Claude Code、Codex、OpenCode 2.0、Google Antigravity、Cursor X Subscription、GitHub Copilot、TRAE、Qoder、WorkBuddy、Cline、Kilo Code、Roo Code 停服迁移）与 8 款新锐 Agent 生态速查。',
-    canonical: 'https://codingplan.org/agents',
-    locale: 'zh-CN',
-    ogType: 'website',
-  },
-  hero: {
-    badge: 'Agent 集合 · 12 款详解 + 8 款新锐速查',
-    title: 'AI 编程 Agent',
-    highlight: '怎么选 · 怎么配套餐',
-    description: '2026 年底 AI 编程工具大洗牌：Antigravity 接替 Gemini CLI、Cursor 切至 X Subscription、Roo Code 停服由 Kilo Code 承接、TRAE/Qoder/WorkBuddy 全线融合升级。点击任意卡片查看最新定价、模型权限与 Coding Plan 接入方案。',
-    stats: [
-      { value: '12 款', label: '独立深度指南' },
-      { value: '20 款', label: '全景生态覆盖' },
-      { value: 'BYOK', label: '开源与国产接入' },
-    ],
-  },
-  hubTitle: '12 款主流 AI 编程智能体详解',
-  hubLayout: 'cards-lg',
-  hubItems: [
-    { href: '/agents/claude-code', kind: 'CLI / 桌面 / 云端', title: 'Claude Code', description: 'v2.1.341+ 支持 Agent Teams / Mods；Pro/Max/Ultra 官方或接 8+ 国产套餐', mark: 'CC', color: '#D97757' },
-    { href: '/agents/codex', kind: 'OpenAI 全矩阵', title: 'OpenAI Codex', description: 'CLI / Desktop / Cloud + 免费 Auto-review，支持 GPT-6.2 & Responses 接入', mark: 'CD', color: '#10A37F' },
-    { href: '/agents/opencode', kind: '23 万星开源顶流', title: 'OpenCode 2.0', description: 'MIT 开源全端中立 Agent，官方 Go 订阅 $10 畅用 37 款最新模型', mark: 'OC', color: '#06B6D4' },
-    { href: '/agents/antigravity', kind: 'Google 官方新锐', title: 'Google Antigravity', description: '替代 Gemini CLI；Orchestrator + /swarm，Pro $19.99 含 Gemini 4 + Claude 5.5', mark: 'AG', color: '#2563EB' },
-    { href: '/agents/cursor', kind: '10/12 重大改版', title: 'Cursor', description: '已切 X Subscription（$8–$200）；周池仅含 Grok/Composer 2.5，BYOK 需 $30+', mark: 'CU', color: '#111827' },
-    { href: '/agents/github-copilot', kind: 'AI Credits 新体系', title: 'GitHub Copilot', description: 'Pro $10 至 Max $100；内置 Claude Code & Codex 代理 + CLI 免登录 BYOK', mark: 'GH', color: '#1F2937' },
-    { href: '/agents/trae', kind: '字节一体化 IDE', title: 'TRAE', description: 'TraeCode+Work 融合，国内首月 ¥39 含 21 款模型 + 免费 BYOK 不扣积分', mark: 'TR', color: '#0EA5E9' },
-    { href: '/agents/qoder', kind: '阿里全场景客户端', title: 'Qoder', description: 'Quest 已迁桌面端 + Experts 专家团；Qwen4-Max 0.4× 低消耗 + 免费 BYOK', mark: 'QD', color: '#F97316' },
-    { href: '/agents/workbuddy', kind: '腾讯双端共享', title: 'WorkBuddy / CodeBuddy', description: '编程+办公统一积分（¥70 起），内置混元 Hy4/GLM-5.4/M4 + 腾讯云直连', mark: 'WB', color: '#3B82F6' },
-    { href: '/agents/cline', kind: '全端开源 Agent', title: 'Cline v4', description: 'IDE/CLI/Desktop/Cloud/Kanban 全端覆盖 + $9.99 ClinePass + 零抽成 BYOK', mark: 'CL', color: '#F59E0B' },
-    { href: '/agents/kilo-code', kind: 'Roo Code 继承者', title: 'Kilo Code', description: '基于 OpenCode MIT 重构，~/.roo/ 无缝迁移，全端零订阅接入国产套餐', mark: 'KC', color: '#7C3AED' },
-    { href: '/agents/roo-code', kind: '2026/5 已停服归档', title: 'Roo Code（已归档）', description: '2026-05-15 官方已停服转向 Roomote；点击查看平滑迁移 Kilo Code / Cline 指南', mark: 'RC', color: '#64748B' },
-  ],
-  sections: [
-    {
-      title: '自带免费额度的国产一体化工具（直达官网）',
-      description: '下载注册即带免费体验额度，同时也支持自带 Coding Plan API Key；点击直达官方入口。',
-      table: {
-        columns: ['工具', '厂商', '2026 年底最新形态与起步价', '直达入口'],
-        featuredColumn: 3,
-        rows: [
-          ['Qoder', '阿里巴巴', '桌面端 + IDE + Experts 专家团（体验版 + Pro 首购 ¥29.9）', '官网下载'],
-          ['TRAE', '字节跳动', 'Agent + IDE 双模式融合 + 21 款模型（免费赠积分 / Lite 首月 ¥39）', '官网下载'],
-          ['WorkBuddy / CodeBuddy', '腾讯', '编程+办公共享积分 + 云电脑（体验版 500 积分 / 标准 ¥70）', '官网下载'],
-        ],
-        rowLinks: [QODER_REFERRAL_URL, TRAE_FISSION_URL, WORKBUDDY_INVITE_URL],
-      },
-    },
-    {
-      title: '更多 2026 下半年高热 Agent 与原厂 CLI 生态速查',
-      description: '涵盖更名产品、大模型原厂开源 CLI 与海外极客新锐。',
-      table: {
-        columns: ['Agent', '定位与最新动态（2026-12）', '价格 / 接入方式'],
-        featuredColumn: 1,
-        rows: [
-          ['Devin Desktop（原 Windsurf）', '2026/06/02 Windsurf 正式更名，与 Devin Cloud/CLI 共享额度，含 SWE-2 与多旗舰', 'Free / Pro $20 / Max $200'],
-          ['Kimi Code（原 Kimi CLI）', 'kimi-cli 9/23 归档，全面迁至 Kimi Code CLI/Desktop/VS Code，搭载 K3.1 Pro', '绑定 Kimi 会员（Plus ¥99 / $19 起）+ 自定义 Provider'],
-          ['MiniMax Code（mcode）', 'MIT 开源 CLI + 桌面端 + Bunny Coordinator 编排，每晚 23:00–09:00 端内额度翻倍', 'Free 体验 / M Plan ¥49 起 + 全兼容 BYOK'],
-          ['ZCode（智谱 / Z.ai）', '9/20 已 Apache-2.0 开源；桌面端 + CLI 支持微信/飞书远程管控长程任务', '工具免费，绑定 GLM 套餐或 OpenCode Go'],
-          ['AWS Kiro', 'AWS 规格驱动（Spec-driven）IDE + CLI + Kiro Crew 多 Worker 编排', 'Free / Pro $20 / Pro+ $40 / Pro Max $100 / Power $200'],
-          ['Factory Droid', '硅谷热门终端/SDLC Agent，11 月新增 $0 Free BYOK 档支持复用既有订阅', 'Free BYOK / Pro $20 / Plus $100 / Max $200'],
-          ['Command Code（cmd）', '主打开源模型超低折扣聚合 CLI，兼容 OpenAI/Anthropic 客户端', 'Go $1 / GOAT $10 / Pro $20 / Max $100–$200'],
-          ['Hermes Agent（Nous）', '12/09 推 v1.0 canary 与桌面端，自进化持久记忆 + 多聊天软件网关', '开源免费，原生内置 Z.ai / Kimi / MiniMax / OpenCode Go'],
-        ],
-      },
-    },
-    {
-      title: '按工作流快速选型',
-      cards: [
-        { icon: '⌨️', title: '终端 / 多 Agent 极客', description: 'Claude Code、OpenCode 2.0、Codex CLI、Google Antigravity CLI（agy）——轻量、可脚本化、适合并行 worktree。' },
-        { icon: '🪟', title: '一体化 AI IDE', description: '海外选 Google Antigravity（$19.99 含 Gemini 4+Claude 5.5）或 Devin Desktop；国内零扣分 BYOK 首选 TRAE / Qoder。' },
-        { icon: '🔓', title: '零锁定开源插件', description: 'Cline v4（全端含 Desktop/Cloud）与 Kilo Code（Roo Code 最佳继任者），零抽成配任意国产 Coding Plan。' },
-      ],
-    },
-  ],
-  faqs: [
-    { question: 'Roo Code 还能继续用吗？', answer: '官方已于 2026/05/15 停服并归档只读（团队转向 Roomote）。建议立即迁移至 Kilo Code（可直接复制 ~/.roo/ 到 ~/.kilocode/）或 Cline v4。' },
-    { question: 'Cursor 改版 X Subscription 后还能接国产套餐吗？', answer: '门槛变高了：Plus ($8) 禁用 BYOK；至少需要 Premium ($30/月) 才能填自定义端点，且经 Cursor 服务端中转。想低成本接国产套餐，建议改用免费开放 BYOK 的 TRAE、Qoder、OpenCode 2.0、Cline 或 Kilo Code。' },
-    { question: '一个 Coding Plan 能同时配给多个 Agent 吗？', answer: '可以。同一套餐 API Key 在 Claude Code、OpenCode、TRAE、Cline、Kilo Code 等工具间共享配额，不会重复收费。' },
-  ],
-  related: [
-    { kind: '模型', title: '17 款编程大模型评测集合', description: '为你的 Agent 挑选最合适的 2026 Q4 旗舰模型。', href: '/models' },
-    { kind: '集合', title: '全部 11 家 Coding Plan 对比', description: '回到首页查看各平台最新价格与额度。', href: '/#platforms' },
-    { kind: '教程', title: 'Claude Code 配置教程合集', description: '智谱 GLM / Kimi / 火山方舟接入实操。', href: '/blogs/claude-code-with-glm' },
-  ],
-})
+export const agentsHub = directoryPage('zh-CN')
+export const enAgentsHub = directoryPage('en')
+export const agentOffers: Record<string, string> = {
+  qoder: QODER_REFERRAL_URL, workbuddy: WORKBUDDY_INVITE_URL, trae: TRAE_FISSION_URL,
+}
 
 export const modelsHub = defineContentPage({
   slug: 'models',
@@ -211,7 +127,7 @@ export const modelsHub = defineContentPage({
     { question: '海外三大旗舰怎么选？', answer: '极难多小时重构与 OS 操作看 Claude Fable 5.2 / Opus 5.5；复杂推理、科学工程与低成本高质主力看 GPT-6.2 Sol / Astra；追求最高 Agent 综合性价比（$19.99 兼得双强）看 Google Antigravity + Gemini 4 Neon。' },
   ],
   related: [
-    { kind: '工具', title: '12 款 AI 编程 Agent 指南', description: '好模型需要配好用的智能体外壳。', href: '/agents' },
+    { kind: '工具', title: 'Agent 功能对比与评测', description: '好模型需要配好用的智能体外壳。', href: '/agents' },
     { kind: '榜单', title: '性价比排行榜', description: '11 平台 12 月最新入门价与量纲排行。', href: '/leaderboard' },
     { kind: '动态', title: '变更记录时间线', description: '追踪模型发布、降价与下线公告。', href: '/changelog' },
   ],
@@ -299,58 +215,5 @@ export const enModelsHub = defineContentPage({
     { kind: 'Ranking', title: 'AI Coding Plan Leaderboard', description: 'See which plan runs each model cheapest.', href: '/en/leaderboard' },
     { kind: 'Deals', title: 'Verified Dec 2026 Deals', description: 'Active annual discounts & off-peak multipliers.', href: '/en/deals' },
     { kind: 'Hub', title: 'AI Coding Agents (EN)', description: 'Pick the best harness for these models.', href: '/en/agents' },
-  ],
-})
-
-export const enAgentsHub = defineContentPage({
-  slug: 'en-agents',
-  accent: 'orange',
-  seo: {
-    title: 'AI Coding Agents Guide 2026 - Antigravity, Claude Code, Codex, Cursor, OpenCode & Kilo',
-    description: 'Compare 8 leading AI coding agents in December 2026: Google Antigravity, Claude Code, OpenAI Codex, OpenCode 2.0, Cursor (X Subscription), GitHub Copilot, Cline v4 and Kilo Code.',
-    canonical: 'https://codingplan.org/en/agents',
-    locale: 'en',
-    ogType: 'website',
-  },
-  hero: {
-    badge: 'Agents Hub · 8 Major Harnesses',
-    title: 'AI Coding Agents',
-    highlight: 'Pricing, Models & BYOK Rules',
-    description: 'Late 2026 reshaped the coding agent landscape: Google Antigravity replaced Gemini CLI, Cursor switched to The X Subscription, Roo Code sunset in favor of Kilo Code, and GitHub Copilot moved to AI Credits.',
-    stats: [
-      { value: '8', label: 'Agent deep dives' },
-      { value: 'BYOK', label: 'Open-source & CLI' },
-      { value: 'Dec 2026', label: 'Verified policies' },
-    ],
-  },
-  hubTitle: 'All English AI Coding Agent Guides',
-  hubLayout: 'cards-lg',
-  hubItems: [
-    { href: '/en/agents/antigravity', kind: 'Google Agent-First', title: 'Google Antigravity', description: 'Replaces Gemini CLI · Orchestrator & /swarm, Pro $19.99 includes Gemini 4 + Claude 5.5', mark: 'AG', color: '#2563EB' },
-    { href: '/en/agents/claude-code', kind: 'Anthropic Official', title: 'Claude Code', description: 'v2.1.341+ Desktop, Cloud Sessions, Agent Teams & Mods · Pro/Max/Ultra or BYOK', mark: 'CC', color: '#D97757' },
-    { href: '/en/agents/codex', kind: 'OpenAI Official', title: 'OpenAI Codex', description: 'Rust CLI, Desktop, Cloud & Auto-review · GPT-6.2 & wire_api="responses" BYOK', mark: 'CD', color: '#10A37F' },
-    { href: '/en/agents/opencode', kind: '230K-Star MIT', title: 'OpenCode 2.0', description: 'Vendor-neutral open-source agent + OpenCode Go ($10/mo) for 37 live models', mark: 'OC', color: '#06B6D4' },
-    { href: '/en/agents/cursor', kind: 'Oct 12 X Subscription', title: 'Cursor', description: 'Plus $8 to Ultra $200 · Weekly pool covers Grok/Composer 2.5 only; BYOK requires $30+', mark: 'CU', color: '#111827' },
-    { href: '/en/agents/github-copilot', kind: 'GitHub AI Credits', title: 'GitHub Copilot', description: 'Pro $10 to Max $100 · Built-in Claude Code & Codex agents + login-free CLI BYOK', mark: 'GH', color: '#1F2937' },
-    { href: '/en/agents/cline', kind: 'Full-Stack OSS', title: 'Cline v4', description: 'IDE, CLI, Desktop, Cloud (10 parallel PRs), Kanban & optional $9.99 ClinePass', mark: 'CL', color: '#F59E0B' },
-    { href: '/en/agents/kilo-code', kind: 'Roo Code Successor', title: 'Kilo Code', description: 'Rebuilt on OpenCode MIT with direct ~/.roo/ migration & zero-markup BYOK', mark: 'KC', color: '#7C3AED' },
-  ],
-  sections: [
-    {
-      title: 'How to pick your agent stack',
-      cards: [
-        { icon: '⌨️', title: 'Terminal & multi-agent', description: 'Claude Code, OpenCode 2.0, Codex CLI and Antigravity CLI (agy).' },
-        { icon: '🪟', title: 'All-in-one IDE', description: 'Google Antigravity ($19.99 Gemini 4 + Claude 5.5) or GitHub Copilot Pro+ ($39).' },
-        { icon: '🔓', title: 'Zero-markup BYOK', description: 'OpenCode 2.0, Cline v4 and Kilo Code connect to Z.ai GLM, MiniMax, Kimi or OpenCode Go with zero markup.' },
-      ],
-    },
-  ],
-  faqs: [
-    { question: 'Why is Cursor no longer the default BYOK IDE?', answer: 'Under Cursor’s Oct 12 X Subscription, Plus ($8) blocks BYOK and third-party models bill API rates from prompt #1; Premium ($30+) is required for BYOK. OpenCode, Cline and Kilo Code offer zero-markup BYOK for free.' },
-  ],
-  related: [
-    { kind: 'Ranking', title: 'AI Coding Plan Leaderboard', description: 'Rank global plans by entry price & limits.', href: '/en/leaderboard' },
-    { kind: 'Deals', title: 'Verified Dec 2026 Deals', description: 'Save on Z.ai GLM, OpenCode Go, Kimi & more.', href: '/en/deals' },
-    { kind: 'Hub', title: 'Frontier Coding Models (EN)', description: 'Compare the 8 Q4 2026 flagships.', href: '/en/models' },
   ],
 })

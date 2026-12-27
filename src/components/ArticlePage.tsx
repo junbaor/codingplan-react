@@ -1,9 +1,10 @@
 /**
- * [INPUT]: 依赖 ContentPageData 领域类型、SiteChrome、FaqList 与 content-links 相关链接渲染
- * [OUTPUT]: 对外提供 ArticlePage 内容页模板（教程/对比/问题/优惠/变更记录共用）
+ * [INPUT]: 依赖 ContentPageData 领域类型、ReactNode、SiteChrome 与 FaqList
+ * [OUTPUT]: 对外提供支持 Agent 主内容插槽的 ArticlePage 内容页模板（教程/对比/问题/优惠/变更记录共用）
  * [POS]: components 的内容矩阵编排器，与 PlanPage 平行，渲染面包屑、hero、多态内容块、FAQ 与相关链接
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
+import type { ReactNode } from 'react'
 import { ArrowUpRight, Check, CircleAlert, Code2 } from 'lucide-react'
 import type { Accent, ContentBlock, ContentPageData } from '../types'
 import { FaqList } from './FaqList'
@@ -13,7 +14,7 @@ const accentClass: Record<Accent, string> = {
   cyan: 'accent-cyan', green: 'accent-green', orange: 'accent-orange', purple: 'accent-purple', blue: 'accent-blue', red: 'accent-red', slate: 'accent-slate',
 }
 
-export function ArticlePage({ page }: { page: ContentPageData }) {
+export function ArticlePage({ page, children }: { page: ContentPageData; children?: ReactNode }) {
   const isEn = page.seo.locale === 'en'
   const title = `${page.hero.title}${page.hero.highlight ? ` ${page.hero.highlight}` : ''}`
   const segments = new URL(page.seo.canonical).pathname.split('/').filter(Boolean)
@@ -40,6 +41,7 @@ export function ArticlePage({ page }: { page: ContentPageData }) {
             <li aria-current="page" className="py-2 text-ink-soft">{title}</li>
           </ol>
         </nav>
+        {children ?? <>
         <section className="relative overflow-hidden pb-14 pt-4 sm:pb-20 sm:pt-6">
           <div className="soft-grid absolute inset-0 -z-10 opacity-30" aria-hidden="true" />
           <div className="page-shell text-center">
@@ -110,6 +112,7 @@ export function ArticlePage({ page }: { page: ContentPageData }) {
           </section>
         )}
 
+        </>}
         <section id="faq" className="scroll-mt-20 py-16 sm:py-24">
           <div className="page-shell">
             <SectionHeading title={isEn ? 'Frequently Asked Questions' : '常见问题'} />
@@ -154,7 +157,7 @@ export function ArticlePage({ page }: { page: ContentPageData }) {
 const zhHubLabels: Record<string, string> = {
   blogs: '博客',
   plans: '全部套餐',
-  agents: '智能体',
+  agents: 'Agent 对比',
   models: '模型',
   deals: '优惠与邀请码',
   changelog: '变更记录',

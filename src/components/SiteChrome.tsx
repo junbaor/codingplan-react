@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 ThemeToggle、lucide-react、site-version 与页面语言/导航/alternates 配置
+ * [INPUT]: 依赖 AgentLanguageLink、ThemeToggle、lucide-react、site-version 与页面语言/导航/alternates 配置
  * [OUTPUT]: 对外提供 SiteHeader、SiteFooter、defaultHeaderLinks 与 alternateLanguageOf 双语切换解析器
  * [POS]: components 的全站导航层，被首页、套餐详情页与内容矩阵页复用
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -7,6 +7,7 @@
 import { ArrowUpRight, Languages } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { DATA_UPDATED_AT } from '../data/site-version'
+import { AgentLanguageLink } from './AgentLanguageLink'
 import { ThemeToggle } from './ThemeToggle'
 
 interface HeaderProps {
@@ -28,7 +29,7 @@ export function alternateLanguageOf(
   return { label: locale === 'en' ? '中文' : 'EN', href }
 }
 
-/** 全站统一主导航：中英文各四项集合入口对称覆盖 */
+/** 全站统一主导航：桌面四项入口，移动端保留 Agent 专区入口 */
 export function defaultHeaderLinks(locale: 'zh-CN' | 'en'): Array<{ label: string; href: string }> {
   return locale === 'en'
     ? [
@@ -38,7 +39,7 @@ export function defaultHeaderLinks(locale: 'zh-CN' | 'en'): Array<{ label: strin
         { label: 'Deals', href: '/en/deals' },
       ]
     : [
-        { label: '工具', href: '/agents' },
+        { label: 'Agent', href: '/agents' },
         { label: '模型', href: '/models' },
         { label: '博客', href: '/blogs' },
         { label: '优惠', href: '/deals' },
@@ -46,18 +47,19 @@ export function defaultHeaderLinks(locale: 'zh-CN' | 'en'): Array<{ label: strin
 }
 
 export function SiteHeader({ locale, links = [], language }: HeaderProps) {
+  const Switch = language?.href.includes('/agents/') ? AgentLanguageLink : 'a'
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-page/85 backdrop-blur-xl">
-      <div className="page-shell flex h-16 items-center justify-between gap-4">
+      <div className="page-shell flex h-16 items-center justify-between gap-1 sm:gap-4">
         <a href={locale === 'en' ? '/en' : '/'} className="focus-ring font-mono text-base font-bold tracking-tight text-brand-cyan">CodingPlan</a>
-        <div className="flex items-center gap-2 sm:gap-4">
-          <nav className="hidden items-center gap-6 md:flex" aria-label={locale === 'en' ? 'Primary navigation' : '主导航'}>
-            {links.map((link) => <a key={link.href} className="focus-ring text-sm text-ink-soft transition hover:text-ink" href={link.href}>{link.label}</a>)}
+        <div className="flex items-center gap-1 sm:gap-4">
+          <nav className="flex items-center gap-6" aria-label={locale === 'en' ? 'Primary navigation' : '主导航'}>
+            {links.map((link) => <a key={link.href} className={`focus-ring min-h-11 items-center whitespace-nowrap text-sm text-ink-soft transition hover:text-ink ${link.href.endsWith('/agents') ? 'inline-flex' : 'hidden md:inline-flex'}`} href={link.href}>{link.label}</a>)}
           </nav>
           {language && (
-            <a className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm text-ink-soft transition hover:bg-surface hover:text-ink" href={language.href}>
-              <Languages size={17} aria-hidden="true" /><span>{language.label}</span>
-            </a>
+            <Switch className="focus-ring inline-flex min-h-11 items-center gap-1 rounded-xl px-2 sm:px-3 text-sm text-ink-soft transition hover:bg-surface hover:text-ink" href={language.href}>
+              <Languages className="hidden sm:inline" size={17} aria-hidden="true" /><span>{language.label}</span>
+            </Switch>
           )}
           <ThemeToggle locale={locale} />
         </div>
