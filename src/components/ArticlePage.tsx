@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 ContentPageData 领域类型、ReactNode、SiteChrome 与 FaqList
- * [OUTPUT]: 对外提供支持 Agent 主内容插槽和正文内 FAQ 的 ArticlePage 内容页模板
+ * [OUTPUT]: 提供支持页头标识、Agent 主内容插槽及正文内 FAQ 的 ArticlePage 内容页模板
  * [POS]: components 的内容矩阵编排器，与 PlanPage 平行，渲染面包屑、hero、多态内容块、FAQ 与相关链接
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -14,7 +14,14 @@ const accentClass: Record<Accent, string> = {
   cyan: 'accent-cyan', green: 'accent-green', orange: 'accent-orange', purple: 'accent-purple', blue: 'accent-blue', red: 'accent-red', slate: 'accent-slate',
 }
 
-export function ArticlePage({ page, children, inlineFaq = false }: { page: ContentPageData; children?: ReactNode; inlineFaq?: boolean }) {
+interface ArticlePageProps {
+  page: ContentPageData
+  children?: ReactNode
+  inlineFaq?: boolean
+  pageIdentity?: ReactNode
+}
+
+export function ArticlePage({ page, children, inlineFaq = false, pageIdentity }: ArticlePageProps) {
   const isEn = page.seo.locale === 'en'
   const title = `${page.hero.title}${page.hero.highlight ? ` ${page.hero.highlight}` : ''}`
   const segments = new URL(page.seo.canonical).pathname.split('/').filter(Boolean)
@@ -26,7 +33,7 @@ export function ArticlePage({ page, children, inlineFaq = false }: { page: Conte
 
   return (
     <div className={accentClass[page.accent]}>
-      <SiteHeader locale={page.seo.locale} links={defaultHeaderLinks(page.seo.locale)} language={alternateLanguageOf(page.seo.locale, page.seo.alternates)} />
+      <SiteHeader locale={page.seo.locale} links={defaultHeaderLinks(page.seo.locale)} language={alternateLanguageOf(page.seo.locale, page.seo.alternates)} pageIdentity={pageIdentity} />
       <main>
         <nav aria-label={isEn ? 'Breadcrumb' : '面包屑'} className="page-shell pt-24 sm:pt-28">
           <ol className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">

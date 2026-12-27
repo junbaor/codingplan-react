@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: 依赖 agent-evidence、四组 AgentReview、站点域名、Next.js 内置 HTML 解析器和 .next 静态构建产物
- * [OUTPUT]: 逐项检查 Agent 官方依据、可见引用、评测资料、双语目录与详情 HTML、章节导航范围、结构化数据、sitemap 和历史重定向
+ * [OUTPUT]: 检查 Agent 官方依据、可见引用、双语目录与详情页头标识、章节导航范围、结构化数据、sitemap 和历史重定向
  * [POS]: scripts 的 Agent 专区构建后门禁，补充 check-content.ts 的全站检查
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -271,7 +271,13 @@ function checkPages(base, slugs, lang) {
     for (const node of main.querySelectorAll('script,style,template,noscript,[hidden]')) node.remove()
     assert.equal(main.querySelectorAll('h1').length, 1, `${path} 必须有一个一级标题`)
     if (!slug) checkHub(main, schemas, base, slugs)
-    else if (bySlug.has(slug)) checkReview(main, schemas, path, bySlug.get(slug), lang)
+    else if (bySlug.has(slug)) {
+      const review = bySlug.get(slug)
+      const names = root.querySelectorAll('header a[href="#overview"] [data-agent-name]')
+      assert.deepEqual(names.map(node => node.text.trim()), [review.name], path + ' 页头必须显示当前 Agent 全名')
+      assert(main.querySelector('#overview'), path + ' 页头缺少评测概览跳转目标')
+      checkReview(main, schemas, path, review, lang)
+    }
   }
   unique(titles, `${base} 页面标题`)
 }

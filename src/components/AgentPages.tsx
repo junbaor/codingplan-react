@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 agent-catalog、agent-compare、agent-pages、hubs、ArticlePage、AgentDirectory、AgentMark、SourceLinks 与 FaqList
- * [OUTPUT]: AgentHub 与 AgentArticle 静态页面主体，评测目录覆盖含 FAQ 的完整正文和逐项出处
+ * [OUTPUT]: AgentHub 与 AgentArticle 静态页面主体，固定页头标识当前产品，章节导航覆盖正文与 FAQ
  * [POS]: components 的中英文 Agent 页面编排层，列表仅向交互组件提供本地化摘要
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -145,7 +145,17 @@ function Review({ agent: a, page }: { agent: AgentReview; page: ContentPageData 
 }
 
 export function AgentArticle({ page }: { page: ContentPageData }) {
-  const agent=reviewBySlug.get(page.slug)
+  const agent = reviewBySlug.get(page.slug)
   if (!agent) return <ArticlePage page={page} />
-  return <ArticlePage page={page} inlineFaq><Review agent={agent} page={page}/></ArticlePage>
+  const identity = (
+    <a href="#overview" className="ag-current focus-ring" title={page.seo.locale === 'en' ? 'Back to overview' : '返回评测概览'}>
+      <AgentMark slug={agent.slug} />
+      <span data-agent-name="">{agent.name}</span>
+    </a>
+  )
+  return (
+    <ArticlePage page={page} inlineFaq pageIdentity={identity}>
+      <Review agent={agent} page={page} />
+    </ArticlePage>
+  )
 }

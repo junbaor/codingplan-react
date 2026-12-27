@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 AgentLanguageLink、ThemeToggle、lucide-react、site-version 与页面语言/导航/alternates 配置
- * [OUTPUT]: 对外提供 SiteHeader、SiteFooter、defaultHeaderLinks 与 alternateLanguageOf 双语切换解析器
+ * [OUTPUT]: 提供带可选页面标识的 SiteHeader、SiteFooter、defaultHeaderLinks 与 alternateLanguageOf
  * [POS]: components 的全站导航层，被首页、套餐详情页与内容矩阵页复用
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -12,6 +12,7 @@ import { ThemeToggle } from './ThemeToggle'
 
 interface HeaderProps {
   locale: 'zh-CN' | 'en'
+  pageIdentity?: ReactNode
   links?: Array<{ label: string; href: string }>
   language?: { label: string; href: string }
 }
@@ -46,13 +47,16 @@ export function defaultHeaderLinks(locale: 'zh-CN' | 'en'): Array<{ label: strin
       ]
 }
 
-export function SiteHeader({ locale, links = [], language }: HeaderProps) {
+export function SiteHeader({ locale, links = [], language, pageIdentity }: HeaderProps) {
   const Switch = language?.href.includes('/agents/') ? AgentLanguageLink : 'a'
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-page/85 backdrop-blur-xl">
       <div className="page-shell flex h-16 items-center justify-between gap-1 sm:gap-4">
-        <a href={locale === 'en' ? '/en' : '/'} className="focus-ring font-mono text-base font-bold tracking-tight text-brand-cyan">CodingPlan</a>
-        <div className="flex items-center gap-1 sm:gap-4">
+        <div className="flex min-w-0 flex-col items-start sm:flex-row sm:items-center sm:gap-4">
+          <a href={locale === 'en' ? '/en' : '/'} className={`focus-ring font-mono font-bold tracking-tight text-brand-cyan ${pageIdentity ? 'text-xs leading-6 sm:text-base' : 'text-base'}`}>CodingPlan</a>
+          {pageIdentity}
+        </div>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-4">
           <nav className="flex items-center gap-6" aria-label={locale === 'en' ? 'Primary navigation' : '主导航'}>
             {links.map((link) => <a key={link.href} className={`focus-ring min-h-11 items-center whitespace-nowrap text-sm text-ink-soft transition hover:text-ink ${link.href.endsWith('/agents') ? 'inline-flex' : 'hidden md:inline-flex'}`} href={link.href}>{link.label}</a>)}
           </nav>
