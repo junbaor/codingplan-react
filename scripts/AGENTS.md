@@ -3,7 +3,7 @@
 
 ## 成员清单
 agent-evidence.mjs: 核查产品维护方、官方仓库路径、逐字段出处及版本能力引用完整性
-check-agents.mjs: 核对 37 项覆盖、双语正文与逐项引用、FAQ 结构化来源、版本锚点、列表与重定向
+check-agents.mjs: 核对 37 项覆盖、双语正文与逐项引用、FAQ 结构化来源、悬浮目录章节范围、版本锚点、列表与重定向
 sync-agent-og.mjs: 按评测数据同步 Agent 双语分享图规格
 check-content.ts: 全站内容与架构自动化硬门禁，校验推广参数、中英过期促销、文件行数、GEB L2/L3 同构、OG 图实存、站内 URL 断链、英文客服邮箱免边缘重写、hreflang 去重/双向对称/HTML-sitemap 一致、sitemap 同源与反抄袭注入
 check-content.test.mjs: Node 内置测试运行器，验证 SEO 门禁及语言映射序列化回归

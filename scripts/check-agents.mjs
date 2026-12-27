@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: 依赖 agent-evidence、四组 AgentReview、站点域名、Next.js 内置 HTML 解析器和 .next 静态构建产物
- * [OUTPUT]: 逐项检查 Agent 官方依据、可见引用、评测资料、双语目录与详情 HTML、结构化数据、sitemap 和历史重定向
+ * [OUTPUT]: 逐项检查 Agent 官方依据、可见引用、评测资料、双语目录与详情 HTML、章节导航范围、结构化数据、sitemap 和历史重定向
  * [POS]: scripts 的 Agent 专区构建后门禁，补充 check-content.ts 的全站检查
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -201,6 +201,14 @@ function checkReview(main, schemas, path, review, lang) {
   for (const key of ['summary', 'pricing', 'models', 'caveat']) requireText(review[key], key)
   requireText(review.alternative.why, '替代建议')
   const ids = main.querySelectorAll('[id]').map(node => node.getAttribute('id'))
+  // A sticky navigation cannot follow links outside its containing block.
+  const reader = main.querySelector('.ag-reader')
+  assert(reader, path + ' 缺少正文阅读区')
+  const toc = reader.querySelectorAll('nav a[href]').map(a => a.getAttribute('href'))
+  const chapters = reader.querySelectorAll('.ag-body > section[id]').map(section => '#' + section.getAttribute('id'))
+  assert(toc.includes('#use-cases') && toc.includes('#faq'), path + ' 评测目录遗漏使用场景或常见问题')
+  assert.deepEqual(toc, chapters, path + ' 章节必须与悬浮目录同处阅读区且顺序一致')
+  for (const link of toc) assert.equal(ids.filter(id => id === link.slice(1)).length, 1, path + ' 重复章节 ' + link)
   for (const edition of review.editions) {
     assert.equal(ids.filter(id => id === edition.id).length, 1, `${path}#${edition.id} 版本锚点缺失或重复`)
     citations(main.querySelector('[id="' + edition.id + '"]'), edition.refs, edition.id)

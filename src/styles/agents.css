@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 global.css 的站点语义色、字体和主题
- * [OUTPUT]: Agent 目录、对比表、评测正文与逐项引用的响应式样式
+ * [INPUT]: 依赖 global.css 的站点语义色、字体、主题与英文布局的 en-plan-notice
+ * [OUTPUT]: Agent 目录、对比表、含悬浮章节导航的评测正文与逐项引用的响应式样式
  * [POS]: styles 的 Agent 专区样式，仅随评测组件引入
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -132,12 +132,27 @@
 .ag-maker span { color:var(--site-ink-muted); margin:0 .3rem }
 .ag-summary { font-size:1.1rem; color:var(--ag-axis); max-width:76ch; line-height:1.9; margin:1.45rem 0 }
 .ag-checked { margin-inline-start:.6rem; gap:.35rem }
-.ag-reader { display:grid; grid-template-columns:minmax(150px, .85fr) minmax(0, 3.45fr); gap:clamp(1.5rem,5vw,5rem); max-width:1100px; padding-top:2.25rem }
-.ag-reader nav { position:sticky; top:96px; align-self:start; display:grid; gap:2px; border-left:1px solid var(--site-border) }
+/* Unlike overflow-x:hidden, clip leaves the viewport as the sticky scroll container. */
+body:has(.ag-article) { overflow-x:clip }
+body:has(.ag-article) > .en-plan-notice { position:relative }
+.ag-reader {
+  --toc-top:6rem;
+  --toc-space:calc(100dvh - var(--toc-top) - 1rem);
+  display:grid; grid-template-columns:minmax(150px, .85fr) minmax(0, 3.45fr);
+  gap:clamp(1.5rem,5vw,5rem); max-width:1100px; padding-top:2.25rem;
+}
+.ag-reader nav {
+  position:sticky; top:var(--toc-top); align-self:start; z-index:10;
+  max-height:var(--toc-space); overflow-y:auto; scrollbar-width:thin;
+  display:grid; gap:2px; border-left:1px solid var(--site-border);
+}
 .ag-reader nav a { color:var(--site-ink-soft); padding:.6rem 1rem; margin-left:-1px; border-left:2px solid transparent; font-weight:500 }
 .ag-reader nav a:hover,.ag-reader nav a:focus-visible { color:var(--ag-link); border-color:var(--site-cyan) }
 .ag-body { min-width:0 }
-.ag-body :is(section,li,.ag-version,[data-feature]),.ag-hero,main #faq { scroll-margin-top:88px }
+.ag-hero { scroll-margin-top:5.5rem }
+.ag-body :is(section,li,.ag-version,[data-feature]) { scroll-margin-top:var(--toc-top) }
+/* Leave room for the navigation when jumping to a short, collapsed FAQ. */
+.ag-body #faq { min-height:min(24rem,var(--toc-space)) }
 .ag-body section+section { margin-top:3rem; border-top:1px solid var(--site-border); padding-top:2.2rem }
 .ag-body h2 { font-size:1.55rem; font-weight:800; margin-bottom:1.1rem; line-height:1.35; letter-spacing:-.025em }
 .ag-body h3 { font-size:1.07rem; font-weight:700; line-height:1.6 }
@@ -167,9 +182,13 @@
   .ag-product { grid-template-columns:minmax(210px,1.2fr) minmax(0,1.25fr) 1fr .8fr 16px; gap:.85rem }
   .ag-intro { flex-direction:column; align-items:stretch; padding:1rem 0 }
   .ag-search { width:100% }
-  .ag-reader { display:block; padding-top:1rem }
-  .ag-reader nav { display:flex; flex-wrap:wrap; position:static; border:0; margin-bottom:1.5rem }
-  .ag-reader nav a { padding:.45rem .75rem .45rem 0 }
+  .ag-reader { --toc-top:8rem; display:block; padding-top:1rem }
+  .ag-reader nav {
+    display:flex; top:4rem; max-height:none; overflow:auto hidden;
+    background:var(--site-page); border:0; border-bottom:1px solid var(--site-border); margin-bottom:1.5rem;
+  }
+  .ag-reader nav a { flex:none; padding:.65rem .7rem; margin:0; border:0; min-height:44px }
+  .ag-body #faq { min-height:0 }
   .ag-count-4 .ag-pinned .ag-mark { display:none }
 }
 @media(max-width:740px) {

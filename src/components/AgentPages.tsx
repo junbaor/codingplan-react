@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 agent-catalog、agent-compare、agent-pages、hubs、ArticlePage、AgentDirectory、AgentMark 与 SourceLinks
- * [OUTPUT]: AgentHub 与 AgentArticle 静态页面主体，按声明、功能和版本展示独立的一手资料链接
+ * [INPUT]: 依赖 agent-catalog、agent-compare、agent-pages、hubs、ArticlePage、AgentDirectory、AgentMark、SourceLinks 与 FaqList
+ * [OUTPUT]: AgentHub 与 AgentArticle 静态页面主体，评测目录覆盖含 FAQ 的完整正文和逐项出处
  * [POS]: components 的中英文 Agent 页面编排层，列表仅向交互组件提供本地化摘要
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -15,6 +15,7 @@ import { editionPlans, featureNames, groups, plans, sections, support, surfaces,
 import { ArticlePage } from './ArticlePage'
 import { AgentDirectory } from './AgentDirectory'
 import { AgentMark } from './AgentMark'
+import { FaqList } from './FaqList'
 
 export function AgentHub({ page }: { page: ContentPageData }) {
   const i = page.seo.locale === 'en' ? 1 : 0
@@ -48,7 +49,8 @@ function References({ ids, agent }: { ids: number[]; agent: AgentReview }) {
   return <SourceLinks sources={sourceLinks(agent, ids)} />
 }
 
-function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
+function Review({ agent: a, page }: { agent: AgentReview; page: ContentPageData }) {
+  const i = page.seo.locale === 'en' ? 1 : 0
   const base = i ? '/en/agents' : '/agents'
   const alternative = reviewBySlug.get(a.alternative.slug)!
   const jump = [
@@ -133,6 +135,10 @@ function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
             </a>
           </li>)}</ol>
         </section>
+        <section id="faq">
+          <h2>{i ? 'Frequently Asked Questions' : '常见问题'}</h2>
+          <FaqList faqs={page.faqs} />
+        </section>
       </div>
     </div>
   </article>
@@ -140,5 +146,6 @@ function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
 
 export function AgentArticle({ page }: { page: ContentPageData }) {
   const agent=reviewBySlug.get(page.slug)
-  return <ArticlePage page={page}>{agent ? <Review agent={agent} i={page.seo.locale==='en'?1:0}/> : undefined}</ArticlePage>
+  if (!agent) return <ArticlePage page={page} />
+  return <ArticlePage page={page} inlineFaq><Review agent={agent} page={page}/></ArticlePage>
 }
