@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 agent-catalog、agent-compare、hubs、ArticlePage、AgentDirectory 与 AgentMark
- * [OUTPUT]: AgentHub 和 AgentArticle 两个静态页面主体，含可定位版本和证据
+ * [INPUT]: 依赖 agent-catalog、agent-compare、agent-pages、hubs、ArticlePage、AgentDirectory、AgentMark 与 SourceLinks
+ * [OUTPUT]: AgentHub 与 AgentArticle 静态页面主体，按声明、功能和版本展示独立的一手资料链接
  * [POS]: components 的中英文 Agent 页面编排层，列表仅向交互组件提供本地化摘要
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -9,7 +9,9 @@ import type { ContentPageData } from '../types'
 import type { AgentReview, Feature } from '../data/agent-schema'
 import { extraGuides, reviewBySlug, reviews } from '../data/agent-catalog'
 import { agentOffers } from '../data/hubs'
-import { featureNames, groups, plans, sections, support, surfaces, toCard } from '../data/agent-compare'
+import { sourceLinks } from '../data/agent-pages'
+import { SourceLinks } from './SourceLinks'
+import { editionPlans, featureNames, groups, plans, sections, support, surfaces, toCard } from '../data/agent-compare'
 import { ArticlePage } from './ArticlePage'
 import { AgentDirectory } from './AgentDirectory'
 import { AgentMark } from './AgentMark'
@@ -28,7 +30,12 @@ export function AgentHub({ page }: { page: ContentPageData }) {
       </div>
       {!i && <details>
         <summary>更多工具速查</summary>
-        <p>Devin Desktop（原 Windsurf）提供桌面开发环境，Factory Droid 和 Command Code 面向终端工作流。需要通过消息渠道与助手沟通时，可进一步了解 Hermes Agent。</p>
+        <p>
+          <a className="ag-link" href="https://docs.devin.ai/desktop/changelog">Devin Desktop（原 Windsurf）</a>提供桌面开发环境。
+          <a className="ag-link" href="https://docs.factory.ai/cli/getting-started/quickstart">Factory Droid</a> 和
+          <a className="ag-link" href="https://commandcode.ai/docs/quickstart">Command Code</a> 提供终端工具。需要通过消息渠道与助手沟通时，可查看
+          <a className="ag-link" href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> 的接入说明。
+        </p>
       </details>}
       {!i && <div className="ag-row ag-hint">推广链接
         {Object.entries(agentOffers).map(([slug,url])=><a className="ag-link" key={slug} href={url} rel="sponsored noopener noreferrer" target="_blank">{reviewBySlug.get(slug)?.name ?? 'TRAE'} <ArrowUpRight size={13}/></a>)}
@@ -38,9 +45,7 @@ export function AgentHub({ page }: { page: ContentPageData }) {
 }
 
 function References({ ids, agent }: { ids: number[]; agent: AgentReview }) {
-  return <span className="ag-refs">{ids.map(n =>
-    <a key={n} href={'#source-'+n} aria-label={agent.sources[n-1][0]}>[{n}]</a>
-  )}</span>
+  return <SourceLinks sources={sourceLinks(agent, ids)} />
 }
 
 function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
@@ -54,12 +59,12 @@ function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
   const aliases = a.aliases.filter(name=>name.toLowerCase()!==a.name.toLowerCase()).slice(0,3)
   const capability = (key: Feature) => a.editions.some(e=> e.features[key] !== undefined)
   return <article className="ag-article page-shell">
-    <header className="ag-hero">
+    <header className="ag-hero" id="overview">
       <div className="ag-identity"><AgentMark slug={a.slug}/><div>
         <div className="ag-maker">{a.maker} <span> / </span> {a.groups.map(g=>groups[g][i]).join(' · ')}</div>
         <h1>{a.name}{i ? ' review' : ' 评测'}</h1>
       </div></div>
-      <p className="ag-summary">{a.summary[i]}</p>
+      <p className="ag-summary" data-evidence="overview">{a.summary[i]} <References ids={a.evidence.overview} agent={a}/></p>
       <div className="ag-row">
         <a className="ag-btn ag-action" href={base+'#compare='+a.slug+','+alternative.slug}><Columns3 size={17}/>{i?'Compare with ':'对比 '}{alternative.name}</a>
         <a className="ag-btn" href={a.sources[0][1]} rel="noopener noreferrer" target="_blank">{i?'Official resource':'官方资料'}<ArrowUpRight size={16}/></a>
@@ -72,16 +77,16 @@ function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
         <section id="versions">
           <h2>{i?'Which version fits?':'版本与使用条件'}</h2>
           {aliases.length>0 && <p className="ag-hint">{i ? 'Related names and commands · ' : '相关名称与命令 · '}{aliases.join(' / ')}</p>}
-          <div className="ag-limit"><Info size={18}/><p>{a.caveat[i]}</p></div>
+          <div className="ag-limit" data-evidence="caveat"><Info size={18}/><p>{a.caveat[i]} <References ids={a.evidence.caveat} agent={a}/></p></div>
           {a.editions.map(e=><div key={e.id} id={e.id} className="ag-version" data-edition="">
             <h3>{e.label[i]} <References ids={e.refs} agent={a}/></h3>
-            <small>{[e.region && (e.region==='cn'?(i?'China':'国内版'):(i?'International':'国际版')), e.tier?.[i],e.surfaces.map(s=>surfaces[s][i]).join(' / '),e.plan && plans[e.plan]].filter(Boolean).join(' · ')}</small>
+            <small>{[e.region && (e.region==='cn'?(i?'China':'国内版'):(i?'International':'国际版')), e.tier?.[i],e.surfaces.map(s=>surfaces[s][i]).join(' / '), ...editionPlans(e).map(key=>plans[key])].filter(Boolean).join(' · ')}</small>
             <p>{e.note[i]}</p>
           </div>)}
         </section>
         <section id="capabilities">
           <h2>{i?'Feature coverage':'功能清单'}</h2>
-          <p className="ag-hint">{i?'Each label applies only to the linked edition. Features without evidence remain unverified.':'每项结论仅适用于标出的版本。点击版本可查看限制和依据，未列出的能力待核实。'}</p>
+          <p className="ag-hint">{i?'Select a version to see its limits or a number to open the original source. Unlisted features remain unverified.':'点击版本查看适用条件，点击编号直达官方原文。未列出的能力待核实。'}</p>
           {sections.filter(s=>s.keys.some(capability)).map(s=><div className="ag-abilities" key={s.title[0]}>
             <h3>{s.title[i]}</h3>
             <dl>{s.keys.filter(capability).map(k=><div key={k}>
@@ -89,9 +94,14 @@ function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
               <dd>{a.editions.map(e=>{
                 const status=e.features[k]
                 if (!status) return null
-                return <a key={e.id} href={'#'+e.id}>
-                  <b data-status={status}>{status==='yes' && <Check size={13}/>}{support[status][i]}</b>{e.label[i]}
-                </a>
+                const refs = e.featureRefs[k]
+                if (!refs?.length) throw new Error(a.slug + '#' + e.id + ' 缺少功能依据 ' + k)
+                return <span key={e.id} id={'feature-'+e.id+'-'+k} data-feature={e.id + '.' + k}>
+                  <a href={'#'+e.id}>
+                    <b data-status={status}>{status==='yes' && <Check size={13}/>}{support[status][i]}</b>{e.label[i]}
+                  </a>{' '}
+                  <References ids={refs} agent={a}/>
+                </span>
               })}</dd>
             </div>)}</dl>
           </div>)}
@@ -104,19 +114,19 @@ function Review({ agent: a, i }: { agent: AgentReview; i: 0 | 1 }) {
         </section>
         <section id="costs">
           <h2>{i?'Model access and costs':'模型接入与费用'}</h2>
-          <h3>{a.cost[i]}</h3><p>{a.pricing[i]}</p>
-          <h3>{i?'Choosing a provider':'如何选择模型和服务商'}</h3><p>{a.models[i]}</p>
+          <h3>{a.cost[i]}</h3><p data-evidence="pricing">{a.pricing[i]} <References ids={a.evidence.pricing} agent={a}/></p>
+          <h3>{i?'Choosing a provider':'如何选择模型和服务商'}</h3><p data-evidence="models">{a.models[i]} <References ids={a.evidence.models} agent={a}/></p>
           <a className="ag-link" href="#sources">{i?'Check the documentation':'查阅原始资料'}</a>
         </section>
         <section id="alternatives">
           <h2>{i?'When to choose ':'何时考虑 '}{alternative.name}{i?'':'？'}</h2>
-          <p>{a.alternative.why[i]}</p>
+          <p data-evidence="alternative">{a.alternative.why[i]} <References ids={a.evidence.alternative} agent={a}/></p>
           <div className="ag-row"><a className="ag-btn" href={base+'#compare='+a.slug+','+alternative.slug}><Columns3 size={16}/>{a.name} vs {alternative.name}</a>
           <a className="ag-link" href={base}>{i?'All agents':'查看全部 Agent'}</a></div>
         </section>
         <section id="sources">
           <h2>{i?'Sources and method':'资料来源与评测方法'}</h2>
-          <p className="ag-hint">{i?'Checked on '+a.date+' against publisher documentation and project repositories. Workflows illustrate documented features. No hands-on benchmark was performed.':'核验日期为 '+a.date+'。本页按官方文档和维护方资料分析功能与限制，场景用于说明用法，尚未进行上机实测。'}</p>
+          <p className="ag-hint">{i?'Checked on '+a.date+' against official documentation and project repositories. Use cases and recommendations are editorial judgments based on those sources. We have not tested this product hands-on.':'核验于 '+a.date+'。功能和限制来自官方资料。使用场景与选型建议是基于这些资料的编辑判断，尚未上机实测。'}</p>
           <ol>{a.sources.map(([name,url],j)=><li key={url} id={'source-'+(j+1)}>
             <a href={url} rel="noopener noreferrer" target="_blank">
               <span>{j+1}.</span><strong>{name}</strong><small>{new URL(url).hostname}</small><ArrowUpRight size={15}/>

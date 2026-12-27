@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 无运行时依赖，承载原站内容抽取后的领域约束
- * [OUTPUT]: 对外提供首页、平台详情、内容页（教程/对比/问题/优惠/变更）、内容顺序、标题层级、套餐、FAQ 与 SEO 类型
+ * [OUTPUT]: 对外提供首页、平台详情、内容页、内容顺序、标题层级、套餐、带来源 FAQ 与 SEO 类型
  * [POS]: src 的领域模型，被 data、components 和 app 共同依赖
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -20,9 +20,16 @@ export interface SeoData {
   jsonLd: Record<string, unknown>[]
 }
 
+export interface SourceLink {
+  index: number
+  label: string
+  url: string
+}
+
 export interface FaqItem {
   question: string
   answer: string
+  sources?: SourceLink[]
 }
 
 export interface StatItem {

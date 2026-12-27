@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 无运行时依赖，双语内容按中文、英文排列
- * [OUTPUT]: AgentReview、Edition、Feature 等评测事实与来源类型
+ * [OUTPUT]: AgentReview、Edition、Feature 及每个声明的官方依据编号
  * [POS]: data 的 Agent 内容契约，分别约束版本事实和本地化文案
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -19,10 +19,13 @@ export interface Edition {
   label: Pair
   surfaces: Surface[]
   region?: 'cn' | 'global'
-  plan?: string
+  plan?: string | string[]
+  aliases?: string[]
   condition?: string
   tier?: Pair
   features: Partial<Record<Feature, Support>>
+  // Each published capability has its own evidence. check-agents validates key parity.
+  featureRefs: Partial<Record<Feature, number[]>>
   note: Pair
   refs: number[] // 1-based source indices, scoped to this edition
 }
@@ -39,9 +42,10 @@ export interface AgentReview {
   pricing: Pair
   models: Pair
   caveat: Pair
+  evidence: Record<'overview' | 'pricing' | 'models' | 'caveat' | 'alternative', number[]>
   editions: Edition[]
   tasks: { title: Pair; body: Pair; refs: number[] }[]
-  faqs: { q: Pair; a: Pair }[]
+  faqs: { q: Pair; a: Pair; refs: number[] }[]
   alternative: { slug: string; why: Pair }
   sources: [label: string, url: string][]
   plan?: string // verified plan slug in the Chinese catalog

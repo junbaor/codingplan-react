@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 types 的 FAQ、平台和详情页领域类型，依赖 site-version 的 DATA_UPDATED_AT/siteUrl
+ * [INPUT]: 依赖 types 的含可选出处 FAQ、平台和详情页类型，依赖 site-version 的 DATA_UPDATED_AT/siteUrl
  * [OUTPUT]: 对外提供首页与详情页 JSON-LD 构造函数，以及 WebSite/Organization 站点级与 Article 文章级 schema
  * [POS]: data 的 SEO 适配层，让可见内容与结构化数据使用同一数据源，日期信号统一取自 site-version
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -69,6 +69,7 @@ export function buildFaqJsonLd(faqs: FaqItem[]) {
       name: faq.question,
       acceptedAnswer: {
         '@type': 'Answer',
+        ...(faq.sources?.length ? { citation: faq.sources.map(source => source.url) } : {}),
         text: faq.answer.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '$1（$2）'),
       },
     })),

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 global.css 的站点语义色、字体和主题
- * [OUTPUT]: Agent 目录、对比表、阅读页的响应式样式
+ * [OUTPUT]: Agent 目录、对比表、评测正文与逐项引用的响应式样式
  * [POS]: styles 的 Agent 专区样式，仅随评测组件引入
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -78,6 +78,7 @@
 .ag-product:not(.ag-head):hover { background:color-mix(in srgb,var(--site-surface-hover) 55%,var(--site-surface)) }
 .ag-product[data-selected=true] { background:var(--ag-tint); box-shadow:inset 3px 0 var(--site-cyan) }
 .ag-use,.ag-access { color:var(--ag-axis) }
+.ag-use a:hover,.ag-cost a:hover { color:var(--ag-link); text-decoration:underline; text-underline-offset:3px }
 .ag-access { text-wrap:pretty; word-break:keep-all }
 .ag-access a { display:block }
 .ag-access a+a { margin-top:.25rem }
@@ -136,7 +137,7 @@
 .ag-reader nav a { color:var(--site-ink-soft); padding:.6rem 1rem; margin-left:-1px; border-left:2px solid transparent; font-weight:500 }
 .ag-reader nav a:hover,.ag-reader nav a:focus-visible { color:var(--ag-link); border-color:var(--site-cyan) }
 .ag-body { min-width:0 }
-.ag-body :is(section,li,.ag-version),main #faq { scroll-margin-top:88px }
+.ag-body :is(section,li,.ag-version,[data-feature]),.ag-hero,main #faq { scroll-margin-top:88px }
 .ag-body section+section { margin-top:3rem; border-top:1px solid var(--site-border); padding-top:2.2rem }
 .ag-body h2 { font-size:1.55rem; font-weight:800; margin-bottom:1.1rem; line-height:1.35; letter-spacing:-.025em }
 .ag-body h3 { font-size:1.07rem; font-weight:700; line-height:1.6 }
@@ -147,8 +148,10 @@
 .ag-limit p { margin:0; font-size:.93rem }
 .ag-version,.ag-task { padding-top:.8rem }
 .ag-version small { font-size:.835rem; color:var(--ag-link); display:block; margin-top:.25rem }
-.ag-version:target,.ag-body li:target { background:var(--ag-tint); box-shadow:0 0 0 7px var(--ag-tint); border-radius:6px }
-.ag-refs { display:inline-flex; flex-wrap:wrap; gap:.38rem; font-size:.78rem; font-weight:500; vertical-align:middle }
+.ag-version:target,.ag-body li:target,.ag-body [data-feature]:target { background:var(--ag-tint); box-shadow:0 0 0 7px var(--ag-tint); border-radius:6px }
+.ag-refs { display:inline; font-size:.78rem; font-weight:500 }
+.ag-refs a[data-source] { display:inline-block; margin-inline-end:.3rem; color:var(--ag-link,var(--site-cyan)); font-size:inherit }
+.ag-refs a[data-source]:hover { text-decoration:underline; text-underline-offset:3px }
 .ag-abilities { margin-top:1.4rem }
 .ag-abilities h3 { padding-bottom:.65rem }
 .ag-abilities dl > div { display:grid; grid-template-columns:1fr 3fr; gap:.6rem; border-top:1px solid var(--site-border); padding:.7rem 0 }

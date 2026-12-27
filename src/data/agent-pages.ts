@@ -1,10 +1,10 @@
 /**
  * [INPUT]: 依赖 agent-catalog 与 agent-compare、content-page、语言映射和站点 URL
- * [OUTPUT]: 构建两种语言的 Agent 评测页、集合元数据与同语种相关入口
+ * [OUTPUT]: 构建两种语言的 Agent 评测页、逐项来源链接、集合元数据与同语种相关入口
  * [POS]: data 的评测内容装配器，保持既有内容页结构与 SEO 管线
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
-import type { ContentPageData, Locale } from '../types'
+import type { ContentPageData, Locale, SourceLink } from '../types'
 import type { AgentReview } from './agent-schema'
 import { extraGuides, reviewBySlug, reviews } from './agent-catalog'
 import { groups, plans, unique } from './agent-compare'
@@ -23,6 +23,14 @@ const ecosystems = [
   ['cursor','grok-build','grok-app'], ['gemini-cli','antigravity'], ['github-copilot','vscode'],
   ['claude-code','claude-science'], ['t3-code','orca'],
 ]
+
+export function sourceLinks(a: AgentReview, ids: number[]): SourceLink[] {
+  return ids.map(index => {
+    const source = a.sources[index - 1]
+    if (!source) throw new Error(a.slug + ' 引用编号越界 ' + index)
+    return { index, label: source[0], url: source[1] }
+  })
+}
 
 export function reviewPage(a: AgentReview, locale: Locale): ContentPageData {
   const en = locale === 'en'
@@ -52,7 +60,7 @@ export function reviewPage(a: AgentReview, locale: Locale): ContentPageData {
     slug: a.slug, accent: 'cyan',
     seo: { locale, canonical: siteUrl + base + '/agents/' + a.slug, title, description: a.summary[i], ogType: 'article' },
     hero: { highlight: '', title: a.name, badge: a.maker, description: a.summary[i] },
-    sections: [], faqs: a.faqs.map(f => ({question: f.q[i],answer: f.a[i]})), related,
+    sections: [], faqs: a.faqs.map(f => ({ question: f.q[i], answer: f.a[i], sources: sourceLinks(a, f.refs) })), related,
   })
   const article = page.seo.jsonLd.find(item => item['@type'] === 'Article')
   if (article) {

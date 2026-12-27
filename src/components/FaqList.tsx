@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 types.FaqItem 的问答数据、react 的 ReactNode
- * [OUTPUT]: 对外提供基于原生 details/summary 的 FaqList 组件（问题为 h3，answer 支持 [text](url) 链接语法）
+ * [INPUT]: 依赖 types.FaqItem 的问答数据、SourceLinks 与 react 的 ReactNode
+ * [OUTPUT]: 带可选一手出处的 FaqList 组件（问题为 h3，answer 支持 [text](url) 链接语法）
  * [POS]: components 的语义化 FAQ 渲染器，与 JSON-LD 共用数据源
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
 import { ChevronDown } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { FaqItem } from '../types'
+import { SourceLinks } from './SourceLinks'
 
 const LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g
 
@@ -37,7 +38,10 @@ export function FaqList({ faqs }: { faqs: FaqItem[] }) {
             <h3>{faq.question}</h3>
             <ChevronDown className="shrink-0 text-ink-muted transition group-open:rotate-180" size={18} aria-hidden="true" />
           </summary>
-          <p className="mt-0 pb-5 text-sm leading-7 text-ink-soft sm:text-base">{renderFaqAnswer(faq.answer)}</p>
+          <p className="mt-0 pb-5 text-sm leading-7 text-ink-soft sm:text-base">
+            {renderFaqAnswer(faq.answer)}
+            {faq.sources && <> <SourceLinks sources={faq.sources} /></>}
+          </p>
         </details>
       ))}
     </div>

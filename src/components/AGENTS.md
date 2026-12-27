@@ -2,16 +2,17 @@
 > L2 | 父级: /src/AGENTS.md
 
 ## 成员清单
-AgentDirectory.tsx: 中英文 Agent 筛选、勾选与差异比较交互，首屏预渲染全部可比较产品
-AgentPages.tsx: 用 ArticlePage 组装目录与品牌详情，展示版本、任务、限制、计费与依据
-AgentLanguageLink.tsx: 中英文详情切换时保留版本章节
+SourceLinks.tsx: 渲染可直达一手原文的编号引用，供 Agent 评测和 FAQ 共用
+AgentDirectory.tsx: 中英文 Agent 精确产品检索、版本与多套餐筛选、勾选与差异比较交互，首屏预渲染全部可比较产品
+AgentPages.tsx: 用 ArticlePage 组装目录与品牌详情，展示版本、任务、限制、计费与逐项官方依据
+AgentLanguageLink.tsx: 中英文详情切换时保留版本和功能锚点
 AgentMark.tsx: 品牌缩写和系列色标记，载入 Agent 专区样式
 Analytics.tsx: Next.js 客户端岛，保持原站 GA4 事件名、参数 Key、CTA 选择器与平台域名映射
 AntiPiracy.tsx: 客户端岛，浏览器控制台醒目输出"抄我网页，替我挡灾"反抄袭声明
 AntiPiracyComment.tsx: 服务端组件，在中英文根布局 head 以不可执行的 text/plain 数据块输出反抄袭与 AI Agent 警示 HTML 注释
 ArticlePage.tsx: 带 Agent 正文插槽的内容矩阵共享模板（中英文 models/agents/blogs/deals/leaderboard/changelog），渲染面包屑、hero、多态内容块、FAQ、相关链接与对等语言切换入口
 ContactPopover.tsx: 客户端岛，桌面 hover 悬浮、移动端点击切换，显示企业微信二维码面板
-FaqList.tsx: 原生 details/summary FAQ 渲染（问题为 h3，answer 支持 [text](url) 链接语法渲染为可点击外链），与 JSON-LD 共用数据
+FaqList.tsx: 带可选官方出处的原生 details/summary FAQ 渲染（问题为 h3，answer 支持 [text](url) 链接语法渲染为可点击外链），与 JSON-LD 共用数据
 HomePage.tsx: 服务端首页编排，保持原站中英文 H 标题顺序、对比表整行锚点跳转、Coding Plan 详情内链锚文本（zh/en）、推广外链 sponsored rel、推广事件与 ContactPopover 挂载（中文导航含优惠入口）
 JsonLd.tsx: 安全序列化 Schema.org 数据的服务端结构化数据组件
 PlanPage.tsx: 中英文共享详情模板，为相应工具提供同语言评测链接，按数据顺序恢复原站 H 层级、locale 文案、强烈推荐标记、详情 CTA 统计选择器、可见面包屑、双语切换入口与相关内容内链

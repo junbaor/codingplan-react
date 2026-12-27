@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖目录摘要、agent-compare 筛选与差异函数、AgentMark 和 React 本地状态
+ * [INPUT]: 依赖目录摘要、agent-compare 的品牌检索、多套餐筛选与差异函数、AgentMark 和 React 本地状态
  * [OUTPUT]: AgentDirectory，预渲染产品列表与 2 至 4 款逐项比较
  * [POS]: components 的 Agent 集合页交互边界，仅接收当前语言的摘要
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Columns3, Filter, Search, X } from 'lucide-react'
 import type { Feature, Group, Surface } from '../data/agent-schema'
 import {
-  canCompare, costFor, selectEditions, featureNames, featureSections, groups, initialFilters, matchingEditions, plans, support,
+  canCompare, costFor, selectEditions, editionPlans, featureNames, featureSections, groups, initialFilters, filterCards, plans, support,
   surfaces, togglePick, unique, valueFor, type Card, type Filters,
 } from '../data/agent-compare'
 import { AgentMark } from './AgentMark'
@@ -42,7 +42,7 @@ function Compare({ products, i, back, scope }: { products: Card[]; i: Lang; back
   const facts = [
     { title: i ? 'Where it runs' : '使用入口', values: chosen.map(c => entryNames(c, i)) },
     { title: i ? 'Cost or tier' : '费用或档位', values: chosen.map(c => costFor(c, i, !!edition[c.slug])) },
-    { title: i ? 'Plan examples' : '已核实套餐示例', values: chosen.map(c => unique(c.editions.flatMap(e => e.plan ? [plans[e.plan]] : [])).join(' / ') || support.unknown[i]) },
+    { title: i ? 'Plan examples' : '已核实套餐示例', values: chosen.map(c => unique(c.editions.flatMap(editionPlans)).sort().map(k => plans[k]).join(' / ') || support.unknown[i]) },
   ]
   const basics = facts.filter(r => !diff || new Set(r.values).size > 1)
   const total = (onlyDiff: boolean) => featureSections(chosen, onlyDiff).reduce((n,s) => n+s.keys.length,0)
@@ -78,7 +78,7 @@ function Compare({ products, i, back, scope }: { products: Card[]; i: Lang; back
             const valid = c.editions.filter(e=>valueFor(e,key) !== 'unknown')
             return <div key={c.slug}>
               <span className="ag-repeat">{c.name}</span>
-              {valid.length ? valid.map(e=><a className="ag-fact" key={e.id} href={path(i,c.slug)+'#'+e.id}>
+              {valid.length ? valid.map(e=><a className="ag-fact" key={e.id} href={path(i,c.slug)+'#feature-'+e.id+'-'+key}>
                 <b data-status={valueFor(e,key)}>{support[valueFor(e,key)][i]}</b>
                 <span>{e.label}{e.tier && ' · '+e.tier}</span>
               </a>) : <span className="ag-unverified">{support.unknown[i]}</span>}
@@ -102,11 +102,8 @@ export function AgentDirectory({ items, i }: { items: Card[]; i: Lang }) {
   const listScroll = useRef(0)
   const update = (patch: Partial<Filters>) => setFilters(current => ({ ...current, ...patch }))
   const chosen = picks.flatMap(slug=>items.filter(c=>c.slug===slug))
-  const results = items.flatMap(c=>{
-    const editions = matchingEditions(c,filters)
-    return editions.length ? [{ ...c, editions }] : []
-  })
-  const planKeys = unique(items.flatMap(a=>a.editions.flatMap(e=> e.plan ? [e.plan] : [])))
+  const results = filterCards(items, filters)
+  const planKeys = unique(items.flatMap(a=>a.editions.flatMap(editionPlans)))
   const hasFilter = !!(filters.group || filters.query || filters.surface || filters.plan || filters.region || filters.features.length)
   const choose = (slug:string) => {
     // Save the matched editions when picked, even if the next product needs different filters.
@@ -202,9 +199,9 @@ export function AgentDirectory({ items, i }: { items: Card[]; i: Lang }) {
             </label>}
             <a href={url}><AgentMark slug={c.slug}/><span>{c.name}<small>{c.maker}</small></span></a>
           </div>
-          <div className="ag-use">{c.headline}</div>
+          <div className="ag-use"><a href={url+'#overview'}>{c.headline}</a></div>
           <div className="ag-access">{narrowed ? c.editions.map(e=><a href={url+'#'+e.id} key={e.id}>{e.label}</a>) : entryNames(c,i)}</div>
-          <div className="ag-cost">{costFor(c, i, narrowed)}</div>
+          <div className="ag-cost"><a href={url+(narrowed && c.editions.length===1 && c.editions[0].tier ? '#'+c.editions[0].id : '#costs')}>{costFor(c, i, narrowed)}</a></div>
           <a className="ag-arrow" href={url} aria-label={c.name+(i?' review':' 评测')}><ChevronRight size={18}/></a>
         </div>
       })}

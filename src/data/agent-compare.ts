@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 agent-schema 的产品、能力及版本类型
- * [OUTPUT]: 目录投影、双语指标字典、同版筛选与对比行生成
+ * [OUTPUT]: 目录投影、双语指标字典、按产品及版本别名和套餐筛选、对比行生成
  * [POS]: data 中供服务端与浏览器共用的纯函数，不依赖评测正文
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -47,7 +47,7 @@ export const plans: Record<string, string> = {
   'opencode-go': 'OpenCode Go', 'tencent-token-plan': 'Tencent Token Plan', antigravity: 'Google AI',
 }
 
-type Version = Pick<Edition, 'id' | 'region' | 'features' | 'surfaces' | 'plan'> & {
+type Version = Pick<Edition, 'id' | 'region' | 'features' | 'surfaces' | 'plan' | 'aliases'> & {
   label: string
   tier?: string
   condition?: string
@@ -72,13 +72,14 @@ export function toCard(a: AgentReview, lang: 0 | 1): Card {
     slug: a.slug, name: a.name, maker: a.maker, aliases: a.aliases, groups: a.groups,
     headline: a.headline[lang], cost: a.cost[lang],
     editions: a.editions.map(e => ({
-      id: e.id, label: e.label[lang], tier: e.tier?.[lang], surfaces: e.surfaces, features: e.features,
+      id: e.id, aliases: e.aliases, label: e.label[lang], tier: e.tier?.[lang], surfaces: e.surfaces, features: e.features,
       region: e.region, plan: e.plan, condition: e.condition,
     })),
   }
 }
 const normalize = (s: string) => s.toLowerCase().replace(/[\s._-]/g, '')
 export const unique = <T,>(values: T[]) => Array.from(new Set(values))
+export const editionPlans = (e: Pick<Edition, 'plan'>): string[] => e.plan ? [e.plan].flat() : []
 
 export function matchingEditions(card: Card, filters: Filters): Version[] {
   const { query, group, surface, region, features, plan } = filters
@@ -86,17 +87,27 @@ export function matchingEditions(card: Card, filters: Filters): Version[] {
   const term = normalize(query)
   const contains = (value: string) => normalize(value).includes(term)
   const whole = [card.name, card.slug, card.maker].some(contains)
-  const scoped = card.editions.filter(e => [e.label, card.name + e.id, ...e.surfaces.map(s => card.name + s)].some(contains))
+  const scoped = card.editions.filter(e => [e.label, ...(e.aliases ?? []), card.name + e.id, ...e.surfaces.map(s => card.name + s)].some(contains))
   const candidates = whole || (!scoped.length && card.aliases.some(contains)) ? card.editions : scoped
   return candidates.filter(e =>
     (!surface || e.surfaces.includes(surface)) &&
     (!region || e.region === region) &&
-    (!plan || e.plan === plan) &&
+    (!plan || editionPlans(e).includes(plan)) &&
     features.every(k => {
       const value = e.features[k]
       return value === 'yes' || (k !== 'free' && k !== 'open' && value === 'limited')
     }),
   )
+}
+
+export function filterCards(items: Card[], filters: Filters) {
+  // PI-Desktop is a separate product. A generated "Pi + desktop" match would imply an official edition.
+  const term = normalize(filters.query)
+  const exact = term && items.find(c => [c.name, c.slug].some(v => normalize(v) === term))
+  return (exact ? [exact] : items).flatMap(c => {
+    const editions = matchingEditions(c, filters)
+    return editions.length ? [{ ...c, editions }] : []
+  })
 }
 
 export function selectEditions(card: Card, ids: string[]): Card {

@@ -13,10 +13,10 @@ plans-en.ts: 7 个英文平台详情数据（Claude/GLM/MiniMax/Kimi/Qwen/OpenCo
 models-latest.ts: 8 款 Q4 旗舰中文模型评测页数据（GLM-5.4/MiniMax-M4/Kimi-K3.1-Pro/Qwen4-Max/MiMo-V2.6-Pro/GPT-6.2/Claude-Fable-5.2/Gemini-4-Neon）
 models.ts: 9 款中文模型数据并聚合 models-latest.ts，统一导出 17 款中文 modelSlugs、modelsBySlug 与 getModel
 models-en.ts: 8 款旗舰英文模型评测页数据（enModelSlugs / enModelsBySlug / getEnModel），与中文同名模型双向 hreflang 对齐
-agent-schema.ts: 定义 Agent 双语文案、功能、版本与一手资料引用
-agent-compare.ts: 双语对比指标，按版本过滤与比较能力
+agent-schema.ts: 定义 Agent 双语评测、版本和各项功能、费用、FAQ 等官方资料引用
+agent-compare.ts: 双语对比指标，精确匹配品牌、版本别名，支持多套餐过滤与能力比较
 agent-catalog.ts: 聚合双语产品目录与旧指南入口，提供产品标识和查询
-agent-pages.ts: 将产品资料装配为双语评测、结构化数据、相关链接与目录
+agent-pages.ts: 将产品资料装配为双语评测、编号出处、结构化数据、相关链接与目录
 agent-core.ts: Qoder、Pi、Muse Code 和 ZCode 的双语评测
 agent-coding.ts: 编程与终端 Agent 的双语评测、功能和来源
 agent-workbenches.ts: 多 Agent 工作台、第三方客户端和执行工具的双语评测
@@ -40,6 +40,6 @@ plan-alternates.ts: 按 Agent 目录及其他页面映射生成双向语言链�
 site-version.ts: DATA_UPDATED_AT（2026-12-27）全站数据更新日期常量与 siteUrl，贯通 JSON-LD/lastmod/页脚时间戳
 topic-deepseek-hermes.ts: DeepSeek Hermes 框架中文介绍页数据，由 /deepseek-hermes 路由消费
 topic-deepseek-hermes-en.ts: DeepSeek Hermes 框架英文介绍页数据，由 /en/deepseek-hermes 路由消费
-seo.ts: WebSite/Organization/Article、WebPage、ItemList、Product/Service（自动区分 USD/CNY 并注入专属 OG 图）、Breadcrumb、FAQ 与内容页 JSON-LD 构造器
+seo.ts: 带可选来源的 FAQ 及 WebSite/Organization/Article、WebPage、ItemList、Product/Service（自动区分 USD/CNY 并注入专属 OG 图）、Breadcrumb、FAQ 与内容页 JSON-LD 构造器
 
 [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
