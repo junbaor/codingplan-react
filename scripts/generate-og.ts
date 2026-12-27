@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: 依赖 sharp 与 src/data/og-cards.json 单一真相源，读取 DATA_UPDATED_AT
- * [OUTPUT]: 批量生成 49 张 1200x630 高频页面专属 OG 社交分享图至 public/og/
+ * [OUTPUT]: 全量或按 --agents、PNG 文件名生成 1200x630 分享图至 public/og/
  * [POS]: scripts 的社交分享图生成器，通过 npm run og 执行，产物受 check-content.ts 门禁校验
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -64,12 +64,12 @@ function renderCardSvg(card: OgCardSpec, updatedMonth: string): string {
   const palette = PALETTES[card.accent]
   const badgeWidth = Math.min(680, Math.max(220, Math.round(visualWidth(card.badge) * 14.5 + 56)))
   const titleSize = pickFontSize(card.title, 76, 66, 56, 17, 23)
-  const highlightSize = pickFontSize(card.highlight, 70, 60, 50, 18, 25)
+  const highlightSize = Math.min(pickFontSize(card.highlight, 70, 60, 50, 18, 25), Math.floor(1680 / visualWidth(card.highlight)))
   const subtitleSize = pickFontSize(card.subtitle, 26, 23, 21, 52, 66)
 
   const cardsMarkup = card.stats.slice(0, 3).map((stat, index) => {
     const x = 76 + index * 358
-    const valueSize = pickFontSize(stat.value, 36, 31, 26, 10, 14)
+    const valueSize = Math.min(pickFontSize(stat.value, 36, 31, 26, 10, 14), Math.floor(430 / visualWidth(stat.value)))
     const labelSize = pickFontSize(stat.label, 20, 18, 16, 18, 24)
     const valueFill = index === 0 ? palette.from : '#f8fafc'
     return `
@@ -128,7 +128,13 @@ async function main(): Promise<void> {
   const root = process.cwd()
   const versionText = await readFile(join(root, 'src/data/site-version.ts'), 'utf8')
   const updatedMonth = versionText.match(/DATA_UPDATED_AT\s*=\s*'(\d{4}-\d{2})/)?.[1] ?? '2026-12'
-  const cards = JSON.parse(await readFile(join(root, 'src/data/og-cards.json'), 'utf8')) as OgCardSpec[]
+  const allCards = JSON.parse(await readFile(join(root, 'src/data/og-cards.json'), 'utf8')) as OgCardSpec[]
+  const targets = new Set(process.argv.slice(2))
+  for (const target of targets) {
+    if (target !== '--agents' && !allCards.some(c => c.file === target)) throw Error(`未知 OG 文件 ${target}`)
+  }
+  const cards = allCards.filter(c => !targets.size || targets.has(c.file)
+    || (targets.has('--agents') && /^\/(?:en\/)?agents(?:\/|$)/.test(c.path)))
 
   const outDir = join(root, 'public/og')
   await mkdir(outDir, { recursive: true })

@@ -3,28 +3,28 @@
     "path": "/",
     "file": "default.png",
     "accent": "cyan",
-    "badge": "2026-12 AI CODING PLANS",
+    "badge": "AI CODING PLANS",
     "title": "AI Coding Plan",
     "highlight": "全面对比指南",
-    "subtitle": "11 大平台最新定价 · Q4 旗舰模型 · 12 款主流编程 Agent 一站横评",
+    "subtitle": "核对订阅价格和额度，比较模型与 Agent 的适用场景",
     "stats": [
-      { "value": "¥9.9 起", "label": "方舟 Agent 首两月" },
-      { "value": "17+12", "label": "模型与 Agent 专页" },
-      { "value": "2026-12", "label": "官方实时核实" }
+      { "value": "11 家平台", "label": "订阅价格与额度" },
+      { "value": "17+38", "label": "模型与 Agent 专页" },
+      { "value": "2–4 款", "label": "Agent 并排比较" }
     ]
   },
   {
     "path": "/en",
     "file": "en-home.png",
     "accent": "cyan",
-    "badge": "DEC 2026 · GLOBAL COMPARISON",
+    "badge": "GLOBAL COMPARISON",
     "title": "AI Coding Plans",
     "highlight": "Compared Side by Side",
-    "subtitle": "Live pricing, 5h/weekly limits, Q4 flagships & BYOK agent guides across 7 platforms",
+    "subtitle": "Compare subscription costs, usage limits and model access across seven providers",
     "stats": [
-      { "value": "$9/mo", "label": "Lowest annual entry" },
-      { "value": "7 Plans", "label": "Claude · Antigravity · GLM" },
-      { "value": "16 Guides", "label": "EN Models & Agents" }
+      { "value": "7 Providers", "label": "Pricing and usage limits" },
+      { "value": "2–4 Agents", "label": "Side-by-side comparison" },
+      { "value": "44 Guides", "label": "Models and agents" }
     ]
   },
   {
@@ -398,11 +398,11 @@
     "badge": "MODEL · 阿里 GDN+QSA 旗舰",
     "title": "Qwen4-Max",
     "highlight": "DeepSWE 75.7 降本 60%",
-    "subtitle": "2.4T 混合架构正式版 · 百炼首月 ¥19.5 起 · Qoder 端内享 0.4× 超低倍率",
+    "subtitle": "2.4T 混合架构 · 比较百炼、Qoder 和 OpenCode Go 的模型接入方式",
     "stats": [
       { "value": "75.7%", "label": "DeepSWE v1.1 顶尖工程" },
       { "value": "-60% 成本", "label": "GDN+QSA 混合降本" },
-      { "value": "0.4× 倍率", "label": "Qoder 端内特惠消耗" }
+      { "value": "Qoder", "label": "客户端与套餐接入" }
     ]
   },
   {
@@ -574,115 +574,983 @@
     ]
   },
   {
+    "path": "/agents",
+    "file": "agents.png",
+    "accent": "cyan",
+    "badge": "AGENT 选型指南",
+    "title": "AI Agent 对比",
+    "highlight": "按任务挑选，逐项看差异",
+    "subtitle": "从编程开发到办公和科研，按客户端、模型接入方式与功能筛选",
+    "stats": [
+      { "value": "34 款", "label": "Agent 双语评测" },
+      { "value": "2–4 款", "label": "工具并排比较" },
+      { "value": "BYOK", "label": "核对自带密钥条件" }
+    ]
+  },
+  {
+    "path": "/agents/alma",
+    "file": "agent-alma.png",
+    "accent": "orange",
+    "badge": "AGENT 评测 · yetone",
+    "title": "Alma",
+    "highlight": "远程操作 · 操作审批",
+    "subtitle": "把等待你确认的终端任务排到前面",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "Lody", "label": "可对比的产品" }
+    ]
+  },
+  {
     "path": "/agents/antigravity",
     "file": "agent-antigravity.png",
-    "accent": "cyan",
-    "badge": "AGENT · GOOGLE AGENT-FIRST",
+    "accent": "purple",
+    "badge": "AGENT 评测 · Google",
     "title": "Google Antigravity",
-    "highlight": "Orchestrator 与 /swarm 指南",
-    "subtitle": "全面替代 Gemini CLI · 覆盖 App / IDE / CLI (agy) · Pro $19.99 兼得双巨头模型",
+    "highlight": "并行任务 · 浏览器操作",
+    "subtitle": "在终端、桌面和远程环境管理并行任务",
     "stats": [
-      { "value": "App+IDE+CLI", "label": "全形态多端协同" },
-      { "value": "/swarm", "label": "原生多 Agent 并发" },
-      { "value": "$0 / $19.99", "label": "Gemini 4 + Claude 5.5" }
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "Gemini CLI", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/cherry-studio",
+    "file": "agent-cherry-studio.png",
+    "accent": "red",
+    "badge": "AGENT 评测 · CherryHQ",
+    "title": "Cherry Studio",
+    "highlight": "知识库 · 工作流",
+    "subtitle": "让 Agent 查指定资料库，按固定格式交付文件",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "5 条", "label": "一手资料来源" },
+      { "value": "WorkBuddy", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/cindy",
+    "file": "agent-cindy.png",
+    "accent": "red",
+    "badge": "AGENT 评测 · makecindy",
+    "title": "Cindy",
+    "highlight": "子 Agent · 变更审查",
+    "subtitle": "在同一任务中交接 Claude Code、Codex 和 Pi",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "Lody", "label": "可对比的产品" }
     ]
   },
   {
     "path": "/agents/claude-code",
     "file": "agent-claude-code.png",
-    "accent": "red",
-    "badge": "AGENT · ANTHROPIC 官方主力",
+    "accent": "orange",
+    "badge": "AGENT 评测 · Anthropic",
     "title": "Claude Code",
-    "highlight": "Agent Teams 与国产接入",
-    "subtitle": "v2.1.341+ 桌面端、云会话与 Agent Teams · 支持直连智谱/Kimi/MiniMax/方舟套餐",
+    "highlight": "项目规则 · 子 Agent",
+    "subtitle": "把仓库规则、审查与执行分给不同角色",
     "stats": [
-      { "value": "CLI+Desktop", "label": "含 Cloud Sessions" },
-      { "value": "Agent Teams", "label": "原生子任务协同" },
-      { "value": "BYOK", "label": "环境变量直连国产套餐" }
+      { "value": "4 个", "label": "典型使用场景" },
+      { "value": "8 条", "label": "一手资料来源" },
+      { "value": "Codex", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/claude-science",
+    "file": "agent-claude-science.png",
+    "accent": "orange",
+    "badge": "AGENT 评测 · Anthropic",
+    "title": "Claude Science",
+    "highlight": "引用溯源 · 数据分析",
+    "subtitle": "从文献查询追到论文图表的生成代码",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "Cherry Studio", "label": "可对比的产品" }
     ]
   },
   {
     "path": "/agents/codex",
     "file": "agent-codex.png",
     "accent": "green",
-    "badge": "AGENT · OPENAI RUST CLI",
-    "title": "OpenAI Codex",
-    "highlight": "GPT-6.2 与 Responses BYOK",
-    "subtitle": "Rust CLI / Desktop / Cloud / Auto-review · 通过 wire_api=\"responses\" 接第三方套餐",
+    "badge": "AGENT 评测 · OpenAI",
+    "title": "Codex",
+    "highlight": "Git 工作树 · 变更审查",
+    "subtitle": "本地修改、并行工作树与云端派单",
     "stats": [
-      { "value": "Rust CLI", "label": "桌面端 + 云沙箱审查" },
-      { "value": "GPT-6.2", "label": "Astra / Sol 原生调度" },
-      { "value": "Responses", "label": "兼容方舟/Kimi/MiniMax" }
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "Claude Code", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/cursor",
+    "file": "agent-cursor.png",
+    "accent": "slate",
+    "badge": "AGENT 评测 · SpaceXSI",
+    "title": "Cursor",
+    "highlight": "变更审查 · Git 工作树",
+    "subtitle": "更名后的桌面工作流与旧 CLI 迁移",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "10 条", "label": "一手资料来源" },
+      { "value": "Grok Build CLI", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/deepseek-harness",
+    "file": "agent-deepseek-harness.png",
+    "accent": "blue",
+    "badge": "AGENT 评测 · DeepSeek AI",
+    "title": "DeepSeek Harness",
+    "highlight": "自定义端点 · Skills",
+    "subtitle": "把工作目录、模型路由和插件组合成自己的 Agent",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "9 条", "label": "一手资料来源" },
+      { "value": "DSH Desktop", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/ds-bot",
+    "file": "agent-ds-bot.png",
+    "accent": "cyan",
+    "badge": "AGENT 评测 · Fei-Craft",
+    "title": "DS Bot",
+    "highlight": "多种执行器 · 长期记忆",
+    "subtitle": "让一组长期工作的 Bot 共用任务清单",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "2 条", "label": "一手资料来源" },
+      { "value": "DSH Desktop", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/dsh-desktop",
+    "file": "agent-dsh-desktop.png",
+    "accent": "blue",
+    "badge": "AGENT 评测 · Dataelem",
+    "title": "DSH Desktop",
+    "highlight": "文档处理 · 导出结果",
+    "subtitle": "在本机按现有模板制作可编辑的 Office 文件",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "DeepSeek Harness", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/gemini-cli",
+    "file": "agent-gemini-cli.png",
+    "accent": "blue",
+    "badge": "AGENT 评测 · Google",
+    "title": "Gemini CLI",
+    "highlight": "沙箱 · 操作审批",
+    "subtitle": "先核对账号资格，再决定是否迁移",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "Google Antigravity", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/github-copilot",
+    "file": "agent-github-copilot.png",
+    "accent": "slate",
+    "badge": "AGENT 评测 · GitHub",
+    "title": "GitHub Copilot",
+    "highlight": "自带密钥 · 持续集成",
+    "subtitle": "从终端调查 Issue，到云端接手开发",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "VS Code Chat", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/grok-app",
+    "file": "agent-grok-app.png",
+    "accent": "slate",
+    "badge": "AGENT 评测 · RongleCat",
+    "title": "Grok App",
+    "highlight": "定时任务 · 变更审查",
+    "subtitle": "给本地 Grok CLI 加上看板、差异审阅和定时任务",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "Grok Build CLI", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/grok-build",
+    "file": "agent-grok-build.png",
+    "accent": "slate",
+    "badge": "AGENT 评测 · SpaceXSI",
+    "title": "Grok Build CLI",
+    "highlight": "Hooks · 执行命令",
+    "subtitle": "在终端审计划，跟踪多条任务，再接入 CI",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "Cursor", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/kimi-code",
+    "file": "agent-kimi-code.png",
+    "accent": "blue",
+    "badge": "AGENT 评测 · Moonshot AI",
+    "title": "Kimi Code",
+    "highlight": "子 Agent · 后台执行",
+    "subtitle": "迁移旧会话，用子代理分开探索和实现",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "9 条", "label": "一手资料来源" },
+      { "value": "Qwen Code", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/kiro-crew",
+    "file": "agent-kiro-crew.png",
+    "accent": "purple",
+    "badge": "AGENT 评测 · Kiro",
+    "title": "Kiro Crew",
+    "highlight": "长期记忆 · 定时任务",
+    "subtitle": "让定时任务、审批记录和项目经验跨会话保留",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "DS Bot", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/lody",
+    "file": "agent-lody.png",
+    "accent": "purple",
+    "badge": "AGENT 评测 · LodyAI",
+    "title": "Lody",
+    "highlight": "远程操作 · 协作共享",
+    "subtitle": "把运行中的编程会话和工作树一起交给同事",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "Cindy", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/minimax-code",
+    "file": "agent-minimax-code.png",
+    "accent": "red",
+    "badge": "AGENT 评测 · MiniMax",
+    "title": "MiniMax Code",
+    "highlight": "变更审查 · 持续集成",
+    "subtitle": "终端自动审查，桌面整理代码与资料",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "Kimi Code", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/muse-code",
+    "file": "agent-muse-code.png",
+    "accent": "blue",
+    "badge": "AGENT 评测 · Meta",
+    "title": "Muse Code",
+    "highlight": "执行命令 · 持续集成",
+    "subtitle": "把交互式开发任务带到 CI",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "Pi", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/oh-my-pi",
+    "file": "agent-oh-my-pi.png",
+    "accent": "purple",
+    "badge": "AGENT 评测 · Stencil Labs",
+    "title": "oh-my-pi",
+    "highlight": "并行任务 · 执行命令",
+    "subtitle": "在终端里用语言服务、调试器和并行子任务改代码",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "3 条", "label": "一手资料来源" },
+      { "value": "Pi", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/openbot",
+    "file": "agent-openbot.png",
+    "accent": "green",
+    "badge": "AGENT 评测 · OpenBot Hub",
+    "title": "OpenBot",
+    "highlight": "工作流 · 协作共享",
+    "subtitle": "把任务分给多个 Agent，交接时保留工作目录",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "2 条", "label": "一手资料来源" },
+      { "value": "Cindy", "label": "可对比的产品" }
     ]
   },
   {
     "path": "/agents/opencode",
     "file": "agent-opencode.png",
-    "accent": "cyan",
-    "badge": "AGENT · 230K STAR MIT 开源",
-    "title": "OpenCode 2.0",
-    "highlight": "开源终端 Agent 与 Go 订阅",
-    "subtitle": "零锁定 MIT 开源编程智能体 · 任意 BYOK 零抽成 · 官方 Go $10/月直连 37 款模型",
+    "accent": "blue",
+    "badge": "AGENT 评测 · Anomaly",
+    "title": "OpenCode",
+    "highlight": "本地模型 · MCP",
+    "subtitle": "让不同任务按需选择模型和权限",
     "stats": [
-      { "value": "230K+ ★", "label": "最火 MIT 开源 Agent" },
-      { "value": "0 抽成", "label": "全平台 BYOK 自由切换" },
-      { "value": "Go $10/月", "label": "官方 37 模型聚合池" }
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "9 条", "label": "一手资料来源" },
+      { "value": "Pi", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/orca",
+    "file": "agent-orca.png",
+    "accent": "cyan",
+    "badge": "AGENT 评测 · Stably AI",
+    "title": "Orca",
+    "highlight": "Git 工作树 · 变更审查",
+    "subtitle": "按任务分开 Git 工作树，在差异上逐行反馈",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "T3 Code", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/pi",
+    "file": "agent-pi.png",
+    "accent": "cyan",
+    "badge": "AGENT 评测 · Earendil",
+    "title": "Pi",
+    "highlight": "本地模型 · Skills",
+    "subtitle": "用扩展定制终端，用 Roam 共享工作区",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "PI-Desktop", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/pi-desktop",
+    "file": "agent-pi-desktop.png",
+    "accent": "blue",
+    "badge": "AGENT 评测 · vastsa",
+    "title": "PI-Desktop",
+    "highlight": "并行任务 · 会话管理",
+    "subtitle": "把 Pi 的并行任务留在可回看的桌面会话里",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "4 条", "label": "一手资料来源" },
+      { "value": "Pi", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/popagent",
+    "file": "agent-popagent.png",
+    "accent": "orange",
+    "badge": "AGENT 评测 · Tutu Studio",
+    "title": "PopAgent",
+    "highlight": "会话管理 · 联网检索",
+    "subtitle": "在 Mac 上随手提问，也能并行跟进多个代码任务",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "2 条", "label": "一手资料来源" },
+      { "value": "Alma", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/qoder",
+    "file": "agent-qoder.png",
+    "accent": "orange",
+    "badge": "AGENT 评测 · Alibaba",
+    "title": "Qoder",
+    "highlight": "仓库检索 · 知识库",
+    "subtitle": "在 IDE、终端与桌面间分配任务",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "OpenCode", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/qwen-code",
+    "file": "agent-qwen-code.png",
+    "accent": "purple",
+    "badge": "AGENT 评测 · Qwen · Alibaba",
+    "title": "Qwen Code",
+    "highlight": "本地模型 · Git 工作树",
+    "subtitle": "在独立工作树对照多套模型方案",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "OpenCode", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/t3-code",
+    "file": "agent-t3-code.png",
+    "accent": "purple",
+    "badge": "AGENT 评测 · T3 Tools",
+    "title": "T3 Code",
+    "highlight": "多种执行器 · Git 工作树",
+    "subtitle": "让 Claude 和 Codex 分工，在手机上审批下一步",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "Orca", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/vscode",
+    "file": "agent-vscode.png",
+    "accent": "blue",
+    "badge": "AGENT 评测 · Microsoft",
+    "title": "VS Code Chat",
+    "highlight": "修改文件 · 运行测试",
+    "subtitle": "在编辑器里规划改动、跑测试，再逐块审阅",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "7 条", "label": "一手资料来源" },
+      { "value": "GitHub Copilot", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/workbuddy",
+    "file": "agent-workbuddy.png",
+    "accent": "cyan",
+    "badge": "AGENT 评测 · Tencent",
+    "title": "WorkBuddy",
+    "highlight": "文档处理 · 数据分析",
+    "subtitle": "把项目资料、表格分析和交付文档放在同一个工作台",
+    "stats": [
+      { "value": "4 个", "label": "典型使用场景" },
+      { "value": "6 条", "label": "一手资料来源" },
+      { "value": "Cherry Studio", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/zcode",
+    "file": "agent-zcode.png",
+    "accent": "blue",
+    "badge": "AGENT 评测 · Z.ai",
+    "title": "ZCode",
+    "highlight": "浏览器操作 · 变更审查",
+    "subtitle": "从浏览器选取元素，追到代码变更",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "8 条", "label": "一手资料来源" },
+      { "value": "Qoder", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/agents/zed",
+    "file": "agent-zed.png",
+    "accent": "slate",
+    "badge": "AGENT 评测 · Zed Industries",
+    "title": "Zed",
+    "highlight": "操作审批 · 变更审查",
+    "subtitle": "用工具配置区分只读问答与实际改码",
+    "stats": [
+      { "value": "3 个", "label": "典型使用场景" },
+      { "value": "8 条", "label": "一手资料来源" },
+      { "value": "VS Code Chat", "label": "可对比的产品" }
+    ]
+  },
+  {
+    "path": "/en/agents",
+    "file": "agents-en.png",
+    "accent": "cyan",
+    "badge": "AGENT DIRECTORY",
+    "title": "Compare AI agents",
+    "highlight": "See what differs",
+    "subtitle": "Filter by platform, model access and tools, then compare two to four agents.",
+    "stats": [
+      { "value": "34", "label": "Agent reviews" },
+      { "value": "2–4", "label": "Agents side by side" },
+      { "value": "BYOK", "label": "Check key support" }
+    ]
+  },
+  {
+    "path": "/en/agents/alma",
+    "file": "agent-en-alma.png",
+    "accent": "orange",
+    "badge": "AGENT REVIEW · yetone",
+    "title": "Alma",
+    "highlight": "Remote access · Approvals",
+    "subtitle": "Bring the terminal tasks that need your input to the top",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "3", "label": "First-party sources" },
+      { "value": "Lody", "label": "Compare with" }
     ]
   },
   {
     "path": "/en/agents/antigravity",
     "file": "agent-en-antigravity.png",
-    "accent": "cyan",
-    "badge": "AGENT GUIDE · GOOGLE",
+    "accent": "purple",
+    "badge": "AGENT REVIEW · Google",
     "title": "Google Antigravity",
-    "highlight": "Orchestrator & /swarm Guide",
-    "subtitle": "Replaces Gemini CLI across App, IDE & agy CLI · Pro $19.99 bundles Gemini 4 + Claude 5.5",
+    "highlight": "Parallel tasks · Browser tools",
+    "subtitle": "Coordinate tasks across the terminal, desktop and remote environments",
     "stats": [
-      { "value": "App/IDE/CLI", "label": "Unified agent workspace" },
-      { "value": "/swarm", "label": "Parallel multi-agent runs" },
-      { "value": "$0 / $19.99", "label": "Gemini 4 + Claude 5.5" }
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "6", "label": "First-party sources" },
+      { "value": "Gemini CLI", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/cherry-studio",
+    "file": "agent-en-cherry-studio.png",
+    "accent": "red",
+    "badge": "AGENT REVIEW · CherryHQ",
+    "title": "Cherry Studio",
+    "highlight": "Knowledge base · Workflows",
+    "subtitle": "Turn a selected knowledge base into a repeatable document workflow",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "5", "label": "First-party sources" },
+      { "value": "WorkBuddy", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/cindy",
+    "file": "agent-en-cindy.png",
+    "accent": "red",
+    "badge": "AGENT REVIEW · makecindy",
+    "title": "Cindy",
+    "highlight": "Subagents · Change review",
+    "subtitle": "Hand an active task between Claude Code, Codex and Pi",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "3", "label": "First-party sources" },
+      { "value": "Lody", "label": "Compare with" }
     ]
   },
   {
     "path": "/en/agents/claude-code",
     "file": "agent-en-claude-code.png",
-    "accent": "red",
-    "badge": "AGENT GUIDE · ANTHROPIC",
+    "accent": "orange",
+    "badge": "AGENT REVIEW · Anthropic",
     "title": "Claude Code",
-    "highlight": "Teams, Cloud & BYOK Guide",
-    "subtitle": "v2.1.341+ CLI, Desktop & Cloud Sessions · Pair with Ultra ($200) or Anthropic-compatible plans",
+    "highlight": "Project rules · Subagents",
+    "subtitle": "Give each reviewer a focused role in your repository",
     "stats": [
-      { "value": "v2.1.341+", "label": "Desktop · Cloud · Mods" },
-      { "value": "Fable 5.2", "label": "Native Anthropic frontier" },
-      { "value": "API BYOK", "label": "Works with GLM/Kimi/M4" }
+      { "value": "4", "label": "Usage scenarios" },
+      { "value": "8", "label": "First-party sources" },
+      { "value": "Codex", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/claude-science",
+    "file": "agent-en-claude-science.png",
+    "accent": "orange",
+    "badge": "AGENT REVIEW · Anthropic",
+    "title": "Claude Science",
+    "highlight": "Citations · Data analysis",
+    "subtitle": "Trace a research figure back to its analysis code",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "4", "label": "First-party sources" },
+      { "value": "Cherry Studio", "label": "Compare with" }
     ]
   },
   {
     "path": "/en/agents/codex",
     "file": "agent-en-codex.png",
     "accent": "green",
-    "badge": "AGENT GUIDE · OPENAI",
-    "title": "OpenAI Codex",
-    "highlight": "Rust CLI & GPT-6.2 Guide",
-    "subtitle": "Open-source Rust CLI, Desktop & Cloud auto-review · Supports wire_api=\"responses\" BYOK",
+    "badge": "AGENT REVIEW · OpenAI",
+    "title": "Codex",
+    "highlight": "Git worktrees · Change review",
+    "subtitle": "Local edits, parallel worktrees and cloud tasks",
     "stats": [
-      { "value": "Rust CLI", "label": "Fast terminal + Desktop" },
-      { "value": "GPT-6.2", "label": "Astra & Sol native tuning" },
-      { "value": "Pro 2×", "label": "$100–$500 + API credits" }
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "7", "label": "First-party sources" },
+      { "value": "Claude Code", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/cursor",
+    "file": "agent-en-cursor.png",
+    "accent": "slate",
+    "badge": "AGENT REVIEW · SpaceXSI",
+    "title": "Cursor",
+    "highlight": "Change review · Git worktrees",
+    "subtitle": "The desktop workflow and migration from Cursor CLI",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "10", "label": "First-party sources" },
+      { "value": "Grok Build CLI", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/deepseek-harness",
+    "file": "agent-en-deepseek-harness.png",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · DeepSeek AI",
+    "title": "DeepSeek Harness",
+    "highlight": "Custom endpoint · Skills",
+    "subtitle": "Compose an agent from folders, model routes and plugins",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "9", "label": "First-party sources" },
+      { "value": "DSH Desktop", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/ds-bot",
+    "file": "agent-en-ds-bot.png",
+    "accent": "cyan",
+    "badge": "AGENT REVIEW · Fei-Craft",
+    "title": "DS Bot",
+    "highlight": "Multiple agents · Memory",
+    "subtitle": "Give persistent bots a shared task board",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "2", "label": "First-party sources" },
+      { "value": "DSH Desktop", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/dsh-desktop",
+    "file": "agent-en-dsh-desktop.png",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · Dataelem",
+    "title": "DSH Desktop",
+    "highlight": "Documents · Export",
+    "subtitle": "Turn existing templates into editable Office files",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "4", "label": "First-party sources" },
+      { "value": "DeepSeek Harness", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/gemini-cli",
+    "file": "agent-en-gemini-cli.png",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · Google",
+    "title": "Gemini CLI",
+    "highlight": "Sandbox · Approvals",
+    "subtitle": "Check account eligibility before migrating",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "6", "label": "First-party sources" },
+      { "value": "Google Antigravity", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/github-copilot",
+    "file": "agent-en-github-copilot.png",
+    "accent": "slate",
+    "badge": "AGENT REVIEW · GitHub",
+    "title": "GitHub Copilot",
+    "highlight": "BYOK · CI",
+    "subtitle": "Move from issue triage in the CLI to cloud execution",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "7", "label": "First-party sources" },
+      { "value": "VS Code Chat", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/grok-app",
+    "file": "agent-en-grok-app.png",
+    "accent": "slate",
+    "badge": "AGENT REVIEW · RongleCat",
+    "title": "Grok App",
+    "highlight": "Scheduling · Change review",
+    "subtitle": "Add a board, diff review and schedules to a local Grok CLI",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "3", "label": "First-party sources" },
+      { "value": "Grok Build CLI", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/grok-build",
+    "file": "agent-en-grok-build.png",
+    "accent": "slate",
+    "badge": "AGENT REVIEW · SpaceXSI",
+    "title": "Grok Build CLI",
+    "highlight": "Hooks · Shell",
+    "subtitle": "Plan in the terminal and carry repeatable tasks into CI",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "6", "label": "First-party sources" },
+      { "value": "Cursor", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/kimi-code",
+    "file": "agent-en-kimi-code.png",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · Moonshot AI",
+    "title": "Kimi Code",
+    "highlight": "Subagents · Background work",
+    "subtitle": "Migrate old sessions and delegate focused work",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "9", "label": "First-party sources" },
+      { "value": "Qwen Code", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/kiro-crew",
+    "file": "agent-en-kiro-crew.png",
+    "accent": "purple",
+    "badge": "AGENT REVIEW · Kiro",
+    "title": "Kiro Crew",
+    "highlight": "Memory · Scheduling",
+    "subtitle": "Carry schedules, approvals and project lessons across sessions",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "4", "label": "First-party sources" },
+      { "value": "DS Bot", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/lody",
+    "file": "agent-en-lody.png",
+    "accent": "purple",
+    "badge": "AGENT REVIEW · LodyAI",
+    "title": "Lody",
+    "highlight": "Remote access · Sharing",
+    "subtitle": "Hand a teammate a live coding session with its worktree",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "4", "label": "First-party sources" },
+      { "value": "Cindy", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/minimax-code",
+    "file": "agent-en-minimax-code.png",
+    "accent": "red",
+    "badge": "AGENT REVIEW · MiniMax",
+    "title": "MiniMax Code",
+    "highlight": "Change review · CI",
+    "subtitle": "Automate reviews in the CLI and work with files on desktop",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "7", "label": "First-party sources" },
+      { "value": "Kimi Code", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/muse-code",
+    "file": "agent-en-muse-code.png",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · Meta",
+    "title": "Muse Code",
+    "highlight": "Shell · CI",
+    "subtitle": "Move a terminal task into CI",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "3", "label": "First-party sources" },
+      { "value": "Pi", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/oh-my-pi",
+    "file": "agent-en-oh-my-pi.png",
+    "accent": "purple",
+    "badge": "AGENT REVIEW · Stencil Labs",
+    "title": "oh-my-pi",
+    "highlight": "Parallel tasks · Shell",
+    "subtitle": "Bring language servers, debugging and parallel tasks to the terminal",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "3", "label": "First-party sources" },
+      { "value": "Pi", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/openbot",
+    "file": "agent-en-openbot.png",
+    "accent": "green",
+    "badge": "AGENT REVIEW · OpenBot Hub",
+    "title": "OpenBot",
+    "highlight": "Workflows · Sharing",
+    "subtitle": "Delegate work across agents and keep the workspace intact",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "2", "label": "First-party sources" },
+      { "value": "Cindy", "label": "Compare with" }
     ]
   },
   {
     "path": "/en/agents/opencode",
     "file": "agent-en-opencode.png",
-    "accent": "cyan",
-    "badge": "AGENT GUIDE · 230K-STAR MIT",
-    "title": "OpenCode 2.0",
-    "highlight": "Open-Source Agent & Go Plan",
-    "subtitle": "Vendor-neutral MIT agent for terminal & desktop · Zero-markup BYOK or $10/mo Go (37 models)",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · Anomaly",
+    "title": "OpenCode",
+    "highlight": "Local models · MCP",
+    "subtitle": "Choose a model and permission set for each job",
     "stats": [
-      { "value": "230K+ ★", "label": "Leading MIT coding agent" },
-      { "value": "0% Markup", "label": "Any OpenAI/Anthropic key" },
-      { "value": "$9–$10/mo", "label": "OpenCode Go 37 models" }
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "9", "label": "First-party sources" },
+      { "value": "Pi", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/orca",
+    "file": "agent-en-orca.png",
+    "accent": "cyan",
+    "badge": "AGENT REVIEW · Stably AI",
+    "title": "Orca",
+    "highlight": "Git worktrees · Change review",
+    "subtitle": "Separate tasks by worktree and send line-level feedback",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "7", "label": "First-party sources" },
+      { "value": "T3 Code", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/pi",
+    "file": "agent-en-pi.png",
+    "accent": "cyan",
+    "badge": "AGENT REVIEW · Earendil",
+    "title": "Pi",
+    "highlight": "Local models · Skills",
+    "subtitle": "Customize the CLI or share a workspace with Roam",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "6", "label": "First-party sources" },
+      { "value": "PI-Desktop", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/pi-desktop",
+    "file": "agent-en-pi-desktop.png",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · vastsa",
+    "title": "PI-Desktop",
+    "highlight": "Parallel tasks · Sessions",
+    "subtitle": "Revisit parallel Pi tasks in a desktop workspace",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "4", "label": "First-party sources" },
+      { "value": "Pi", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/popagent",
+    "file": "agent-en-popagent.png",
+    "accent": "orange",
+    "badge": "AGENT REVIEW · Tutu Studio",
+    "title": "PopAgent",
+    "highlight": "Sessions · Web search",
+    "subtitle": "A pop-up Mac assistant with parallel coding sessions",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "2", "label": "First-party sources" },
+      { "value": "Alma", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/qoder",
+    "file": "agent-en-qoder.png",
+    "accent": "orange",
+    "badge": "AGENT REVIEW · Alibaba",
+    "title": "Qoder",
+    "highlight": "Repository search · Knowledge base",
+    "subtitle": "Split work across your editor, terminal and desktop",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "7", "label": "First-party sources" },
+      { "value": "OpenCode", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/qwen-code",
+    "file": "agent-en-qwen-code.png",
+    "accent": "purple",
+    "badge": "AGENT REVIEW · Qwen · Alibaba",
+    "title": "Qwen Code",
+    "highlight": "Local models · Git worktrees",
+    "subtitle": "Compare model implementations in isolated worktrees",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "6", "label": "First-party sources" },
+      { "value": "OpenCode", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/t3-code",
+    "file": "agent-en-t3-code.png",
+    "accent": "purple",
+    "badge": "AGENT REVIEW · T3 Tools",
+    "title": "T3 Code",
+    "highlight": "Multiple agents · Git worktrees",
+    "subtitle": "Delegate across Claude and Codex and approve steps by phone",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "6", "label": "First-party sources" },
+      { "value": "Orca", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/vscode",
+    "file": "agent-en-vscode.png",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · Microsoft",
+    "title": "VS Code Chat",
+    "highlight": "File edits · Test execution",
+    "subtitle": "Plan a change, run tests and inspect each edit in the editor",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "7", "label": "First-party sources" },
+      { "value": "GitHub Copilot", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/workbuddy",
+    "file": "agent-en-workbuddy.png",
+    "accent": "cyan",
+    "badge": "AGENT REVIEW · Tencent",
+    "title": "WorkBuddy",
+    "highlight": "Documents · Data analysis",
+    "subtitle": "Build deliverables from project files and spreadsheets in one workspace",
+    "stats": [
+      { "value": "4", "label": "Usage scenarios" },
+      { "value": "6", "label": "First-party sources" },
+      { "value": "Cherry Studio", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/zcode",
+    "file": "agent-en-zcode.png",
+    "accent": "blue",
+    "badge": "AGENT REVIEW · Z.ai",
+    "title": "ZCode",
+    "highlight": "Browser tools · Change review",
+    "subtitle": "Trace a browser element to a code change",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "8", "label": "First-party sources" },
+      { "value": "Qoder", "label": "Compare with" }
+    ]
+  },
+  {
+    "path": "/en/agents/zed",
+    "file": "agent-en-zed.png",
+    "accent": "slate",
+    "badge": "AGENT REVIEW · Zed Industries",
+    "title": "Zed",
+    "highlight": "Approvals · Change review",
+    "subtitle": "Choose what the editor agent can read, change and run",
+    "stats": [
+      { "value": "3", "label": "Usage scenarios" },
+      { "value": "8", "label": "First-party sources" },
+      { "value": "VS Code Chat", "label": "Compare with" }
     ]
   }
 ]
