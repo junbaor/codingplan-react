@@ -367,7 +367,7 @@ const antigravity = definePlan({
   plansDescription: 'Note: Google AI Plus ($4.99/mo) provides the same Antigravity allowance as Free. Promotional Pro trials remain restricted to Hydrogen until converted to paid Pro.',
   purchaseUrl: 'https://antigravity.google/pricing/',
   plans: [
-    { name: 'Individual Free', badge: 'Free entry', price: '$0', unit: '/mo', features: ['App, IDE, CLI (agy) & IDE extensions', 'Gemini 4 Hydrogen + unlimited Tab autocomplete', 'Weekly refreshed baseline Agent quota', 'Personal GEMINI_API_KEY BYOK (local)'], audience: 'Trying Antigravity & light coding' },
+    { name: 'Individual Free', badge: 'Free entry', price: '$0', unit: '/mo', features: ['App, IDE, CLI (agy) & IDE extensions', 'Gemini 4 Hydrogen + unlimited Tab autocomplete', 'Weekly refreshed baseline Agent quota', 'Optional Gemini key for local use, separately billed'], audience: 'Trying Antigravity & light coding' },
     { name: 'Google AI Pro', badge: 'Best $20 value', price: '$19.99', unit: '/mo', discount: '$199.99/year ($16.67/mo) · 5TB storage + YouTube Lite', features: ['5-hour quota refresh with higher weekly cap', 'Gemini 4 Neon, Carbon & Hydrogen unlocked', 'Claude Opus 5.5 & Sonnet 5.5 (paid non-trial)', 'Custom Orchestrator, /boost, /teamwork & Remote Control'], audience: 'Developers wanting Gemini 4 + Claude 5.5 in one plan', featured: true, recommended: true },
     { name: 'Google AI Ultra 5x', badge: '5× Pro', price: '$99.99', unit: '/mo', discount: 'Includes 20TB storage + YouTube Premium Family', features: ['5× Pro 5-hour and weekly quotas', 'Separate pools for Gemini and Claude models', 'AI Credit Overages toggleable', 'Full multi-agent /swarm & Remote Agents'], audience: 'Full-time agentic engineers' },
     { name: 'Google AI Ultra 20x', badge: '20× Pro', price: '$199.99', unit: '/mo', discount: 'Cut from $249.99 · 30TB + $100/mo Cloud credits', features: ['20× Pro highest quota tier', '$100/mo Google Cloud developer credits included', 'Pilot third-party agent access', 'Enterprise option: $30/seat or $0-seat PAYG'], audience: 'Heavy parallel multi-agent power users' },
@@ -387,13 +387,14 @@ const antigravity = definePlan({
   sections: [{
     title: 'Key policies & limits',
     highlights: [
-      'Individual accounts only support personal Google AI Studio GEMINI_API_KEY BYOK — third-party OpenAI/Anthropic coding plans are not supported.',
+      'Personal accounts can use a Gemini API key for local desktop conversations. Antigravity CLI (agy) also accepts a Gemini-compatible endpoint. Key-based usage is billed by the corresponding provider.',
       'Google Workspace accounts cannot attach personal Pro/Ultra subscriptions and should use Gemini Enterprise ($30/seat or $0-seat PAYG).',
       'Gemini 4 Argon retires from AI Studio on Dec 15, 2026 (auto-routing to Carbon) and is already Enterprise-only in Antigravity.',
     ],
   }],
   tools: ['Antigravity App', 'Antigravity IDE', 'Antigravity CLI (agy)', 'VS Code', 'JetBrains', 'Xcode', 'Zed', 'Python SDK'],
   faqs: [
+    { question: 'Can I use a custom API endpoint in Antigravity CLI?', answer: 'Yes, if it implements the Gemini protocol. Set modelProvider to gemini, supply GEMINI_API_KEY and set GOOGLE_GEMINI_BASE_URL to the endpoint. An OpenAI-only or Anthropic-only service requires a different integration. See [Google’s CLI authentication guide](https://antigravity.google/docs/install/?tab=cli).' },
     { question: 'Does Google AI Plus ($4.99) upgrade Antigravity limits?', answer: 'No. Google’s documentation states Google AI Plus receives the same Antigravity tier as Individual Free (Hydrogen only, weekly refresh). Choose Google AI Pro ($19.99/mo) to unlock Neon, Carbon and Claude 5.5.' },
     { question: 'Why don’t I see Claude 5.5 on my Pro trial?', answer: 'Promotional or free Google AI Pro trials are limited to Hydrogen and lower caps; converting to paid Pro immediately unlocks Neon, Carbon and Claude Opus/Sonnet 5.5.' },
   ],

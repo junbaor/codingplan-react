@@ -26,7 +26,7 @@ const zhCommon: Record<string, RelatedLink> = {
   guideVolc: { kind: '教程', title: 'Claude Code 接入火山引擎方舟', description: 'Agent Plan 多模型切换与 Auto 调度教程。', href: '/blogs/claude-code-with-volcengine' },
   agentAntigravity: { kind: '工具', title: 'Google Antigravity 指南', description: 'App/IDE/CLI、Orchestrator 与 /swarm 架构详解。', href: '/agents/antigravity' },
   agentOpenCode: { kind: '工具', title: 'OpenCode 2.0 指南', description: '23 万星开源 Agent 与 Go/Plus/Teams 订阅。', href: '/agents/opencode' },
-  agentQoder: { kind: '工具', title: 'Qoder 智能体指南', description: '阿里系客户端，Qwen4-Max 0.4× 低消耗。', href: '/agents/qoder' },
+  agentQoder: { kind: '工具', title: 'Qoder 智能体指南', description: '核对国内版与国际版的模型接入和计费限制。', href: '/agents/qoder' },
   agentWorkBuddy: { kind: '工具', title: 'WorkBuddy / CodeBuddy 指南', description: '腾讯双端统一积分，原生直连腾讯云 Token Plan。', href: '/agents/workbuddy' },
   planTencentNew: { kind: '新版', title: '腾讯云新版 TokenHub Token Plan', description: '替代旧 Coding Plan 的在售积分制套餐（¥28/¥39 起）。', href: '/plans/tencent-token-plan' },
   planVolcAgent: { kind: '升级版', title: '火山方舟 Agent Plan 详解', description: '首两月 ¥9.9 延至 2027/3/31，含 M4 与 6 大 Harness。', href: '/plans/volcengine-agent' },

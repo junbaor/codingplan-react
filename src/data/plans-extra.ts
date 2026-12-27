@@ -43,7 +43,7 @@ export const antigravityPlan = definePlan({
   plansDescription: 'Antigravity 个人版随 Google AI 订阅自动解锁；Google AI Plus ($4.99/月) 在 Antigravity 内待遇等同免费版，升级编程额度请直接选 Pro ($19.99)。',
   purchaseUrl: 'https://antigravity.google/pricing/',
   plans: [
-    { name: 'Individual Free', badge: '零门槛免费', price: '$0', unit: '/月', features: ['Antigravity App / IDE / CLI / 扩展全端可用', '仅含 Gemini 4 Hydrogen + 无限 Tab 补全', '基础 Agent 额度每周刷新', '支持自带个人 GEMINI_API_KEY（本地）'], audience: '学生、尝鲜用户与轻度辅助开发' },
+    { name: 'Individual Free', badge: '零门槛免费', price: '$0', unit: '/月', features: ['Antigravity App / IDE / CLI / 扩展全端可用', '仅含 Gemini 4 Hydrogen + 无限 Tab 补全', '基础 Agent 额度每周刷新', '本地可自带 Gemini 密钥，API 费用另计'], audience: '学生、尝鲜用户与轻度辅助开发' },
     { name: 'Google AI Pro', badge: '海外 $20 档神价', price: '$19.99', unit: '/月', discount: '年付 $199.99/年（折 $16.67/月）· 含 5TB 存储 + YouTube Lite', features: ['高额度每 5 小时刷新（附更高周上限）', '解锁 Gemini 4 Neon / Carbon / Hydrogen 全系', '正式付费解锁 Claude Opus 5.5 & Sonnet 5.5', '解锁 Orchestrator 自定义、/boost、/teamwork、Remote Control'], audience: '追求最高性价比兼得 Gemini 4 + Claude 5.5 的开发者', featured: true, recommended: true },
     { name: 'Google AI Ultra 5x', badge: '5× Pro 额度', price: '$99.99', unit: '/月', discount: '含 20TB 存储 + YouTube Premium 家庭版', features: ['5× Pro 额度（5h 刷新 + 更高周上限）', 'Gemini 与 Claude 额度独立分池计算', '全量 6 项模型与 Orchestrator 自定义', '支持开启 AI Credit Overages 超额兜底'], audience: '全职高强度工程开发与重度 /swarm 用户' },
     { name: 'Google AI Ultra 20x', badge: '20× 最高配', price: '$199.99', unit: '/月', discount: '由原 $249.99 降价 · 含 30TB + $100/月 Google Cloud 额度', features: ['20× Pro 最高额度（5h 刷新 + 最高周上限）', '每月附赠 $100 Google Cloud 开发者额度', '第三方 Agent 试点接入资格', '另设企业 Gemini Enterprise（$30/席起或 $0 席位按量）'], audience: '全天候并行多 Agent 与重度架构团队' },
@@ -63,7 +63,7 @@ export const antigravityPlan = definePlan({
   },
   sections: [{
     title: '关键限制与使用避坑',
-    warning: 'Antigravity 个人账号不支持填第三方 OpenAI/Anthropic 兼容端点或国产 Coding Plan；仅支持个人 Google AI Studio GEMINI_API_KEY。Google Workspace 企业域名账号需走 Gemini Enterprise。',
+    warning: '桌面端个人账号可给本地对话配置 Gemini API Key。Antigravity CLI（agy）另支持 Gemini 兼容端点，密钥模式的模型用量按对应服务计费。工作账号请先核对组织授权。',
     cards: [
       { icon: '⚠️', title: '警惕 Pro 试用期限制', description: '免费或促销试用中的 Pro 账号不会立刻开放 Claude 5.5 与全额 Neon/Carbon，取消试用转正式付费即刻解锁。' },
       { icon: '🐝', title: 'Worktree 并行 /swarm', description: 'Coordinator 在独立 Git worktree 中协调多 Worker 与对抗式 Verifier，空闲零 Token 消耗。' },
@@ -74,8 +74,8 @@ export const antigravityPlan = definePlan({
   tools: ['Antigravity App', 'Antigravity IDE', 'Antigravity CLI (agy)', 'VS Code', 'JetBrains', 'Xcode', 'Zed', 'Python SDK'],
   faqs: [
     { question: 'Google AI Plus ($4.99) 能提升 Antigravity 额度吗？', answer: '不能。官方文档明确 Google AI Plus 在 Antigravity 内与免费个人版待遇相同（仅 Hydrogen、每周刷新），升级编程额度请直接选择 Google AI Pro（$19.99/月）。' },
-    { question: '为什么说 Antigravity Pro 是海外 $20 档性价比最高？', answer: '同为 ~$20/月，Antigravity Pro 同时内置了 Gemini 4 Neon/Carbon 与 Claude Opus/Sonnet 5.5（两个顶级阵营分池计），还附带 5TB 云存储与 YouTube Premium Lite，对比 Claude Pro（不含 Fable）或 Cursor Premium（$30 且第三方另收费）优势明显。' },
-    { question: 'Antigravity 能接入智谱 GLM 或火山方舟吗？', answer: '不能。Antigravity 仅支持 Google 官方订阅与自带 GEMINI_API_KEY；要接国产 Coding Plan 请用 Claude Code、OpenCode 2.0、TRAE 或 Kilo Code。' },
+    { question: 'Antigravity 和 Cursor 更名后的 Grok Build 怎么选？', answer: '需要 Gemini 模型和 Google AI 订阅权益，可先比较 Antigravity 的额度。需要原 Cursor 编辑器和 Tab 工作流，则查看 [Grok Build 套餐](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing)。新个人套餐从 Premium 起可选第三方模型，费用与自有模型周额度分开计算。' },
+    { question: 'Antigravity CLI 能接入智谱 GLM 或火山方舟吗？', answer: '先核对具体套餐是否提供兼容 Gemini 的接口。按 [Google 的 CLI 认证指南](https://antigravity.google/docs/install/?tab=cli) 将 modelProvider 设为 gemini，配置 GEMINI_API_KEY，并用 GOOGLE_GEMINI_BASE_URL 指定地址。仅提供 OpenAI 或 Anthropic 协议的端点无法直接套用这套配置。' },
   ],
 })
 

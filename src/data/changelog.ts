@@ -23,7 +23,7 @@ export const changelogPage = defineContentPage({
     description: '全面追踪主流大模型厂商、Coding Plan 套餐与 AI 编程 Agent 的发布、调价、改版与下线公告，按时间倒序排列，所有日期均核自官方公告。',
     stats: [
       { value: '2026-12', label: '最新追踪月份' },
-      { value: '9+12', label: '追踪平台与 Agent' },
+      { value: '11+34', label: '追踪平台与 Agent' },
       { value: '倒序', label: '最新在前' },
     ],
   },
@@ -33,6 +33,7 @@ export const changelogPage = defineContentPage({
       table: {
         columns: ['日期', '平台', '事件'],
         rows: [
+          ['12-27', 'Agent 专区', '新增双语 Agent 对比，覆盖 34 个评测主题，支持筛选版本和查看 2 至 4 款工具的功能差异。'],
           ['12-27', '智谱 / Z.ai', '国内与国际 Coding Plan 的 GLM-5.3-Flash 额度 5 折活动截止日更新至 2027 年 1 月 31 日。'],
           ['12-10', '预警提醒', '近期即将下线清单：Gemini 4 Argon（12/15 自动路由至 Carbon）、Kimi Code Plan 旧版 k3 / k3-256k（12/18 20:00 下线）、OpenAI Chat/Codex 旧版 GPT-5.6 Sol/Terra（12/23 退役）。'],
           ['12-09', 'OpenCode Go', '实时模型扩至 37 款（新增免费不训练模型 Muse Ember 1.1 Free）；Go / Go Plus / Go Teams 已完整收录 GLM-5.4、MiniMax M4、Kimi K3.1 Pro、Qwen4 Max、Step-5、Hy4 与 DeepSeek V4.1 Flash。'],
@@ -137,6 +138,6 @@ export const changelogPage = defineContentPage({
   related: [
     { kind: '优惠', title: '12 月最新优惠汇总', description: '过滤掉过期促销的真实有效折扣。', href: '/deals' },
     { kind: '模型', title: '17 款模型评测集合', description: '查看最新 Q4 旗舰模型的详细评测。', href: '/models' },
-    { kind: '工具', title: '12 款 AI 编程 Agent 指南', description: 'Cursor 改版、Roo 停服与新锐 Agent 全解。', href: '/agents' },
+    { kind: '工具', title: 'Agent 功能对比与评测', description: 'Cursor 改版、Roo 停服与新锐 Agent 全解。', href: '/agents' },
   ],
 })

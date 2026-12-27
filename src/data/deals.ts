@@ -55,7 +55,7 @@ export const dealsPage = defineContentPage({
         '低成本试水王：火山方舟 Agent Plan Small 首两月 ¥9.9（叠加邀请 9.5 折），一单摸遍 GLM-5.4 / K3.1 Pro / MiniMax M4 / DS V4.1（3 折）',
         '12 月新客捡漏：阿里云百炼 Lite 首月 ¥19.5（20K Credits）或 Essential ¥39.5（45K），直接跑 Qwen4-Max + GLM-5.4',
         '夜猫子极限省钱：MiniMax Code 23:00–09:00 闲时 0.5× + 智谱周末全天/夜间非高峰 0.5× + 百炼 22:00–08:00 Qwen3.8 4 折 / DeepSeek 5 折',
-        '自带 IDE 福利：Qoder 国内 12 月 Pro 首购 ¥29.9、TRAE 国内 Lite 首月 ¥39，免费版均支持零扣分 BYOK',
+        'Qoder 国内版 IDE 的基础版自带密钥功能限时开放，Repo Wiki 单独消耗 Credits。TRAE 国内 Lite 首月 ¥39。',
       ],
     },
     {

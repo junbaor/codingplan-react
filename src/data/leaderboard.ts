@@ -79,6 +79,6 @@ export const leaderboardPage = defineContentPage({
   related: [
     { kind: '优惠', title: '12 月邀请码与优惠汇总', description: '榜单低价对应的官方直达入口。', href: '/deals' },
     { kind: '模型', title: '17 款模型评测集合', description: '深入对比 GLM-5.4 / M4 / K3.1 Pro / Qwen4-Max。', href: '/models' },
-    { kind: '工具', title: '12 款 AI 编程 Agent 指南', description: '看看你的工具最配哪家套餐。', href: '/agents' },
+    { kind: '工具', title: 'Agent 功能对比与评测', description: '看看你的工具最配哪家套餐。', href: '/agents' },
   ],
 })

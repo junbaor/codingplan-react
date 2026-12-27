@@ -58,13 +58,13 @@ export const whatIsCodingPlan = defineContentPage({
     },
   ],
   faqs: [
-    { question: 'Coding Plan 和 AI IDE 自带订阅（Cursor / TRAE / Antigravity）有什么区别？', answer: 'Coding Plan 是纯模型额度订阅，通过 API Key 插到任意兼容工具上；IDE 订阅把软件特权（如 Tab 补全、Cloud Agents、云电脑）与模型额度打包在一起。现在常见组合是「免费开放 BYOK 的工具（OpenCode/TRAE/Qoder/Cline）+ 高性价比 Coding Plan」。' },
+    { question: 'Coding Plan 和 AI IDE 自带订阅（Grok Build 原 Cursor / TRAE / Antigravity）有什么区别？', answer: 'Coding Plan 是纯模型额度订阅，通过 API Key 插到任意兼容工具上；IDE 订阅把软件特权（如 Tab 补全、Cloud Agents、云电脑）与模型额度打包在一起。现在常见组合是「免费开放 BYOK 的工具（OpenCode/TRAE/Qoder/Cline）+ 高性价比 Coding Plan」。' },
     { question: '额度用完了会自动扣信用卡或阿里云余额吗？', answer: '默认绝大多数平台不会（智谱、百炼模型 Credits、MiniMax、火山 Coding Plan 均用完即停）；只有显式开启超额后付费（如方舟 Agent Plan、OpenCode Extra Usage、Kimi 加油包、Claude Usage Credits）时才会续扣。' },
   ],
   related: [
     { kind: '选型', title: '哪家 Coding Plan 最便宜？', description: '2026 年 12 月入门价与单位成本排行。', href: '/blogs/cheapest-coding-plan' },
     { kind: '选型', title: 'Coding Plan 哪个好？怎么选', description: '按旗舰模型与使用场景对号入座。', href: '/blogs/best-coding-plan' },
-    { kind: '工具', title: '12 款 AI 编程 Agent 指南', description: '选完套餐再挑顺手的智能体。', href: '/agents' },
+    { kind: '工具', title: 'Agent 功能对比与评测', description: '选完套餐再挑顺手的智能体。', href: '/agents' },
   ],
 })
 
@@ -97,7 +97,7 @@ export const cheapestCodingPlan = defineContentPage({
         columns: ['平台', '当前最低价', '常规月价', '省钱核心说明'],
         featuredColumn: 1,
         rows: [
-          ['Google Antigravity / TRAE 免费', '$0 / ¥0', '$0 / ¥0', 'Antigravity 免费用 Gemini 4 Hydrogen；TRAE/Qoder 免费赠积分且支持零扣分 BYOK'],
+          ['Google Antigravity / TRAE 免费', '$0 / ¥0', '$0 / ¥0', 'Antigravity 免费用 Gemini 4 Hydrogen；Qoder 国内版 IDE 的基础版 BYOK 限时开放，模型服务另计费'],
           ['火山引擎方舟 Agent Plan', '¥9.9/月（首两月）', '¥40/月', '2.5 折至 2027/3/31，12/31 前受邀再 9.5 折，DS V4.1 3 折'],
           ['阿里云百炼 Token Plan', '¥19.5/月（新客首月）', '¥39/月', '5 折至 2027/1/1（20K Credits），含 Qwen4-Max + GLM-5.4'],
           ['腾讯云 TokenHub Hy 版', '¥28/月', '¥28/月', '专注混元 Hy4 / Hy4 flash；通用多模型版 ¥39/月起'],
@@ -148,7 +148,7 @@ export const bestCodingPlan = defineContentPage({
     description: '经过 2026 Q4 模型大换代与取消 5h 限额潮，选套餐的标准已经彻底改写。下面按 8 个真实开发场景给出直接答案，每条结论均可跳转对应模型与套餐页核对依据。',
     stats: [
       { value: '8 大场景', label: '直接对号入座' },
-      { value: '17+12', label: '模型与 Agent 支撑' },
+      { value: '17+38', label: '模型与 Agent 支撑' },
       { value: '2026-12', label: '最新核实口径' },
     ],
   },
@@ -183,12 +183,12 @@ export const bestCodingPlan = defineContentPage({
     },
   ],
   faqs: [
-    { question: 'Cursor 怎么不在 2026 年底的首选推荐里了？', answer: 'Cursor 于 2026/10/12 切至 The X Subscription 后，套餐周额度仅限 Grok 与 Composer 2.5，调用 Claude / GPT / Gemini 需从第 1 次起另按 API 预付扣费，且 BYOK 门槛提至 Premium $30/月。同等预算下，Antigravity Pro ($19.99) 或 TRAE/OpenCode 搭配国产 Coding Plan 性价比高出许多。' },
+    { question: 'Cursor 更名为 Grok Build 后，第三方模型怎么收费？', answer: '按 [官方更名公告](https://grok.com/news/cursor-is-now-grok-build)，Cursor 已成为 Grok Build 桌面应用。新个人套餐的周额度用于 Grok 和 Composer。Premium（$30/月）及以上可用预付余额调用第三方模型，也可为支持的聊天模型自带密钥。旧套餐用户需按 [现行与旧版价目表](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing) 对照自己的档位。' },
     { question: '如果只买一个国产套餐，2026 年 12 月闭眼选哪家？', answer: '预算 ¥50 内选火山方舟 Agent Plan Small 或 MiniMax Go（体验 M4）；预算 ¥100–¥350 主力干活在阿里云百炼 Pro（¥312 含 Qwen4-Max+GLM-5.4）、MiniMax Explore/Build 与智谱包年之间按是否在意 5 小时限额做最终决定。' },
   ],
   related: [
     { kind: '模型', title: '17 款编程大模型评测集合', description: '先看模型实力再定承载套餐。', href: '/models' },
-    { kind: '工具', title: '12 款 AI 编程 Agent 指南', description: '为你的套餐挑最顺手的客户端。', href: '/agents' },
+    { kind: '工具', title: 'Agent 功能对比与评测', description: '为你的套餐挑最顺手的客户端。', href: '/agents' },
     { kind: '榜单', title: 'Coding Plan 性价比排行榜', description: '九平台完整指标表。', href: '/leaderboard' },
   ],
 })

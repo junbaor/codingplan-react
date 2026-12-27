@@ -1,8 +1,8 @@
 # CodingPlan.org
 
-> Compare AI coding subscriptions, frontier coding models, and AI coding agents side by side — verified December 11, 2026.
+> Compare AI coding subscriptions, frontier coding models, and AI coding agents side by side.
 
-CodingPlan.org is an independent bilingual (Chinese & English) comparison site tracking 12 Chinese & 7 international AI coding plans, 17 coding models (8 Q4 2026 flagships with English mirrors), and 12 AI coding agents (8 with English mirrors) across 87 indexed pages.
+CodingPlan.org is an independent bilingual (Chinese & English) comparison site tracking 12 Chinese & 7 international AI coding plans, 17 coding models (8 Q4 2026 flagships with English mirrors), and 34 bilingual agent reviews plus existing guides (38 Chinese and 36 English agent detail pages) across 141 site URLs.
 
 ## Core Hubs & Pages
 
@@ -12,7 +12,7 @@ CodingPlan.org is an independent bilingual (Chinese & English) comparison site t
 - [Leaderboard (ZH)](https://codingplan.org/leaderboard) | [Leaderboard (EN)](https://codingplan.org/en/leaderboard): Price-performance and quota-freedom rankings across Chinese & international plans
 - [Changelog](https://codingplan.org/changelog): Reverse-chronological 2026 timeline of launches, price cuts, rebrands and retirements
 - [Models Hub (ZH — 17 Models)](https://codingplan.org/models) | [Models Hub (EN — 8 Q4 Flagships)](https://codingplan.org/en/models)
-- [Agents Hub (ZH — 12 Agents)](https://codingplan.org/agents) | [Agents Hub (EN — 8 Agents)](https://codingplan.org/en/agents)
+- [Agent comparison (ZH)](https://codingplan.org/agents) | [Agent comparison (EN)](https://codingplan.org/en/agents)
 
 ## Dedicated Platform Plan Pages
 
@@ -50,16 +50,50 @@ CodingPlan.org is an independent bilingual (Chinese & English) comparison site t
 - Qwen4-Max: [ZH](https://codingplan.org/models/qwen4-max) | [EN](https://codingplan.org/en/models/qwen4-max)
 - MiMo-V2.6-Pro: [ZH](https://codingplan.org/models/mimo-v2.6-pro) | [EN](https://codingplan.org/en/models/mimo-v2.6-pro)
 
-## Bilingual AI Coding Agent Pages (ZH & EN)
+## Agent reviews in Chinese and English
 
-- Google Antigravity: [ZH](https://codingplan.org/agents/antigravity) | [EN](https://codingplan.org/en/agents/antigravity)
-- Claude Code: [ZH](https://codingplan.org/agents/claude-code) | [EN](https://codingplan.org/en/agents/claude-code)
-- OpenAI Codex: [ZH](https://codingplan.org/agents/codex) | [EN](https://codingplan.org/en/agents/codex)
-- OpenCode 2.0: [ZH](https://codingplan.org/agents/opencode) | [EN](https://codingplan.org/en/agents/opencode)
-- Cursor (X Subscription): [ZH](https://codingplan.org/agents/cursor) | [EN](https://codingplan.org/en/agents/cursor)
-- GitHub Copilot: [ZH](https://codingplan.org/agents/github-copilot) | [EN](https://codingplan.org/en/agents/github-copilot)
-- Cline v4: [ZH](https://codingplan.org/agents/cline) | [EN](https://codingplan.org/en/agents/cline)
-- Kilo Code: [ZH](https://codingplan.org/agents/kilo-code) | [EN](https://codingplan.org/en/agents/kilo-code)
-- China Integrated Agents (ZH): [TRAE](https://codingplan.org/agents/trae) | [Qoder](https://codingplan.org/agents/qoder) | [WorkBuddy](https://codingplan.org/agents/workbuddy) | [Roo Code Sunset Guide](https://codingplan.org/agents/roo-code)
+These reviews distinguish documented capabilities from hands-on testing. Check the edition, region, billing conditions and dated sources before comparing features.
 
-Last verified: 2026-12-11. Verify live checkout prices on each provider's official website.
+- Alma ([ZH](https://codingplan.org/agents/alma) | [EN](https://codingplan.org/en/agents/alma)) — Bring the terminal tasks that need your input to the top
+- Cherry Studio ([ZH](https://codingplan.org/agents/cherry-studio) | [EN](https://codingplan.org/en/agents/cherry-studio)) — Turn a selected knowledge base into a repeatable document workflow
+- Cindy ([ZH](https://codingplan.org/agents/cindy) | [EN](https://codingplan.org/en/agents/cindy)) — Hand an active task between Claude Code, Codex and Pi
+- Claude Code ([ZH](https://codingplan.org/agents/claude-code) | [EN](https://codingplan.org/en/agents/claude-code)) — Give each reviewer a focused role in your repository
+- Claude Science ([ZH](https://codingplan.org/agents/claude-science) | [EN](https://codingplan.org/en/agents/claude-science)) — Trace a research figure back to its analysis code
+- Codex ([ZH](https://codingplan.org/agents/codex) | [EN](https://codingplan.org/en/agents/codex)) — Local edits, parallel worktrees and cloud tasks
+- Cursor ([ZH](https://codingplan.org/agents/cursor) | [EN](https://codingplan.org/en/agents/cursor)) — The desktop workflow and migration from Cursor CLI
+- DeepSeek Harness ([ZH](https://codingplan.org/agents/deepseek-harness) | [EN](https://codingplan.org/en/agents/deepseek-harness)) — Compose an agent from folders, model routes and plugins
+- DS Bot ([ZH](https://codingplan.org/agents/ds-bot) | [EN](https://codingplan.org/en/agents/ds-bot)) — Give persistent bots a shared task board
+- DSH Desktop ([ZH](https://codingplan.org/agents/dsh-desktop) | [EN](https://codingplan.org/en/agents/dsh-desktop)) — Turn existing templates into editable Office files
+- Gemini CLI ([ZH](https://codingplan.org/agents/gemini-cli) | [EN](https://codingplan.org/en/agents/gemini-cli)) — Check account eligibility before migrating
+- GitHub Copilot ([ZH](https://codingplan.org/agents/github-copilot) | [EN](https://codingplan.org/en/agents/github-copilot)) — Move from issue triage in the CLI to cloud execution
+- Google Antigravity ([ZH](https://codingplan.org/agents/antigravity) | [EN](https://codingplan.org/en/agents/antigravity)) — Coordinate tasks across the terminal, desktop and remote environments
+- Grok App ([ZH](https://codingplan.org/agents/grok-app) | [EN](https://codingplan.org/en/agents/grok-app)) — Add a board, diff review and schedules to a local Grok CLI
+- Grok Build CLI ([ZH](https://codingplan.org/agents/grok-build) | [EN](https://codingplan.org/en/agents/grok-build)) — Plan in the terminal and carry repeatable tasks into CI
+- Kimi Code ([ZH](https://codingplan.org/agents/kimi-code) | [EN](https://codingplan.org/en/agents/kimi-code)) — Migrate old sessions and delegate focused work
+- Kiro Crew ([ZH](https://codingplan.org/agents/kiro-crew) | [EN](https://codingplan.org/en/agents/kiro-crew)) — Carry schedules, approvals and project lessons across sessions
+- Lody ([ZH](https://codingplan.org/agents/lody) | [EN](https://codingplan.org/en/agents/lody)) — Hand a teammate a live coding session with its worktree
+- MiniMax Code ([ZH](https://codingplan.org/agents/minimax-code) | [EN](https://codingplan.org/en/agents/minimax-code)) — Automate reviews in the CLI and work with files on desktop
+- Muse Code ([ZH](https://codingplan.org/agents/muse-code) | [EN](https://codingplan.org/en/agents/muse-code)) — Move a terminal task into CI
+- oh-my-pi ([ZH](https://codingplan.org/agents/oh-my-pi) | [EN](https://codingplan.org/en/agents/oh-my-pi)) — Bring language servers, debugging and parallel tasks to the terminal
+- OpenBot ([ZH](https://codingplan.org/agents/openbot) | [EN](https://codingplan.org/en/agents/openbot)) — Delegate work across agents and keep the workspace intact
+- OpenCode ([ZH](https://codingplan.org/agents/opencode) | [EN](https://codingplan.org/en/agents/opencode)) — Choose a model and permission set for each job
+- Orca ([ZH](https://codingplan.org/agents/orca) | [EN](https://codingplan.org/en/agents/orca)) — Separate tasks by worktree and send line-level feedback
+- Pi ([ZH](https://codingplan.org/agents/pi) | [EN](https://codingplan.org/en/agents/pi)) — Customize the CLI or share a workspace with Roam
+- PI-Desktop ([ZH](https://codingplan.org/agents/pi-desktop) | [EN](https://codingplan.org/en/agents/pi-desktop)) — Revisit parallel Pi tasks in a desktop workspace
+- PopAgent ([ZH](https://codingplan.org/agents/popagent) | [EN](https://codingplan.org/en/agents/popagent)) — A pop-up Mac assistant with parallel coding sessions
+- Qoder ([ZH](https://codingplan.org/agents/qoder) | [EN](https://codingplan.org/en/agents/qoder)) — Split work across your editor, terminal and desktop
+- Qwen Code ([ZH](https://codingplan.org/agents/qwen-code) | [EN](https://codingplan.org/en/agents/qwen-code)) — Compare model implementations in isolated worktrees
+- T3 Code ([ZH](https://codingplan.org/agents/t3-code) | [EN](https://codingplan.org/en/agents/t3-code)) — Delegate across Claude and Codex and approve steps by phone
+- VS Code Chat ([ZH](https://codingplan.org/agents/vscode) | [EN](https://codingplan.org/en/agents/vscode)) — Plan a change, run tests and inspect each edit in the editor
+- WorkBuddy ([ZH](https://codingplan.org/agents/workbuddy) | [EN](https://codingplan.org/en/agents/workbuddy)) — Build deliverables from project files and spreadsheets in one workspace
+- ZCode ([ZH](https://codingplan.org/agents/zcode) | [EN](https://codingplan.org/en/agents/zcode)) — Trace a browser element to a code change
+- Zed ([ZH](https://codingplan.org/agents/zed) | [EN](https://codingplan.org/en/agents/zed)) — Choose what the editor agent can read, change and run
+
+## Additional guides
+
+- Cline [ZH](https://codingplan.org/agents/cline) | [EN](https://codingplan.org/en/agents/cline)
+- Kilo Code [ZH](https://codingplan.org/agents/kilo-code) | [EN](https://codingplan.org/en/agents/kilo-code)
+- [TRAE](https://codingplan.org/agents/trae)
+- [Roo Code migration archive](https://codingplan.org/agents/roo-code)
+
+Agent review update: 2026-12-27. Verify live checkout prices on each provider’s official website.

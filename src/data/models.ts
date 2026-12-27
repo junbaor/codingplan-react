@@ -372,7 +372,7 @@ export const qwen35Plus = defineContentPage({
         featuredColumn: 1,
         rows: [
           ['阿里云百炼 Token Plan', '¥19.5 首月 / ¥39 常规', '四档月度 Credits（20K–200K），全含 Qwen4-Max 与 3.8 系列'],
-          ['Qoder（阿里 AI IDE）', '¥59/月（首月 ¥29.9）', '主客户端直选 Qwen4-Max（0.4× 低倍率）'],
+          ['Qoder（阿里 AI IDE）', '按账号与地区计费', '自定义模型以客户端目录为准，供应商单独计费'],
         ],
         rowLinks: ['/plans/aliyun', '/agents/qoder'],
       },
