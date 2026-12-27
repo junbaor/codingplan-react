@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 react 的 JSX 渲染，无运行时依赖
- * [OUTPUT]: 对外提供 AntiPiracyComment 服务端组件，在 <head> 输出反抄袭与 AI Agent 声明 HTML 注释
+ * [OUTPUT]: 对外提供 AntiPiracyComment 服务端组件，在 <head> 输出不可执行的反抄袭与 AI Agent 声明 HTML 注释
  * [POS]: components 的反抄袭 HTML 注释层，被中英文根布局 head 各挂载一次，与 AntiPiracy 控制台声明互补
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -19,5 +19,5 @@ const COMMENT = `<!--
 -->`
 
 export function AntiPiracyComment() {
-  return <script dangerouslySetInnerHTML={{ __html: COMMENT }} />
+  return <script type="text/plain" dangerouslySetInnerHTML={{ __html: COMMENT }} />
 }
