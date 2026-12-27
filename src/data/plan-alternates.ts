@@ -1,9 +1,10 @@
 /**
- * [INPUT]: 依赖 site-version 的 siteUrl 与双语路由映射表
+ * [INPUT]: 依赖 agent-catalog 产品目录、site-version 的 siteUrl 与双语路由映射表
  * [OUTPUT]: 对外提供 zh↔en 跨语言等效套餐、模型、Agent 与集合页的 hreflang alternates 构造器
  * [POS]: data 的国际化 SEO 映射唯一真相源，供 plans / plans-en / models / agents / hubs / sitemap 统一引用
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
+import { reviewSlugs, extraGuides } from './agent-catalog'
 import { siteUrl } from './site-version'
 
 /** zh slug → en slug（双向等效），未列出的 slug 无跨语言等效页 */
@@ -29,16 +30,7 @@ export const bilingualModelSlugs = [
 ] as const
 
 /** 拥有英文姊妹页的 agent slug 清单（双语同 slug） */
-export const bilingualAgentSlugs = [
-  'antigravity',
-  'claude-code',
-  'codex',
-  'opencode',
-  'cursor',
-  'github-copilot',
-  'cline',
-  'kilo-code',
-] as const
+export const bilingualAgentSlugs = [...reviewSlugs, ...extraGuides.filter(a => a.en).map(a => a.slug)]
 
 const bilingualModelSet = new Set<string>(bilingualModelSlugs)
 const bilingualAgentSet = new Set<string>(bilingualAgentSlugs)
