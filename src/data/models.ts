@@ -106,7 +106,7 @@ export const glm52 = defineContentPage({
       highlights: [
         '纯文本开源自托管需求：直接升级同基座强化后的开源 GLM-5.3（Terminal-Bench 3.0 由 4.6 跃升至 28.3）',
         '智谱 Coding Plan 用户：直接切 GLM-5.4，同等积分额度可用 Token 增加 50% 且获得原生视觉/视频理解',
-        '高频低成本场景：切换已开源的 GLM-5.3-Flash（智谱套餐至 12/24 限时 5 折）',
+        '高频低成本场景：切换已开源的 GLM-5.3-Flash（智谱套餐至 2027/1/31 限时 5 折）',
       ],
     },
   ],
@@ -436,8 +436,8 @@ export const glm5Turbo = defineContentPage({
   slug: 'glm-5-turbo',
   accent: 'green',
   seo: {
-    title: 'GLM-5-Turbo 现状与继任者 GLM-5.3-Flash（至 12/24 限时 5 折）评测 2026',
-    description: '智谱高速省额档 GLM-5-Turbo 现已全面由开源原生多模态模型 GLM-5.3-Flash 接任：320B/18B、DeepSWE v1.1 63.4，智谱 Coding Plan 于 2026/11/24–12/24 期间提供限时 5 折（等效 2× 额度），叠加非高峰再省一半。',
+    title: 'GLM-5-Turbo 现状与继任者 GLM-5.3-Flash（至 2027/1/31 限时 5 折）评测 2026',
+    description: '智谱高速省额档 GLM-5-Turbo 现已全面由开源原生多模态模型 GLM-5.3-Flash 接任：320B/18B、DeepSWE v1.1 63.4，智谱 Coding Plan 于 2026/11/24–2027/1/31 期间提供限时 5 折（等效 2× 额度），叠加非高峰再省一半。',
     canonical: 'https://codingplan.org/models/glm-5-turbo',
     locale: 'zh-CN',
     ogType: 'article',
@@ -446,9 +446,9 @@ export const glm5Turbo = defineContentPage({
     badge: '高速省额档 · 继任 GLM-5.3-Flash',
     title: 'GLM-5-Turbo',
     highlight: '已由 GLM-5.3-Flash 接任',
-    description: '原 GLM-5-Turbo 高速省额定位已全面由开源原生多模态模型 GLM-5.3-Flash 承接：320B/18B 混合注意力架构、DeepSWE v1.1 63.4，并在 2026/11/24–12/24 期间享智谱 Coding Plan 限时 5 折积分消耗（等效 2 倍额度）。',
+    description: '原 GLM-5-Turbo 高速省额定位已全面由开源原生多模态模型 GLM-5.3-Flash 承接：320B/18B 混合注意力架构、DeepSWE v1.1 63.4，并在 2026/11/24–2027/1/31 期间享智谱 Coding Plan 限时 5 折积分消耗（等效 2 倍额度）。',
     stats: [
-      { value: '5 折', label: '5.3-Flash 至 12/24' },
+      { value: '5 折', label: '5.3-Flash 至 2027/1/31' },
       { value: '63.4', label: 'DeepSWE v1.1' },
       { value: '已开源', label: '320B / 18B 激活' },
     ],
@@ -460,7 +460,7 @@ export const glm5Turbo = defineContentPage({
         columns: ['平台', '入门价', 'GLM-5.3-Flash 可用性与优惠'],
         featuredColumn: 1,
         rows: [
-          ['智谱 GLM Coding Plan', '¥118/月（包年 ¥82.6）', '全档可用 · 11/24–12/24 限时 5 折 + 非高峰再 5 折'],
+          ['智谱 GLM Coding Plan', '¥118/月（包年 ¥82.6）', '全档可用 · 11/24–2027/1/31 限时 5 折 + 非高峰再 5 折'],
           ['OpenCode Go', '$10/月（年付 $9）', 'Go 月额 $60 / Go Plus $180，日常高性价比快档'],
           ['火山引擎方舟', '¥9.9 首购（Agent）/ ¥40', 'Coding & Agent Plan 均在服'],
         ],
@@ -469,7 +469,7 @@ export const glm5Turbo = defineContentPage({
     },
   ],
   faqs: [
-    { question: '现在智谱套餐里该用 GLM-5.3-Flash 还是 GLM-5.4？', answer: '日常高频问答、看图读文档与小改动用 GLM-5.3-Flash（至 12/24 限时 5 折系数 1.15/0.28/4，极省积分）；复杂跨文件重构与长程工程直接切 GLM-5.4（系数 4.6/1.1/16，比 5.3 省 1/3）。' },
+    { question: '现在智谱套餐里该用 GLM-5.3-Flash 还是 GLM-5.4？', answer: '日常高频问答、看图读文档与小改动用 GLM-5.3-Flash（至 2027/1/31 限时 5 折系数 1.15/0.28/4，极省积分）；复杂跨文件重构与长程工程直接切 GLM-5.4（系数 4.6/1.1/16，比 5.3 省 1/3）。' },
   ],
   related: [
     { kind: '新旗舰', title: 'GLM-5.4 评测', description: '智谱 11/23 发布的 Loop Transformer 新旗舰。', href: '/models/glm-5.4' },

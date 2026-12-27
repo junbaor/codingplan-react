@@ -39,7 +39,7 @@ export const glmVsKimi = defineContentPage({
           ['Q4 旗舰模型', 'GLM-5.4（11/23，Loop Transformer，1.5× 用量）', 'Kimi K3.1 Pro（10/23 开源，Terminal-Bench 4.0 65.7%）'],
           ['1M 上下文门槛', '全档直接开放（建议自动压缩设 512K）', 'K2.8 Preview 全档 1M；K3.1 Pro 需 Pro ¥199 起'],
           ['额度与限额规则', '5h（2K–28K）+ 7 天周积分（10K–140K），无月上限', '取消周限额；5h 滚动频限 + 月度共享池'],
-          ['折扣与闲时福利', '非高峰（含周末全天）5 折；5.3-Flash 至 12/24 5 折', '连包年 8 折（Ultra 省 ¥3,360）；无分时段折扣'],
+          ['折扣与闲时福利', '非高峰（含周末全天）5 折；5.3-Flash 至 2027/1/31 5 折', '连包年 8 折（Ultra 省 ¥3,360）；无分时段折扣'],
           ['超限兜底方式', '10K/30K/70K 积分加油包（2 个月有效）', '¥25 起加油包，余额永不过期自动兜底'],
           ['配套工具与生态', '4 类内置 MCP + 开源 ZCode + 20+ 工具', 'Kimi Code CLI/Desktop/VS Code + Kimi Claw + 办公会员'],
         ],
@@ -120,7 +120,7 @@ export const claudeVsGlm = defineContentPage({
   ],
   faqs: [
     { question: 'Is Claude Max 20x still available?', answer: 'Yes, it was renamed to Claude Ultra ($200/mo) on Oct 30, 2026 — verified accounts no longer have a 5-hour limit and now receive $200/mo in Claude Platform API credits.' },
-    { question: 'Can I run GLM-5.4 inside Claude Code?', answer: 'Yes. Z.ai exposes Anthropic-compatible endpoints so you can point Claude Code CLI at GLM-5.4, GLM-5.3 or GLM-5.3-Flash (50% off through Dec 24).' },
+    { question: 'Can I run GLM-5.4 inside Claude Code?', answer: 'Yes. Z.ai exposes Anthropic-compatible endpoints so you can point Claude Code CLI at GLM-5.4, GLM-5.3 or GLM-5.3-Flash (50% off through Jan 31, 2027).' },
   ],
   related: [
     { kind: 'Plan', title: 'Claude Code Plan Guide', description: 'Pro, Max and Ultra details.', href: '/en/plans/claude' },

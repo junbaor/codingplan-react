@@ -49,7 +49,7 @@ source ~/.zshrc`,
         },
         {
           name: '启动并按场景切换模型',
-          description: '复杂重构与多模态任务直接用 glm-5.4（比 glm-5.3 省 1/3 积分）；日常高频小改动可切 glm-5.3-flash（至 12/24 限时 5 折等效 2× 额度）。',
+          description: '复杂重构与多模态任务直接用 glm-5.4（比 glm-5.3 省 1/3 积分）；日常高频小改动可切 glm-5.3-flash（至 2027/1/31 限时 5 折等效 2× 额度）。',
           code: `cd your-project
 claude
 /model   # 切换 glm-5.4 / glm-5.3 / glm-5.3-flash`,

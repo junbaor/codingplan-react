@@ -81,7 +81,7 @@ const glm = definePlan({
   slug: 'glm', accent: 'blue', availability: 'active',
   seo: {
     title: 'GLM Coding Plan Pricing 2026: Subscription Cost from $18/mo',
-    description: 'Z.ai GLM Coding Plan pricing: Lite $18 / Pro $80 / Max $168 monthly (yearly -30% from $12.6/mo). Now featuring GLM-5.4 (Nov 23 Loop Transformer, 1.5× effective quota vs 5.3) and GLM-5.3-Flash (50% off promo through Dec 24), plus 50% off-peak credits.',
+    description: 'Z.ai GLM Coding Plan pricing: Lite $18 / Pro $80 / Max $168 monthly (yearly -30% from $12.6/mo). Now featuring GLM-5.4 (Nov 23 Loop Transformer, 1.5× effective quota vs 5.3) and GLM-5.3-Flash (50% off promo through Jan 31, 2027), plus 50% off-peak credits.',
     canonical: 'https://codingplan.org/en/plans/glm', locale: 'en', ogType: 'article',
   },
   hero: {
@@ -96,7 +96,7 @@ const glm = definePlan({
   models: [
     { icon: '🚀', name: 'GLM-5.4 (Nov 23)', description: 'First Loop Transformer flagship (1M context, native video/image/file multimodal input, generalized coding). Credits coefficient is two-thirds of GLM-5.3, yielding 1.5× more tokens per Credit.', badge: 'New flagship · 1.5× quota' },
     { icon: '🔷', name: 'GLM-5.3', description: 'Open-weights 753B text coding flagship (Terminal-Bench 3.0 28.3, DeepSWE v1.1 66.9, FrontierSWE 78.1), available on all tiers.', badge: 'Open weights' },
-    { icon: '⚡', name: 'GLM-5.3-Flash', description: 'Open-weights 320B/18B native multimodal fast model (DeepSWE v1.1 63.4). Runs at 50% Credits discount (2× quota) from Nov 24 to Dec 24, 2026.', badge: '50% off until Dec 24' },
+    { icon: '⚡', name: 'GLM-5.3-Flash', description: 'Open-weights 320B/18B native multimodal fast model (DeepSWE v1.1 63.4). Runs at 50% Credits discount (2× quota) from Nov 24, 2026 to Jan 31, 2027.', badge: '50% off until Jan 31, 2027' },
   ],
   plansTitle: 'Plans',
   plansDescription: 'Monthly prices with quarterly 20% and yearly 30% discounts. Credits refresh on a 5-hour + 7-day weekly window (no monthly cap); off-peak usage (outside Mon–Fri 14:00–18:00 UTC+8) deducts 50%.',
@@ -125,7 +125,7 @@ const glm = definePlan({
     description: 'Peak window is Mon–Fri 14:00–18:00 (UTC+8); all other hours including full weekends deduct 50% fewer Credits.',
     cards: [
       { icon: '⚡', title: 'GLM-5.4 1.5× efficiency', description: 'Lower Credits rate (4.6/1.1/16 vs 6.9/1.7/24 for 5.3) stretches every weekly pool across all tools.' },
-      { icon: '🎁', title: 'GLM-5.3-Flash 50% off', description: 'From Nov 24 to Dec 24, 2026, GLM-5.3-Flash deducts half Credits (2× effective allowance).' },
+      { icon: '🎁', title: 'GLM-5.3-Flash 50% off', description: 'From Nov 24, 2026 to Jan 31, 2027, GLM-5.3-Flash deducts half Credits (2× effective allowance).' },
       { icon: '👁️', title: '4 built-in MCP tools', description: 'Visual understanding (5.3-Flash rate), web search, web reader and Zread repo access (1.2 Credits/call) on every tier.' },
       { icon: '🔓', title: 'Open ecosystem', description: 'GLM-5.3, GLM-5.3-Flash and ZCode (Apache-2.0) are open source; GLM-5.4 weights are planned after safety hardening.' },
     ],

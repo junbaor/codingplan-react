@@ -11,13 +11,13 @@ export const changelogPage = defineContentPage({
   accent: 'cyan',
   seo: {
     title: 'Coding Plan 变更记录 2026 - GLM-5.4 / MiniMax M4 / Qwen4-Max / GPT-6.2 / Fable 5.2 时间线',
-    description: '2026 年 AI Coding Plan 与前沿模型/Agent 变更时间线（更新至 12 月 10 日）：MiniMax M4 与 Scale 档、GLM-5.4 与 1.5× 系数、Qwen4-Max 与百炼 Pro 降价 ¥312、GPT-6.2、Claude Fable 5.2 & Ultra 更名、Gemini 4 Neon、Cursor X Subscription、Kimi K3.1 Pro 与 K3 下线倒计时。',
+    description: '2026 年 AI Coding Plan 与前沿模型/Agent 变更时间线（更新至 12 月 27 日）：MiniMax M4 与 Scale 档、GLM-5.4 与 1.5× 系数、Qwen4-Max 与百炼 Pro 降价 ¥312、GPT-6.2、Claude Fable 5.2 & Ultra 更名、Gemini 4 Neon、Cursor X Subscription、Kimi K3.1 Pro 与 K3 下线倒计时。',
     canonical: 'https://codingplan.org/changelog',
     locale: 'zh-CN',
     ogType: 'article',
   },
   hero: {
-    badge: '变更记录 · 更新至 2026-12-10',
+    badge: '变更记录 · 更新至 2026-12-27',
     title: 'Coding Plan',
     highlight: '2026 全年变更记录',
     description: '全面追踪主流大模型厂商、Coding Plan 套餐与 AI 编程 Agent 的发布、调价、改版与下线公告，按时间倒序排列，所有日期均核自官方公告。',
@@ -33,6 +33,7 @@ export const changelogPage = defineContentPage({
       table: {
         columns: ['日期', '平台', '事件'],
         rows: [
+          ['12-27', '智谱 / Z.ai', '国内与国际 Coding Plan 的 GLM-5.3-Flash 额度 5 折活动截止日更新至 2027 年 1 月 31 日。'],
           ['12-10', '预警提醒', '近期即将下线清单：Gemini 4 Argon（12/15 自动路由至 Carbon）、Kimi Code Plan 旧版 k3 / k3-256k（12/18 20:00 下线）、OpenAI Chat/Codex 旧版 GPT-5.6 Sol/Terra（12/23 退役）。'],
           ['12-09', 'OpenCode Go', '实时模型扩至 37 款（新增免费不训练模型 Muse Ember 1.1 Free）；Go / Go Plus / Go Teams 已完整收录 GLM-5.4、MiniMax M4、Kimi K3.1 Pro、Qwen4 Max、Step-5、Hy4 与 DeepSeek V4.1 Flash。'],
           ['12-08', '阿里云百炼', 'Token Plan 团队版新增支持 Kimi K3.1 Pro；个人版与团队版新增多模态模型 HappyWan。'],

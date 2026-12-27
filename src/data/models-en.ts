@@ -228,7 +228,7 @@ export const enGlm54 = defineContentPage({
         { icon: '🔄', title: 'Loop Transformer efficiency', description: 'Gated recurrent refinement + hybrid KV cache + zero-overhead sparse index reuse reaches up to 200 tok/s off-peak.' },
         { icon: '🎬', title: 'Generalized multimodal coding', description: 'Adds native video, image and file input for video editing scripts, 3D shaders, games and FreeCAD generation.' },
         { icon: '💸', title: 'Lower Credits coefficient', description: '4.6 / 1.1 / 16 vs GLM-5.3’s 6.9 / 1.7 / 24 — stretching every weekly pool by 50% across all tools.' },
-        { icon: '⚡', title: 'Paired with 5.3-Flash promo', description: 'Open-weights GLM-5.3-Flash runs at 50% off Credits (2× quota) on Z.ai through Dec 24, 2026.' },
+        { icon: '⚡', title: 'Paired with 5.3-Flash promo', description: 'Open-weights GLM-5.3-Flash runs at 50% off Credits (2× quota) on Z.ai through Jan 31, 2027.' },
       ],
     },
     {

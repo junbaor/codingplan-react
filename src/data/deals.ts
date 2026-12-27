@@ -11,7 +11,7 @@ export const dealsPage = defineContentPage({
   accent: 'green',
   seo: {
     title: 'Coding Plan 优惠与邀请码汇总 2026 年 12 月 - 方舟 Agent ¥9.9 / 百炼 ¥19.5 / 智谱 7 折',
-    description: '2026 年 12 月真实有效 AI Coding Plan 优惠汇总：火山方舟 Agent Plan 首两月 2.5 折 ¥9.9 起（至 2027/3/31，叠加邀请 9.5 折至 12/31）、阿里云百炼首月 5 折 ¥19.5 起（至 2027/1/1）、智谱包年 7 折 ¥82.6 起 + 5.3-Flash 5 折至 12/24、MiniMax Code 闲时翻倍、小米首购/包年 88 折。',
+    description: '2026 年 12 月真实有效 AI Coding Plan 优惠汇总：火山方舟 Agent Plan 首两月 2.5 折 ¥9.9 起（至 2027/3/31，叠加邀请 9.5 折至 12/31）、阿里云百炼首月 5 折 ¥19.5 起（至 2027/1/1）、智谱包年 7 折 ¥82.6 起 + 5.3-Flash 5 折至 2027/1/31、MiniMax Code 闲时翻倍、小米首购/包年 88 折。',
     canonical: 'https://codingplan.org/deals',
     locale: 'zh-CN',
     ogType: 'article',
@@ -42,7 +42,7 @@ export const dealsPage = defineContentPage({
           ['MiniMax M Plan', '年付买 10 送 2（¥490/年起）+ MiniMax Code 端内每日 23:00–09:00 额度翻倍', '¥40.8/月（年付）', '原 10 月首月五折已结束，闲时翻倍生效中'],
           ['OpenCode Go', '3/6/12 个月预付最高 9 折（年付 $108 折 $9/月）+ 4 款超限免费模型', '$9/月（年付）', '常态化多模型高性价比（原首月 $5 已取消）'],
           ['Kimi 新会员', '连续包年 8 折（Plus ¥948 折 ¥79/月，Ultra 年省 ¥3,360）；加油包永不过期', '¥79/月（编程年付）', 'Go ¥39/月不含 Kimi Code，Plus 起含编程'],
-          ['智谱 GLM Coding Plan', '连包季 8 折 / 连包年 7 折（¥82.6 起）+ 非高峰 5 折 + 5.3-Flash 5 折至 12/24', '¥82.6/月（包年）', 'GLM-5.4 系数降至 5.3 的 2/3（1.5× 用量）'],
+          ['智谱 GLM Coding Plan', '连包季 8 折 / 连包年 7 折（¥82.6 起）+ 非高峰 5 折 + 5.3-Flash 5 折至 2027/1/31', '¥82.6/月（包年）', 'GLM-5.4 系数降至 5.3 的 2/3（1.5× 用量）'],
           ['白云智算（按量 API）', '通过推荐链接注册实名领 ¥150 + 首调审核后领 ¥300 代金券', '¥0 月费（领 ¥450 券）', '按量后付费，适合低频与脚本兜底'],
         ],
         rowLinks: ['/plans/volcengine-agent', '/plans/aliyun', '/plans/xiaomi', '/plans/minimax', '/plans/opencode-go', '/plans/kimi', '/plans/zhipu', '/plans/baiyunzhisuan'],

@@ -33,7 +33,7 @@ README.md - 开发命令、App Router 架构与内容维护入口
 
 ## 当前数据快照（2026-12-11 全站官方核实）
 
-- **智谱 GLM（国内/Z.ai）**：连续包月 ¥118/¥538/¥1,078（包季 8 折 ¥94.4 起，包年 7 折 ¥82.6 起；国际 $18/$80/$168 包年 7 折 $12.6 起）；主力 **GLM-5.4**（Loop Transformer，系数 1.5× 用量）+ GLM-5.3 + GLM-5.3-Flash（至 12/24 限时 5 折），非高峰 5 折，内置 4 类 MCP。
+- **智谱 GLM（国内/Z.ai）**：连续包月 ¥118/¥538/¥1,078（包季 8 折 ¥94.4 起，包年 7 折 ¥82.6 起；国际 $18/$80/$168 包年 7 折 $12.6 起）；主力 **GLM-5.4**（Loop Transformer，系数 1.5× 用量）+ GLM-5.3 + GLM-5.3-Flash（至 2027/1/31 限时 5 折），非高峰 5 折，内置 4 类 MCP。
 - **MiniMax M Plan（国内/国际）**：四档 **Go / Explore / Build / Scale**（国内 ¥49/¥119/¥469/¥1,299，国际 $22/$55/$132/$200，年付买 10 送 2）；搭载 **MiniMax M4**（仅扣周额度免 5h 限）与 M3.1 Flash（200+ TPS）；Scale 全模型免 5h 限；MiniMax Code 端内 23:00–09:00 闲时翻倍。
 - **Kimi 新会员（国内/国际）**：国内 Go ¥49（不含编程）/ Plus ¥99 / Pro ¥199 / Max ¥699 / Ultra ¥1,399，国际 Plus $19 / Pro $39 / Max $99 / Ultra $199；搭载开源旗舰 **Kimi K3.1 Pro**（Pro 起 1M 与高速版），无周限额 + 永不过期加油包。
 - **火山引擎方舟（Coding + Agent 独立双页）**：`/plans/volcengine`（Coding Plan ¥40/¥200，包季 9.7 折 / 包年 9.5 折）与 `/plans/volcengine-agent`（Agent Plan Small/Medium/Large/Max ¥40/¥200/¥500/¥1,000，AFP 计量 + 6 大 Harness，Small ¥9.9 / Medium ¥49.9 首两月 2.5 折至 2027/3/31）；覆盖 GLM-5.4 / K3.1 Pro（5 折）/ MiniMax M4 / DeepSeek-V4.1-Flash（3 折）/ Doubao-Seed-Evolving。

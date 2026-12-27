@@ -23,7 +23,7 @@ const zhipu = definePlan({
   slug: 'zhipu', accent: 'blue', availability: 'active',
   seo: {
     title: 'GLM Coding Plan 多少钱？智谱 GLM-5.4 三档价格与非高峰 5 折攻略（2026）',
-    description: '智谱 GLM Coding Plan 多少钱？Lite ¥118 / Pro ¥538 / Max ¥1,078 连续包月，包季 8 折（¥94.4 起）、包年 7 折低至 ¥82.6/月；新旗舰 GLM-5.4 系数降至 5.3 的 2/3（1.5 倍用量），GLM-5.3-Flash 至 12/24 限时 5 折，非高峰再享 5 折抵扣。',
+    description: '智谱 GLM Coding Plan 多少钱？Lite ¥118 / Pro ¥538 / Max ¥1,078 连续包月，包季 8 折（¥94.4 起）、包年 7 折低至 ¥82.6/月；新旗舰 GLM-5.4 系数降至 5.3 的 2/3（1.5 倍用量），GLM-5.3-Flash 至 2027/1/31 限时 5 折，非高峰再享 5 折抵扣。',
     canonical: 'https://codingplan.org/plans/zhipu', locale: 'zh-CN', ogType: 'article',
   },
   hero: {
@@ -38,7 +38,7 @@ const zhipu = definePlan({
   models: [
     { icon: '🚀', name: 'GLM-5.4', description: '2026/11/23 率先上线 Coding Plan（12/02 开放标准 API）：首款 Loop Transformer 旗舰，1M 上下文（建议自动压缩设 512K），原生视频/图像/文件多模态输入，覆盖泛 Coding 场景；积分抵扣系数仅为 GLM-5.3 的 2/3（同周额度可用 1.5× Token），强制开启深度思考。', badge: '11/23 新旗舰 · 1.5× 用量' },
     { icon: '🔷', name: 'GLM-5.3', description: '2026 年 8 月发布的 753B 纯文本编程旗舰（已开源 zai-org/GLM-5.3），Terminal-Bench 3.0 28.3、DeepSWE v1.1 66.9、FrontierSWE 78.1，全档继续保留可用。', badge: '已开源' },
-    { icon: '⚡', name: 'GLM-5.3-Flash', description: '320B/18B 原生多模态高速模型（已开源），DeepSWE v1.1 63.4；2026/11/24 至 12/24 期间积分消耗限时 5 折（等效 2× 额度），日常高频与视觉 MCP 主力。', badge: '至 12/24 限时 5 折' },
+    { icon: '⚡', name: 'GLM-5.3-Flash', description: '320B/18B 原生多模态高速模型（已开源），DeepSWE v1.1 63.4；2026/11/24 至 2027/1/31 期间积分消耗限时 5 折（等效 2× 额度），日常高频与视觉 MCP 主力。', badge: '至 2027/1/31 限时 5 折' },
   ],
   plansTitle: '套餐详情',
   plansDescription: '连续包月 ¥118 / ¥538 / ¥1,078，连包季 8 折（¥94.4 / ¥430.4 / ¥862.4/月），连包年 7 折（¥82.6 / ¥376.6 / ¥754.6/月）；无月度上限，仅受 5 小时 + 7 天周双窗口约束。',
@@ -68,7 +68,7 @@ const zhipu = definePlan({
     description: '积分公式：(Input×系数 + Cached×系数 + Output×系数) / 10,000；高峰为周一至周五 14:00–18:00（UTC+8），其余时段含周末全天均享 5 折抵扣。',
     cards: [
       { icon: '⚡', title: 'GLM-5.4 降系数提量', description: 'GLM-5.4 系数 4.6/1.1/16 仅为 GLM-5.3（6.9/1.7/24）的 2/3，全工具均可直接获得 1.5× 用量。' },
-      { icon: '🌙', title: '非高峰 5 折 + 5.3-Flash 活动', description: '工作日非高峰与周末全天按 50% 扣积分；GLM-5.3-Flash 至 2026/12/24 享限时 5 折（等效 2× 额度）。' },
+      { icon: '🌙', title: '非高峰 5 折 + 5.3-Flash 活动', description: '工作日非高峰与周末全天按 50% 扣积分；GLM-5.3-Flash 至 2027/1/31 享限时 5 折（等效 2× 额度）。' },
       { icon: '👁️', title: '4 类 MCP 全档内置', description: '视觉理解（按 5.3-Flash 计费）、联网搜索、网页读取、开源仓库 Zread（后三项 1.2 积分/次）全档可用。' },
       { icon: '🔋', title: '加油包与 ZCode 开源', description: '个人版可购 10K/30K/70K 积分加油包（2 个月有效、月限 3 个）；ZCode 已开源（原 1.5× 工具独占活动已结束）。' },
     ],

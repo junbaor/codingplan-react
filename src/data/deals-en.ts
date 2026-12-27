@@ -11,7 +11,7 @@ export const enDealsPage = defineContentPage({
   accent: 'green',
   seo: {
     title: 'AI Coding Plan Deals & Discounts (Dec 2026) - OpenCode $9, GLM $12.6 & Claude API Credits',
-    description: 'Verified December 2026 AI coding subscription deals: OpenCode Go $9/mo yearly (37 models), Z.ai GLM-5.4 30% off yearly ($12.6/mo) + 50% off-peak & 5.3-Flash 50% off until Dec 24, Kimi 20% off yearly ($15/mo), Antigravity Free/Pro $16.67 yearly, MiniMax 10-for-12 yearly, and Claude Max/Ultra API credits.',
+    description: 'Verified December 2026 AI coding subscription deals: OpenCode Go $9/mo yearly (37 models), Z.ai GLM-5.4 30% off yearly ($12.6/mo) + 50% off-peak & 5.3-Flash 50% off until Jan 31, 2027, Kimi 20% off yearly ($15/mo), Antigravity Free/Pro $16.67 yearly, MiniMax 10-for-12 yearly, and Claude Max/Ultra API credits.',
     canonical: 'https://codingplan.org/en/deals',
     locale: 'en',
     ogType: 'article',
@@ -39,7 +39,7 @@ export const enDealsPage = defineContentPage({
           ['Google Antigravity', 'Free weekly tier ($0) + Google AI Pro yearly $199.99/yr (-17%) with 5TB storage; Ultra 20x bundles $100/mo Cloud credits', '$0 / $16.67/mo', 'Ongoing official Google AI bundle'],
           ['Alibaba Qwen Token Plan', 'New-user 50% off first month (Lite ¥19.5 / Essential ¥39.5); Pro cut to ¥312; overnight 0.4×–0.5×', '¥19.5 (~$2.7) 1st mo', '50% new-user promo ends 2027-01-01'],
           ['OpenCode Go', 'Prepay 3/6/12 months for up to 10% off ($108/yr = $9/mo) + 4 unlimited free fallback models across 37 live APIs', '$9/mo (yearly)', 'Ongoing prepay discount (old $5 1st mo ended)'],
-          ['Z.ai GLM Coding Plan', '30% off annual ($12.6/$56/$117.6/mo) + 20% off quarterly + 50% off-peak Credits + GLM-5.3-Flash 50% off', '$12.6/mo (yearly)', 'GLM-5.3-Flash 50% off through 2026-12-24; GLM-5.4 gives 1.5× quota'],
+          ['Z.ai GLM Coding Plan', '30% off annual ($12.6/$56/$117.6/mo) + 20% off quarterly + 50% off-peak Credits + GLM-5.3-Flash 50% off', '$12.6/mo (yearly)', 'GLM-5.3-Flash 50% off through 2027-01-31; GLM-5.4 gives 1.5× quota'],
           ['Kimi Code Global', '20% off annual billing (Plus $15/mo, Pro $31/mo, Max $79/mo, Ultra $159/mo) + non-expiring Extra Usage top-ups', '$15/mo (yearly)', 'No weekly cap; Pro+ unlocks K3.1 Pro 1M & Highspeed'],
           ['Claude Code (Anthropic)', 'Pro annual $200/yr ($17/mo, save $40); Max $100 & Ultra $200 bundle $100/$200 monthly Platform API credits', '$17/mo (Pro yearly)', 'API credits apply to Claude Developer Platform only'],
           ['MiniMax M Plan Global', 'Pay 10 months get 12 on annual plans (Go $220/yr = $18.3/mo) + 2× off-peak quota inside MiniMax Code (23:00–09:00 UTC+8)', '$18.3/mo (yearly)', 'M4 uses weekly cap only (no 5h cap); Scale removes 5h cap on all models'],

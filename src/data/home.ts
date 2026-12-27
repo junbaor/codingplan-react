@@ -8,7 +8,7 @@ import type { FaqItem, HomePageData, PlatformSummary } from '../types'
 import { buildFaqJsonLd, buildHomeJsonLd } from './seo'
 
 const zhFaqs: FaqItem[] = [
-  { question: 'GLM Coding Plan 支持哪些模型？', answer: '智谱 GLM Coding Plan 全档支持 11/23 上线的 Loop Transformer 新旗舰 GLM-5.4（原生多模态，系数仅为 5.3 的 2/3 即 1.5 倍用量）、GLM-5.3 与 GLM-5.3-Flash（至 12/24 限时 5 折等效 2 倍额度）。GLM-5.3 与 5.3-Flash 均保留可选，不会强制替换。' },
+  { question: 'GLM Coding Plan 支持哪些模型？', answer: '智谱 GLM Coding Plan 全档支持 11/23 上线的 Loop Transformer 新旗舰 GLM-5.4（原生多模态，系数仅为 5.3 的 2/3 即 1.5 倍用量）、GLM-5.3 与 GLM-5.3-Flash（至 2027/1/31 限时 5 折等效 2 倍额度）。GLM-5.3 与 5.3-Flash 均保留可选，不会强制替换。' },
   { question: 'GLM Coding Plan 现在的价格是多少？', answer: '智谱 GLM Coding Plan 连续包月价：Lite ¥118/月、Pro ¥538/月、Max ¥1,078/月；连续包季 8 折（¥94.4/¥430.4/¥862.4/月），连续包年 7 折低至 ¥82.6/¥376.6/¥754.6/月。采用 5 小时 + 每周双窗口积分制，非高峰（含周末全天）享 5 折抵扣。' },
   { question: '什么是 Coding Plan？', answer: 'Coding Plan 是面向 AI 编程工具的订阅套餐。订阅后可在 Claude Code、Codex、OpenCode、Cursor、Cline、Kilo Code 等工具中使用旗舰模型，按月/季/年付费并以滚动窗口、周积分或月度 Credits 管理额度。挑选 Coding Plan 时，先确认常用 Agent 工具与月用量，再对比各平台详情页的价格与额度口径。' },
   { question: 'Coding Plan 支持哪些编程 Agent 工具？', answer: '大多数国内 Coding Plan 支持 Claude Code、OpenCode、Cline、Kilo Code、TRAE、Qoder、WorkBuddy、ZCode 与 Codex CLI 等（注意原 Roo Code 已于 2026/5 停服归档，Cursor 10 月切换 X Subscription 后 BYOK 仅限 Premium $30+ 档）。' },
@@ -73,7 +73,7 @@ const zhPlatforms: PlatformSummary[] = [
     cta: { label: '查看详情', href: 'https://opencode.ai/go?ref=JBT5KJRCD4', detailHref: '/plans/opencode-go', sponsored: true },
   },
   {
-    id: 'zhipu', name: '智谱 GLM', heading: '智谱 GLM Coding Plan · GLM-5.4 上线，包年 ¥82.6 起', subtitle: 'Loop Transformer 新旗舰 GLM-5.4 全档可用（1.5× 用量），GLM-5.3-Flash 至 12/24 5 折，非高峰再 5 折', accent: 'blue',
+    id: 'zhipu', name: '智谱 GLM', heading: '智谱 GLM Coding Plan · GLM-5.4 上线，包年 ¥82.6 起', subtitle: 'Loop Transformer 新旗舰 GLM-5.4 全档可用（1.5× 用量），GLM-5.3-Flash 至 2027/1/31 5 折，非高峰再 5 折', accent: 'blue',
     models: ['GLM-5.4', 'GLM-5.3', 'GLM-5.3-Flash'], entryPrice: '¥82.6/月起', quota: '2K–28K 积分/5h · 10K–140K/周',
     plans: [
       { name: 'Lite', price: '¥118', unit: '/月', note: '包季 ¥94.4/月 · 包年 7 折 ¥82.6/月', details: ['5h 2,000 · 每周 10,000 积分（无月上限）', 'GLM-5.4 系数降至 5.3 的 2/3（1.5× 用量）', '内置 4 类专属 MCP + 20+ 工具支持'] },
@@ -143,7 +143,7 @@ const enFaqs: FaqItem[] = [
   { question: 'Which plans have no 5-hour rolling cap?', answer: 'Claude Ultra ($200, verified accounts), ChatGPT Pro ($100/$200/$500), MiniMax M Plan Scale (and M4 on all M Plan tiers), and Xiaomi MiMo Token Plan all remove 5-hour limits. Kimi’s new plans remove weekly limits while keeping 5h + monthly pools.' },
   { question: 'What changed in Claude, GLM and MiniMax in late 2026?', answer: 'Anthropic launched Fable 5.2 (Nov 9) and renamed Max 20x to Ultra ($200, no 5h cap, +$200/mo API credits). Zhipu launched GLM-5.4 (Nov 23) with 1.5× effective usage vs 5.3. MiniMax launched M4 (Dec 3) and the Scale tier.' },
   { question: 'Which international plan offers the best value?', answer: 'OpenCode Go ($10/mo, $9 yearly) packs 37 live models including GLM-5.4, MiniMax M4, Kimi K3.1 Pro, Qwen4 Max and DeepSeek V4.1 Flash. For dedicated single-vendor depth, Z.ai GLM starts at $12.6/mo yearly, Kimi Plus at $15/mo yearly, and Claude Pro at $17/mo yearly.' },
-  { question: 'What is the latest GLM Coding Plan pricing?', answer: 'Z.ai charges Lite $18/mo ($12.6 yearly), Pro $80/mo ($56 yearly), Max $168/mo ($117.6 yearly), with 20% off quarterly and 30% off yearly. Off-peak usage deducts 50% fewer Credits, and GLM-5.3-Flash runs 50% off through Dec 24.' },
+  { question: 'What is the latest GLM Coding Plan pricing?', answer: 'Z.ai charges Lite $18/mo ($12.6 yearly), Pro $80/mo ($56 yearly), Max $168/mo ($117.6 yearly), with 20% off quarterly and 30% off yearly. Off-peak usage deducts 50% fewer Credits, and GLM-5.3-Flash runs 50% off through Jan 31, 2027.' },
   { question: 'What is new in Kimi Code Plan?', answer: 'International memberships start at Plus $19/mo ($15 yearly) with Kimi Code and open-weights K3.1 Pro included; Pro ($39/mo) unlocks 1M context and Highspeed models. Weekly caps are removed and Extra Usage top-ups never expire.' },
   { question: 'Can I use a Coding Plan on my phone?', answer: 'Yes. Besides Claude Code Cloud Sessions and Antigravity Remote Control, the open-source mobile client kkcode.app (iOS & Android) connects to OpenCode and compatible Coding Plan API keys.' },
 ]
@@ -170,7 +170,7 @@ const enPlatforms: PlatformSummary[] = [
     cta: { label: 'View Antigravity plans', href: 'https://antigravity.google/pricing/', detailHref: '/en/plans/antigravity' },
   },
   {
-    id: 'glm', name: 'GLM Coding Plan', heading: 'GLM Coding Plan · GLM-5.4 (1.5× Quota) from $18/mo', subtitle: 'Z.ai global plans · GLM-5.4 Loop Transformer live on all tiers · 5.3-Flash 50% off through Dec 24 · Yearly -30%', accent: 'blue',
+    id: 'glm', name: 'GLM Coding Plan', heading: 'GLM Coding Plan · GLM-5.4 (1.5× Quota) from $18/mo', subtitle: 'Z.ai global plans · GLM-5.4 Loop Transformer live on all tiers · 5.3-Flash 50% off through Jan 31, 2027 · Yearly -30%', accent: 'blue',
     models: ['GLM-5.4', 'GLM-5.3', 'GLM-5.3-Flash'], entryPrice: '$12.6/mo', quota: '2K–28K Credits/5h · 10K–140K/wk',
     plans: [
       { name: 'Lite', price: '$18', unit: '/mo', note: 'Yearly $12.6/mo (-30%)', details: ['2,000 Credits/5h · 10,000/week', 'GLM-5.4 gives 1.5× tokens vs 5.3', '4 built-in MCP tools + 20+ tools'] },

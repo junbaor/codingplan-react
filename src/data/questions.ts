@@ -163,7 +163,7 @@ export const bestCodingPlan = defineContentPage({
           ['海外最强编程上限（不差钱）', 'Claude Ultra ($200) 或 ChatGPT Pro ($200+)', 'Ultra 已取消 5h 限且含 Fable 5.2 + $200 API；Pro 翻倍含 GPT-6.2 Sol Ultrafast + $200 API'],
           ['海外 $20 档最高性价比', 'Google Antigravity Pro ($19.99)', '一份订阅兼得 Gemini 4 Neon（AA Agent #1）/ Carbon + Claude Opus/Sonnet 5.5 + 5TB 云盘'],
           ['国产开源最强 + 免 5h 限额', 'MiniMax M Plan（¥49 起）', '12/03 旗舰 M4 斩获 27/30 项开源第一且仅扣周池无 5h 限，端内每晚 23:00–09:00 额度翻倍'],
-          ['国产全栈主力 + MCP + 非高峰', '智谱 GLM Pro（包年 ¥376.6/月）', 'GLM-5.4 系数省 1/3（1.5× 用量）+ 非高峰 5 折 + 4 类内置 MCP + 5.3-Flash 至 12/24 5 折'],
+          ['国产全栈主力 + MCP + 非高峰', '智谱 GLM Pro（包年 ¥376.6/月）', 'GLM-5.4 系数省 1/3（1.5× 用量）+ 非高峰 5 折 + 4 类内置 MCP + 5.3-Flash 至 2027/1/31 5 折'],
           ['终端工程与无周限额', 'Kimi Pro（¥199/月）', '开源旗舰 K3.1 Pro（Terminal-Bench 4.0 65.7%）解锁 1M 与高速版，取消周限额 + 永不过期加油包'],
           ['多模型聚合 + 最低试水门槛', '火山方舟 Agent Plan（首两月 ¥9.9）', '一单涵括 GLM-5.4 / K3.1 Pro / M4 / DS V4.1（3 折）+ 6 大 Harness，2.5 折至 2027/3/31'],
           ['国际多模型一池通吃', 'OpenCode Go（$10/月，Plus $40）', '37 款实时模型（GLM-5.3 达 $200 额度）+ 4 款免费兜底，官方认证 8+ 主流 Agent'],
