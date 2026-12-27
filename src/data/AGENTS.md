@@ -13,6 +13,9 @@ plans-en.ts: 7 个英文平台详情数据（Claude/GLM/MiniMax/Kimi/Qwen/OpenCo
 models-latest.ts: 8 款 Q4 旗舰中文模型评测页数据（GLM-5.4/MiniMax-M4/Kimi-K3.1-Pro/Qwen4-Max/MiMo-V2.6-Pro/GPT-6.2/Claude-Fable-5.2/Gemini-4-Neon）
 models.ts: 9 款中文模型数据并聚合 models-latest.ts，统一导出 17 款中文 modelSlugs、modelsBySlug 与 getModel
 models-en.ts: 8 款旗舰英文模型评测页数据（enModelSlugs / enModelsBySlug / getEnModel），与中文同名模型双向 hreflang 对齐
+agent-schema.ts: 定义 Agent 双语文案、功能、版本与一手资料引用
+agent-compare.ts: 双语对比指标，按版本过滤与比较能力
+agent-core.ts: Qoder、Pi、Muse Code 和 ZCode 的双语评测
 agents-new.ts: 6 款中文 AI 编程智能体专题页数据（Google Antigravity/TRAE/Qoder/WorkBuddy/GitHub Copilot/Kilo Code）
 agents.ts: 6 款中文智能体数据并聚合 agents-new.ts，统一导出 12 款中文 agentSlugs、agentsBySlug 与 getAgent
 agents-en.ts: 8 款英文 AI 编程智能体专题页数据（enAgentSlugs / enAgentsBySlug / getEnAgent），与中文同名工具双向 hreflang 对齐
