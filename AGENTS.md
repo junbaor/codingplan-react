@@ -13,6 +13,7 @@ docs/ - 内容更新 SOP、SEO 调研、代码审查与核对记录
 package.json - Next.js 依赖、开发、类型检查、OG 图生成、内容门禁、SEO 回归测试、生产构建与 IndexNow 命令
 package-lock.json - npm 依赖锁文件
 next.config.ts - Next.js 严格模式、TypeScript 7 CLI、响应头与旧 URL 301 重定向
+proxy.ts - Next.js 服务端按路径和 User-Agent 筛选爬虫请求，后台上报 PVUV.ai
 next-env.d.ts - Next.js 自动生成的框架与类型化路由声明
 postcss.config.mjs - Tailwind CSS 4 PostCSS 编译配置
 tsconfig.json - TypeScript 严格编译配置与路径别名

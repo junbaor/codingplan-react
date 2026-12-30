@@ -23,6 +23,12 @@ npm run start
 
 生产部署使用标准 Next.js 构建产物 `.next/`。旧版 `/index.html`、`/en/index.html` 和 `/plans/*.html` 会永久重定向到规范 URL。
 
+## PVUV 爬虫上报
+
+根目录 `proxy.ts` 按 [PVUV 爬虫同步文档](https://api.pvuv.ai/docs/crawler-sync.md) 处理爬虫的 GET 和 HEAD 页面请求，保留中英文模型页末尾的版本号。后台请求只发送 User-Agent、路径、可用的客户端 IP 和时间戳，移除查询参数，超时为 3 秒。原有浏览器统计独立运行。
+
+在 Vercel Production 设置 `PVUV_SITE=mE5WcLFK` 和服务端密钥 `PVUV_INGEST_TOKEN`，重新部署后生效。任一变量缺失时跳过上报。请勿使用 `NEXT_PUBLIC_` 前缀或将令牌写入仓库。`npm run test:seo` 使用模拟接口，不会写入真实统计。
+
 ## Agent 评测与对比
 
 中文 `/agents`、英文 `/en/agents` 共用 34 个可比较主题。同一产品的官方多端放在同一页，独立分支和第三方客户端分开评测。其他既有指南保留原网址。详情可用 `/agents/qoder#cn` 定位版本，对比可以从 `/agents#compare=claude-code,codex` 打开。片段不会进入站点地图。

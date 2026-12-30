@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "check": "node --experimental-strip-types scripts/check-content.ts",
-    "test:seo": "node --experimental-strip-types --test scripts/check-content.test.mjs scripts/agent-compare.test.mjs",
+    "test:seo": "node --experimental-strip-types --test scripts/check-content.test.mjs scripts/agent-compare.test.mjs scripts/pvuv-crawler.test.mjs",
     "check:build": "node --experimental-strip-types scripts/check-content.ts --postbuild && node --experimental-strip-types scripts/check-agents.mjs && node --experimental-strip-types scripts/sync-agent-og.mjs --check",
     "build": "next build && node --experimental-strip-types scripts/inject-anti-piracy.ts && node --experimental-strip-types scripts/check-content.ts --postbuild && node --experimental-strip-types scripts/check-agents.mjs && node --experimental-strip-types scripts/sync-agent-og.mjs --check",
     "start": "next start",
