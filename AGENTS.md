@@ -30,7 +30,7 @@ README.md - 开发命令、App Router 架构与内容维护入口
 - 双语对应页面通过 `plan-alternates.ts` 与 `content-page.ts` 自动注入 **57 对**双向 `zh-CN ↔ en` `hreflang`（覆盖首页、套餐、模型、Agent、博客、`/deals` 与 `/leaderboard`），并在 `SiteChrome` 顶部提供同路径中英文切换。
 - 社交分享图由 `src/data/og-cards.json` 驱动（Agent 规格由 `scripts/sync-agent-og.mjs` 同步），经 `npm run og` 批量渲染 **111 张** 1200×630 专属 PNG 至 `public/og/`，自动注入 `og:image`、`twitter:image` 与 `Article`/`Product` JSON-LD。
 - `npm run build` 串联 `next build` → `inject-anti-piracy.ts` → `check-content.ts --postbuild` → Agent 页面与分享卡检查，自动校验推广参数、过期促销、文件行数、GEB L2/L3 同构、OG 图实存、站内 URL 断链与 `hreflang` 去重、对称及 HTML/sitemap 一致。
-- 主题由语义色 token 与 `data-theme` 驱动。
+- 主题由语义色 token 与 `data-theme` 驱动；高频组件样式在 `global.css` 的 components 层集中定义，减少 HTML/RSC 的重复类名。
 
 ## Agent 专区（2026-12-27）
 

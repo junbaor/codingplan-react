@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖浏览器 mouseenter/mouseleave 与本地 /wework_qr.jpg 静态资源
+ * [INPUT]: 依赖 global.css 紧凑共享类、浏览器 mouseenter/mouseleave 与本地 /wework_qr.jpg 静态资源
  * [OUTPUT]: 对外提供企业微信二维码悬浮面板（桌面 hover、移动端点击切换）
  * [POS]: components 的首页交互边界，让 HomePage 主体保持服务端渲染
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -52,7 +52,7 @@ export function ContactPopover({ label, locale }: Props) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="focus-ring accent-button inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-bold transition"
+        className="focus-ring accent-button contact-button"
       >
         <QrCode size={17} aria-hidden="true" />
         {label}

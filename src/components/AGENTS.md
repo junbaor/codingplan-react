@@ -1,6 +1,8 @@
 # components/
 > L2 | 父级: /src/AGENTS.md
 
+共享导航、FAQ、首页、套餐与内容模板使用 `global.css` 的紧凑组件类，减少静态 HTML/RSC 的重复样式数据。
+
 ## 成员清单
 SourceLinks.tsx: 渲染可直达一手原文的编号引用，供 Agent 评测和 FAQ 共用
 AgentDirectory.tsx: 中英文 Agent 精确产品检索、版本与多套餐筛选、勾选与差异比较交互，首屏预渲染全部可比较产品

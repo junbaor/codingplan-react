@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖浏览器 localStorage、matchMedia 与 lucide-react 图标
+ * [INPUT]: 依赖 global.css 紧凑共享类、浏览器 localStorage、matchMedia 与 lucide-react 图标
  * [OUTPUT]: 对外提供 auto/dark/light 三态 ThemeToggle 组件
  * [POS]: components 的主题控制器，被全站 SiteHeader 使用
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -41,7 +41,7 @@ export function ThemeToggle({ locale }: { locale: 'zh-CN' | 'en' }) {
   return (
     <button
       type="button"
-      className="focus-ring grid size-11 place-items-center rounded-xl border border-border bg-surface text-ink-soft transition hover:border-border-strong hover:text-ink"
+      className="focus-ring theme-button"
       aria-label={`${labels[theme]}，${locale === 'en' ? 'switch to' : '切换到'} ${labels[next]}`}
       title={labels[theme]}
       onClick={() => {

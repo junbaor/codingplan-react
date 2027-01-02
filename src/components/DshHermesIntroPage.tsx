@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 topic-deepseek-hermes 的 DshHermesIntroData（中英文数据同构）、SiteChrome、FaqList 与 lucide-react
+ * [INPUT]: 依赖 global.css 紧凑共享类、topic-deepseek-hermes 的 DshHermesIntroData（中英文数据同构）、SiteChrome、FaqList 与 lucide-react
  * [OUTPUT]: 对外提供 DeepSeek Hermes 中英文介绍页的完整渲染组件（按 seo.locale 切换 UI 文案与插件库外链语言版本）
  * [POS]: components 的独立专题页编排器，介绍 DSH 框架本体，由 /deepseek-hermes 与 /en/deepseek-hermes 路由消费
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -44,12 +44,12 @@ export function DshHermesIntroPage({ data }: { data: DshHermesIntroData }) {
           <div className="absolute left-1/2 top-16 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-brand-purple/10 blur-3xl sm:h-[32rem] sm:w-[32rem]" aria-hidden="true" />
           <div className="page-shell text-center">
             <a href={isEn ? '/en' : '/'} className="focus-ring mb-7 inline-flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink"><ArrowLeft size={16} />{isEn ? 'Back to Home' : '返回首页'}</a>
-            <p className="accent-text mx-auto mb-6 w-fit rounded-full border accent-border accent-bg px-4 py-2 font-mono text-xs font-bold">{data.hero.badge}</p>
+            <p className="accent-text hero-badge accent-border accent-bg px-4 py-2 font-mono text-xs font-bold">{data.hero.badge}</p>
             <h1 className="text-[clamp(2.4rem,6vw,5rem)] font-black leading-[1.08] tracking-[-0.045em]">DeepSeek Hermes</h1>
             <p className="mx-auto mt-6 max-w-3xl whitespace-pre-line text-[clamp(1rem,2vw,1.15rem)] leading-8 text-ink-soft">{data.hero.description}</p>
             <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">
               {data.hero.stats.map((stat) => (
-                <div key={stat.label} className="min-w-32 flex-1 rounded-2xl border border-border bg-surface/80 px-4 py-4 backdrop-blur">
+                <div key={stat.label} className="hero-stat">
                   <strong className="accent-text block font-mono text-xl sm:text-2xl">{stat.value}</strong>
                   <span className="mt-1 block text-xs text-ink-muted">{stat.label}</span>
                 </div>
@@ -57,7 +57,7 @@ export function DshHermesIntroPage({ data }: { data: DshHermesIntroData }) {
             </div>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener" className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-strong px-5 text-sm font-bold hover:bg-surface-raised">{isEn ? 'GitHub Repository' : 'GitHub 仓库'}<ArrowUpRight size={16} /></a>
-              <a href={pluginLibrary.href} target="_blank" rel="noopener" className="focus-ring accent-button inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-bold transition">{pluginLibrary.label}<ArrowUpRight size={16} /></a>
+              <a href={pluginLibrary.href} target="_blank" rel="noopener" className="focus-ring accent-button contact-button">{pluginLibrary.label}<ArrowUpRight size={16} /></a>
             </div>
           </div>
         </section>

@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 AgentLanguageLink、ThemeToggle、lucide-react、site-version 与页面语言/导航/alternates 配置
+ * [INPUT]: 依赖 global.css 紧凑共享类、AgentLanguageLink、ThemeToggle、lucide-react、site-version 与页面语言/导航/alternates 配置
  * [OUTPUT]: 提供带可选页面标识的 SiteHeader、SiteFooter、defaultHeaderLinks 与 alternateLanguageOf
  * [POS]: components 的全站导航层，被首页、套餐详情页与内容矩阵页复用
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -58,10 +58,10 @@ export function SiteHeader({ locale, links = [], language, pageIdentity }: Heade
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-4">
           <nav className="flex items-center gap-6" aria-label={locale === 'en' ? 'Primary navigation' : '主导航'}>
-            {links.map((link) => <a key={link.href} className={`focus-ring min-h-11 items-center whitespace-nowrap text-sm text-ink-soft transition hover:text-ink ${link.href.endsWith('/agents') ? 'inline-flex' : 'hidden md:inline-flex'}`} href={link.href}>{link.label}</a>)}
+            {links.map((link) => <a key={link.href} className={`focus-ring nav-link ${link.href.endsWith('/agents') ? 'inline-flex' : 'hidden md:inline-flex'}`} href={link.href}>{link.label}</a>)}
           </nav>
           {language && (
-            <Switch className="focus-ring inline-flex min-h-11 items-center gap-1 rounded-xl px-2 sm:px-3 text-sm text-ink-soft transition hover:bg-surface hover:text-ink" href={language.href}>
+            <Switch className="focus-ring language-link" href={language.href}>
               <Languages className="hidden sm:inline" size={17} aria-hidden="true" /><span>{language.label}</span>
             </Switch>
           )}

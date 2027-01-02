@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 PlanPageData 的内容顺序/标题层级、SiteChrome、FaqList 与 breadcrumb 相关文案
+ * [INPUT]: 依赖 global.css 紧凑共享类、PlanPageData 的内容顺序/标题层级、SiteChrome、FaqList 与 breadcrumb 相关文案
  * [OUTPUT]: 对外提供全部平台共享的 PlanPage 组件（含可见面包屑与相关套餐内链模块）
  * [POS]: components 的详情页编排器，按数据顺序组合模型、套餐、表格和多态区块
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -50,10 +50,10 @@ export function PlanPage({ plan }: { plan: PlanPageData }) {
           <div className="soft-grid absolute inset-0 -z-10 opacity-30" aria-hidden="true" />
           <div className="page-shell text-center">
             <a href={isEn ? '/en' : '/'} className="focus-ring mb-7 inline-flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink"><ArrowLeft size={16} />{isEn ? 'Back to comparison' : '返回全部对比'}</a>
-            <p className="accent-text mx-auto mb-6 w-fit rounded-full border accent-border accent-bg px-4 py-2 font-mono text-xs font-bold">{plan.hero.badge}</p>
+            <p className="accent-text hero-badge accent-border accent-bg px-4 py-2 font-mono text-xs font-bold">{plan.hero.badge}</p>
             <h1 className="text-[clamp(2.4rem,6vw,5rem)] font-black leading-[1.08] tracking-[-0.045em]">{plan.hero.title}<br /><span className="accent-text">{plan.hero.highlight}</span></h1>
             <p className="mx-auto mt-6 max-w-3xl whitespace-pre-line text-[clamp(1rem,2vw,1.15rem)] leading-8 text-ink-soft">{plan.hero.description}</p>
-            <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">{plan.hero.stats.map((stat) => <div key={stat.label} className="min-w-32 flex-1 rounded-2xl border border-border bg-surface/80 px-4 py-4 backdrop-blur"><strong className="accent-text block font-mono text-xl sm:text-2xl">{stat.value}</strong><span className="mt-1 block text-xs text-ink-muted">{stat.label}</span></div>)}</div>
+            <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">{plan.hero.stats.map((stat) => <div key={stat.label} className="hero-stat"><strong className="accent-text block font-mono text-xl sm:text-2xl">{stat.value}</strong><span className="mt-1 block text-xs text-ink-muted">{stat.label}</span></div>)}</div>
           </div>
         </section>
 
@@ -115,7 +115,7 @@ function PlanContentBlock({ plan, block }: { plan: PlanPageData; block: NonNulla
           {item.discount && <p className="mt-1 min-h-7 text-xs text-brand-orange">{item.discount}</p>}
           <ul className="mt-5 flex-1 space-y-2 text-sm text-ink-soft">{item.features.map((feature) => <li key={feature} className="flex gap-2"><Check className="accent-text mt-1 shrink-0" size={15} />{feature}</li>)}</ul>
           <div className="mt-6 rounded-xl border border-border bg-surface-raised p-4"><span className="font-mono text-xs uppercase tracking-wider text-ink-muted">{isEn ? 'Best for' : '适合人群'}</span><p className="mt-1 text-sm text-ink-soft">{item.audience}</p></div>
-          {plan.purchaseUrl && !item.disabled && <a href={plan.purchaseUrl} target="_blank" rel="noopener noreferrer" className="plan-detail-cta focus-ring accent-button mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition">{item.ctaLabel ?? (isEn ? `Subscribe to ${item.name} →` : `立即购买 ${item.name} →`)}<ArrowUpRight size={16} /></a>}
+          {plan.purchaseUrl && !item.disabled && <a href={plan.purchaseUrl} target="_blank" rel="noopener noreferrer" className="plan-detail-cta focus-ring accent-button mt-5 detail-button">{item.ctaLabel ?? (isEn ? `Subscribe to ${item.name} →` : `立即购买 ${item.name} →`)}<ArrowUpRight size={16} /></a>}
         </article>)}
       </div>
     </ContentSection>
@@ -130,7 +130,7 @@ function PlanContentBlock({ plan, block }: { plan: PlanPageData; block: NonNulla
     return <ContentSection title={section.title} description={section.description} headingLevel={section.headingLevel} surface={sectionIndex % 2 === 0}>
       {section.warning && <div className="mb-6 flex gap-3 rounded-2xl border border-brand-orange/30 bg-brand-orange/10 p-4 text-sm text-brand-orange"><CircleAlert className="mt-0.5 shrink-0" size={18} />{section.warning}</div>}
       {section.cards && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{section.cards.map((card) => <article key={card.title} className="rounded-2xl border border-border bg-surface p-5">{card.icon && <div className="text-2xl" aria-hidden="true">{card.icon}</div>}{section.cardHeadings === false ? <p className="mt-3 font-bold">{card.title}</p> : <h3 className="mt-3 font-bold">{card.title}</h3>}<p className="mt-2 text-sm leading-7 text-ink-soft">{card.description}</p></article>)}</div>}
-      {section.highlights && <ul className="grid gap-3 md:grid-cols-2">{section.highlights.map((highlight) => <li key={highlight} className="flex gap-3 rounded-2xl border border-border bg-surface p-4 text-sm text-ink-soft"><Check className="accent-text mt-1 shrink-0" size={16} />{highlight}</li>)}</ul>}
+      {section.highlights && <ul className="grid gap-3 md:grid-cols-2">{section.highlights.map((highlight) => <li key={highlight} className="feature-panel"><Check className="accent-text mt-1 shrink-0" size={16} />{highlight}</li>)}</ul>}
     </ContentSection>
   }
 
@@ -147,7 +147,7 @@ function PlanContentBlock({ plan, block }: { plan: PlanPageData; block: NonNulla
 
   if (block === 'faq') return <section id="faq" className="scroll-mt-20 py-16 sm:py-24"><div className="page-shell"><SectionHeading title={isEn ? 'Frequently Asked Questions' : '常见问题'} /><FaqList faqs={plan.faqs} /></div></section>
 
-  if (block === 'final-cta' && plan.finalCta) return <ContentSection title={plan.finalCta.title}><div className="text-center"><a href={plan.finalCta.href} target="_blank" rel="noopener noreferrer" className="focus-ring accent-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold transition">{plan.finalCta.label}<ArrowUpRight size={16} /></a></div></ContentSection>
+  if (block === 'final-cta' && plan.finalCta) return <ContentSection title={plan.finalCta.title}><div className="text-center"><a href={plan.finalCta.href} target="_blank" rel="noopener noreferrer" className="focus-ring accent-button action-button">{plan.finalCta.label}<ArrowUpRight size={16} /></a></div></ContentSection>
 
   return null
 }
@@ -165,7 +165,7 @@ function RelatedLinks({ slug, isEn }: { slug: string; isEn: boolean }) {
         <h2 className="mb-8 text-center text-xl font-black tracking-tight sm:text-2xl">{isEn ? 'Related guides & comparisons' : '相关教程与对比'}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((link) => (
-            <a key={link.href} href={link.href} className="focus-ring group rounded-2xl border border-border bg-surface-raised p-5 transition hover:border-brand-cyan/40">
+            <a key={link.href} href={link.href} className="focus-ring group related-card">
               <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">{link.kind}</p>
               <p className="mt-2 font-bold group-hover:text-brand-cyan">{link.title}</p>
               {link.description && <p className="mt-1 text-sm text-ink-soft">{link.description}</p>}

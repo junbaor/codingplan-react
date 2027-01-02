@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 ContentPageData 领域类型、ReactNode、SiteChrome 与 FaqList
+ * [INPUT]: 依赖 global.css 紧凑共享类、ContentPageData 领域类型、ReactNode、SiteChrome 与 FaqList
  * [OUTPUT]: 提供支持页头标识、Agent 主内容插槽及正文内 FAQ 的 ArticlePage 内容页模板
  * [POS]: components 的内容矩阵编排器，与 PlanPage 平行，渲染面包屑、hero、多态内容块、FAQ 与相关链接
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -52,13 +52,13 @@ export function ArticlePage({ page, children, inlineFaq = false, pageIdentity }:
         <section className="relative overflow-hidden pb-14 pt-4 sm:pb-20 sm:pt-6">
           <div className="soft-grid absolute inset-0 -z-10 opacity-30" aria-hidden="true" />
           <div className="page-shell text-center">
-            <p className="accent-text mx-auto mb-6 w-fit rounded-full border accent-border accent-bg px-4 py-2 font-mono text-xs font-bold">{page.hero.badge}</p>
+            <p className="accent-text hero-badge accent-border accent-bg px-4 py-2 font-mono text-xs font-bold">{page.hero.badge}</p>
             <h1 className="text-[clamp(2.2rem,5.5vw,4.4rem)] font-black leading-[1.08] tracking-[-0.045em]">{page.hero.title}{page.hero.highlight && <><br /><span className="accent-text">{page.hero.highlight}</span></>}</h1>
             <p className="mx-auto mt-6 max-w-3xl text-[clamp(1rem,2vw,1.15rem)] leading-8 text-ink-soft">{page.hero.description}</p>
             {page.hero.stats && page.hero.stats.length > 0 && (
               <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">
                 {page.hero.stats.map((stat) => (
-                  <div key={stat.label} className="min-w-32 flex-1 rounded-2xl border border-border bg-surface/80 px-4 py-4 backdrop-blur">
+                  <div key={stat.label} className="hero-stat">
                     <strong className="accent-text block font-mono text-xl sm:text-2xl">{stat.value}</strong>
                     <span className="mt-1 block text-xs text-ink-muted">{stat.label}</span>
                   </div>
@@ -107,7 +107,7 @@ export function ArticlePage({ page, children, inlineFaq = false, pageIdentity }:
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {page.hubItems.map((item) => (
-                    <a key={item.href} href={item.href} className="focus-ring group rounded-2xl border border-border bg-surface-raised p-5 transition hover:border-brand-cyan/40">
+                    <a key={item.href} href={item.href} className="focus-ring group related-card">
                       {item.kind && <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">{item.kind}</p>}
                       <p className="mt-2 font-bold group-hover:text-brand-cyan">{item.title}</p>
                       {item.description && <p className="mt-1 text-sm text-ink-soft">{item.description}</p>}
@@ -131,7 +131,7 @@ export function ArticlePage({ page, children, inlineFaq = false, pageIdentity }:
           <section className="border-y border-border bg-surface py-14">
             <div className="page-shell text-center">
               <h2 className="text-2xl font-black tracking-tight">{page.cta.title}</h2>
-              <a href={page.cta.href} target="_blank" rel="noopener noreferrer" className="focus-ring accent-button mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold transition">{page.cta.label}<ArrowUpRight size={16} /></a>
+              <a href={page.cta.href} target="_blank" rel="noopener noreferrer" className="focus-ring accent-button mt-6 action-button">{page.cta.label}<ArrowUpRight size={16} /></a>
             </div>
           </section>
         )}
@@ -142,7 +142,7 @@ export function ArticlePage({ page, children, inlineFaq = false, pageIdentity }:
               <h2 className="mb-8 text-center text-xl font-black tracking-tight sm:text-2xl">{isEn ? 'Related guides & comparisons' : '相关教程与对比'}</h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {page.related.map((link) => (
-                  <a key={link.href} href={link.href} className="focus-ring group rounded-2xl border border-border bg-surface-raised p-5 transition hover:border-brand-cyan/40">
+                  <a key={link.href} href={link.href} className="focus-ring group related-card">
                     <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">{link.kind}</p>
                     <p className="mt-2 font-bold group-hover:text-brand-cyan">{link.title}</p>
                     {link.description && <p className="mt-1 text-sm text-ink-soft">{link.description}</p>}
@@ -208,7 +208,7 @@ function ContentBlockSection({ block, index }: { block: ContentBlock; index: num
         {block.highlights && (
           <ul className="mx-auto grid max-w-4xl gap-3 md:grid-cols-2">
             {block.highlights.map((highlight) => (
-              <li key={highlight} className="flex gap-3 rounded-2xl border border-border bg-surface p-4 text-sm text-ink-soft">
+              <li key={highlight} className="feature-panel">
                 <Check className="accent-text mt-1 shrink-0" size={16} aria-hidden="true" />
                 <span>{highlight}</span>
               </li>
@@ -275,7 +275,7 @@ function ContentBlockSection({ block, index }: { block: ContentBlock; index: num
 function SectionHeading({ title, description, level = 2 }: { title: string; description?: string; level?: 2 | 3 }) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center">
-      <div className="mx-auto mb-4 flex size-10 items-center justify-center rounded-xl border border-border bg-surface-raised text-brand-cyan"><Code2 size={19} aria-hidden="true" /></div>
+      <div className="section-mark"><Code2 size={19} aria-hidden="true" /></div>
       {level === 3 ? <h3 className="text-[clamp(1.5rem,3vw,2.2rem)] font-black tracking-tight">{title}</h3> : <h2 className="text-[clamp(1.8rem,4vw,2.8rem)] font-black tracking-tight">{title}</h2>}
       {description && <p className="mt-3 text-ink-soft">{description}</p>}
     </div>

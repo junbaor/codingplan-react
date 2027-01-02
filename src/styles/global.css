@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 Tailwind CSS 4 的 PostCSS 编译链与 HTML data-theme 属性
- * [OUTPUT]: 对外提供语义色 token、全局排版、主题、滚动条与动效样式
+ * [OUTPUT]: 对外提供语义色 token、紧凑共享组件类、全局排版、主题与动效样式
  * [POS]: styles 的全局入口，被中英文 Next.js 根布局引入
  * [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
  */
@@ -95,4 +95,24 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* 高频样式只存入共享 CSS，减少 HTML 与 RSC 中重复的类名。
+ * 放在 components 层，让调用处的响应式和状态工具类继续覆盖默认值。 */
+@layer components {
+  .nav-link { @apply min-h-11 items-center whitespace-nowrap text-sm text-ink-soft transition hover:text-ink; }
+  .language-link { @apply inline-flex min-h-11 items-center gap-1 rounded-xl px-2 sm:px-3 text-sm text-ink-soft transition hover:bg-surface hover:text-ink; }
+  .theme-button { @apply grid size-11 place-items-center rounded-xl border border-border bg-surface text-ink-soft transition hover:border-border-strong hover:text-ink; }
+  .faq-summary { @apply flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-4 font-medium text-ink marker:hidden; }
+  .related-card { @apply rounded-2xl border border-border bg-surface-raised p-5 transition hover:border-brand-cyan/40; }
+  .section-mark { @apply mx-auto mb-4 flex size-10 items-center justify-center rounded-xl border border-border bg-surface-raised text-brand-cyan; }
+  .hero-stat { @apply min-w-32 flex-1 rounded-2xl border border-border bg-surface/80 px-4 py-4 backdrop-blur; }
+  .feature-panel { @apply flex gap-3 rounded-2xl border border-border bg-surface p-4 text-sm text-ink-soft; }
+  .hero-badge { @apply mx-auto mb-6 w-fit rounded-full border; }
+  .feature-tag { @apply rounded-lg border border-border bg-surface-raised px-3 py-1 text-xs text-ink-soft; }
+  .detail-button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition; }
+  .action-button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold transition; }
+  .contact-button { @apply inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-bold transition; }
+  .platform-footer { @apply flex flex-col gap-5 border-t border-border px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8; }
+  .platform-detail-link { @apply inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-strong px-4 text-sm font-bold hover:bg-surface-raised; }
 }
